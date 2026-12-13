@@ -177,6 +177,55 @@ jobs:
           print("verification OK")
           PY
 
+      - name: Corriger la creation du venv python-for-android (bogue upstream)
+        run: |
+          set -euo pipefail
+          P4A_DIR=".buildozer/android/platform/python-for-android"
+          if [ ! -d "$P4A_DIR/.git" ]; then
+            mkdir -p "$(dirname "$P4A_DIR")"
+            git clone --depth 1 --branch master --single-branch \
+              https://github.com/kivy/python-for-android.git "$P4A_DIR"
+          fi
+          python - <<'PY'
+          import pathlib
+          import subprocess
+
+          root = pathlib.Path(".buildozer/android/platform/python-for-android")
+          path = root / "pythonforandroid" / "build.py"
+
+          url = subprocess.check_output(
+              ["git", "config", "--get", "remote.origin.url"],
+              cwd=root, text=True,
+          ).strip()
+          branch = subprocess.check_output(
+              ["git", "branch", "--show-current"], cwd=root, text=True,
+          ).strip()
+          assert url == "https://github.com/kivy/python-for-android.git", url
+          assert branch == "master", branch
+
+          src = path.read_text()
+          old = "        shprint(host_python, '-m', 'venv', 'venv')"
+          new = (
+              "        shprint(sh.bash, '-c', 'rm -rf venv')\n"
+              "        shprint(host_python, '-m', 'venv', 'venv')"
+          )
+
+          if new in src:
+              print("patch deja applique")
+          elif src.count(old) == 1:
+              path.write_text(src.replace(old, new, 1))
+              print("patch applique dans", path)
+          else:
+              raise SystemExit(
+                  "Ancre introuvable dans pythonforandroid/build.py "
+                  f"(occurrences: {src.count(old)}) : "
+                  "python-for-android a change. Revoir le patch avant de relancer."
+              )
+
+          compile(path.read_text(), str(path), "exec")
+          print("verification OK")
+          PY
+
       - name: Cache SDK / NDK Android
         uses: actions/cache@v4
         with:
