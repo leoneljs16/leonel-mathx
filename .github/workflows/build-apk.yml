@@ -177,7 +177,7 @@ jobs:
           print("verification OK")
           PY
 
-      - name: Corriger la creation du venv python-for-android (bogue upstream)
+      - name: Corriger les bogues upstream de python-for-android
         run: |
           set -euo pipefail
           P4A_DIR=".buildozer/android/platform/python-for-android"
@@ -203,24 +203,42 @@ jobs:
           assert url == "https://github.com/kivy/python-for-android.git", url
           assert branch == "master", branch
 
-          src = path.read_text()
-          old = "        shprint(host_python, '-m', 'venv', 'venv')"
-          new = (
-              "        shprint(sh.bash, '-c', 'rm -rf venv')\n"
-              "        shprint(host_python, '-m', 'venv', 'venv')"
-          )
+          patches = [
+              (
+                  "        shprint(host_python, '-m', 'venv', 'venv')",
+                  "        shprint(sh.bash, '-c', 'rm -rf venv')\n"
+                  "        shprint(host_python, '-m', 'venv', 'venv')",
+              ),
+              (
+                  '                "venv/bin/pip " +\n'
+                  '                "install -v --target \'{0}\' '
+                  '--no-deps -r requirements.txt"',
+                  '                "venv/bin/pip " +\n'
+                  '                "install -v --target \'{0}\' '
+                  '--no-deps --only-binary=:all: " +\n'
+                  '                " ".join(\n'
+                  '                    "--platform={0}".format(tag)\n'
+                  '                    for tag in '
+                  'PyProjectRecipe.get_wheel_platform_tags(arch.arch, ctx)\n'
+                  '                ) +\n'
+                  '                " -r requirements.txt"',
+              ),
+          ]
 
-          if new in src:
-              print("patch deja applique")
-          elif src.count(old) == 1:
-              path.write_text(src.replace(old, new, 1))
-              print("patch applique dans", path)
-          else:
-              raise SystemExit(
-                  "Ancre introuvable dans pythonforandroid/build.py "
-                  f"(occurrences: {src.count(old)}) : "
-                  "python-for-android a change. Revoir le patch avant de relancer."
-              )
+          src = path.read_text()
+          for index, (old, new) in enumerate(patches, start=1):
+              if new in src:
+                  print(f"patch {index} deja applique")
+              elif src.count(old) == 1:
+                  src = src.replace(old, new, 1)
+                  print(f"patch {index} applique")
+              else:
+                  raise SystemExit(
+                      f"Ancre {index} introuvable dans pythonforandroid/build.py "
+                      f"(occurrences: {src.count(old)}) : "
+                      "python-for-android a change. Revoir le patch avant de relancer."
+                  )
+          path.write_text(src)
 
           compile(path.read_text(), str(path), "exec")
           print("verification OK")
