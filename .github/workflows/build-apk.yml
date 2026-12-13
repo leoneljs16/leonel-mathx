@@ -31,7 +31,7 @@ jobs:
           set -e
           sudo apt-get update
           sudo apt-get install -y \
-            xvfb libgl1-mesa-dri libglu1-mesa libgles2-mesa
+            xvfb xauth libgl1 libglx-mesa0 libgl1-mesa-dri libgles2 libglu1-mesa
 
       - name: Installer les dependances Python
         run: |
@@ -131,8 +131,6 @@ jobs:
             cmake ninja-build \
             libsqlite3-dev libunwind-dev \
             bzip2 libbz2-dev liblzma-dev libreadline-dev uuid-dev
-          sudo apt-get install -y libncurses5-dev \
-            || echo "libncurses5-dev indisponible sur ce runner (ignoré)"
 
       - name: Installer Buildozer
         run: |
