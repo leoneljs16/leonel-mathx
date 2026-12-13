@@ -1,8 +1,25 @@
 name: Build Android APK
 
+# Declenchement restreint : seuls les fichiers de l'application Android
+# (et non le site GitHub Pages) lancent ce build long.
+# Pour tester une modification du workflow lui-même : workflow_dispatch.
 on:
   push:
+    paths:
+      - main.py
+      - buildozer.spec
+      - requirements.txt
+      - tests/run_tests.py
+      - tests/test_app.py
+      - tests/test_spec.py
   pull_request:
+    paths:
+      - main.py
+      - buildozer.spec
+      - requirements.txt
+      - tests/run_tests.py
+      - tests/test_app.py
+      - tests/test_spec.py
   workflow_dispatch:
 
 concurrency:
