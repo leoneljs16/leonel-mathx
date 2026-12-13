@@ -1,0 +1,33 @@
+import os
+import runpy
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _run(module):
+    sys.path.insert(0, HERE)
+    code = runpy.run_path(os.path.join(HERE, module), run_name="__not_main__")
+    failures = []
+    for name in sorted(code):
+        if name.startswith("test_") and callable(code[name]):
+            try:
+                code[name]()
+                print(f"PASS {module}:{name}")
+            except Exception as exc:
+                failures.append(name)
+                print(f"FAIL {module}:{name}: {type(exc).__name__}: {exc}")
+    sys.path.pop(0)
+    return failures
+
+
+def main():
+    failures = []
+    failures += _run("test_spec.py")
+    failures += _run("test_app.py")
+    print(f"\nTOTAL FAILURES: {len(failures)}")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

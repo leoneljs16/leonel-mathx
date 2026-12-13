@@ -1,0 +1,194 @@
+name: Build Android APK
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONFORANDROID_PREREQUISITES_INSTALL_INTERACTIVE: "0"
+
+jobs:
+  checks:
+    name: Checks & tests
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dependances systeme
+        run: |
+          set -e
+          sudo apt-get update
+          sudo apt-get install -y \
+            xvfb libgl1-mesa-dri libglu1-mesa libgles2-mesa
+
+      - name: Installer les dependances Python
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install buildozer
+          python -m pip install -r requirements.txt
+
+      - name: Verifier la syntaxe Python
+        run: python -m py_compile main.py && echo "Syntaxe Python OK"
+
+      - name: Verifier la presence des fichiers
+        run: |
+          set -e
+          for f in main.py buildozer.spec requirements.txt; do
+            if [ ! -f "$f" ]; then
+              echo "Fichier manquant: $f"
+              exit 1
+            fi
+            echo "Present: $f"
+          done
+
+      - name: Verifier la configuration buildozer
+        run: |
+          buildozer --version
+          python - <<'PY'
+          from buildozer.specparser import SpecParser
+
+          cfg = SpecParser()
+          cfg.read("buildozer.spec")
+          assert cfg.has_section("app"), "buildozer.spec illisible"
+          app = cfg["app"]
+
+          required = [
+              "title", "package.name", "package.domain", "version",
+              "version.code", "requirements", "android.archs",
+              "android.debug", "source.dir",
+          ]
+          for key in required:
+              assert app.get(key), f"option manquante: {key}"
+
+          archs = cfg.getlist("app", "android.archs")
+          assert set(archs) <= {"arm64-v8a", "armeabi-v7a", "x86", "x86_64"}, archs
+          assert "arm64-v8a" in archs and "armeabi-v7a" in archs, archs
+
+          reqs = cfg.getlist("app", "requirements")
+          assert "python3" in reqs and any(r.split("==")[0] == "kivy" for r in reqs), reqs
+
+          package = f'{app.get("package.domain")}.{app.get("package.name")}'
+          print(f"package            : {package}")
+          print(f"title              : {app.get('title')}")
+          print(f"version            : {app.get('version')} (code {app.get('version.code')})")
+          print(f"android.archs      : {', '.join(archs)}")
+          print(f"android.debug      : {app.get('android.debug')}")
+          print(f"requirements       : {', '.join(reqs)}")
+          print("Configuration buildozer OK")
+          PY
+
+      - name: Executer les tests
+        run: xvfb-run -a python tests/run_tests.py
+
+  build:
+    name: Build TestKivy.apk
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Liberer de l'espace disque
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /usr/local/share/boost /usr/share/swift /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dependances systeme
+        run: |
+          set -e
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential git zip unzip ccache \
+            autoconf automake libtool libltdl-dev pkg-config \
+            libffi-dev libssl-dev zlib1g-dev \
+            libncurses-dev libtinfo6 \
+            cmake ninja-build \
+            libsqlite3-dev libunwind-dev \
+            bzip2 libbz2-dev liblzma-dev libreadline-dev uuid-dev
+          sudo apt-get install -y libncurses5-dev \
+            || echo "libncurses5-dev indisponible sur ce runner (ignoré)"
+
+      - name: Installer Buildozer
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install buildozer
+          buildozer --version
+          cython --version
+
+      - name: Cache SDK / NDK Android
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.buildozer/android/platform/android-sdk
+            ~/.buildozer/android/platform/android-ndk-*
+            ~/.buildozer/android/platform/apache-ant-*
+          key: android-sdk-ndk-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
+          restore-keys: |
+            android-sdk-ndk-${{ runner.os }}-
+
+      - name: Compiler l'APK debug (Buildozer + python-for-android)
+        run: buildozer -v android debug
+
+      - name: Renommer et verifier l'APK
+        run: |
+          set -euo pipefail
+          echo "== Contenu de bin/ =="
+          ls -la bin/
+
+          APK="$(ls -1 bin/*.apk | head -n 1)"
+          if [ -z "$APK" ]; then
+            echo "Aucun APK produit dans bin/"
+            exit 1
+          fi
+
+          cp "$APK" TestKivy.apk
+          echo "== APK genere =="
+          ls -la TestKivy.apk
+          file TestKivy.apk
+          unzip -t TestKivy.apk > /dev/null && echo "Archive APK valide (unzip -t OK)"
+
+          echo "== ABIs presents dans l'APK =="
+          unzip -l TestKivy.apk | awk '{print $4}' | grep -E '^lib/' | cut -d/ -f2 | sort -u
+
+          grep -q 'lib/arm64-v8a/' <(unzip -l TestKivy.apk) \
+            && echo "OK: arm64-v8a present" \
+            || { echo "ERREUR: arm64-v8a absent"; exit 1; }
+          grep -q 'lib/armeabi-v7a/' <(unzip -l TestKivy.apk) \
+            && echo "OK: armeabi-v7a present" \
+            || { echo "ERREUR: armeabi-v7a absent"; exit 1; }
+
+      - name: Telecharger l'APK (artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: TestKivy
+          path: |
+            TestKivy.apk
+            bin/*.apk
+          if-no-files-found: error
+          retention-days: 30

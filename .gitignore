@@ -1,0 +1,13 @@
+.buildozer/
+.buildozer_global/
+bin/
+TestKivy.apk
+*.apk
+*.aab
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.idea/
+.vscode/
