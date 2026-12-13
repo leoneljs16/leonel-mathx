@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "titre": "Ressources",
+    "description": "Parcours guidés, fiches de méthode et outils du site Léonel MathX."
+  },
+  "types": [
+    { "id": "parcours", "titre": "Parcours de cours", "icone": "bi-book" },
+    { "id": "exercices", "titre": "Exercices corrigés", "icone": "bi-pencil-square" },
+    { "id": "quiz", "titre": "Quiz interactifs", "icone": "bi-check2-circle" },
+    { "id": "methode", "titre": "Fiches de méthode", "icone": "bi-lightbulb" }
+  ],
+  "ressources": [
+    {
+      "id": "res-6e-cours",
+      "type": "parcours",
+      "titre": "Parcours 6e : nombres et géométrie",
+      "description": "Les 6 leçons de sixième : entiers relatifs, puissances, périmètres, symétrie et unités.",
+      "niveau": "6e",
+      "url": "cours.html?niveau=6e"
+    },
+    {
+      "id": "res-5e-cours",
+      "type": "parcours",
+      "titre": "Parcours 5e : fractions et Pythagore",
+      "description": "Fractions, puissances, parallélogrammes, Pythagore et proportionnalité.",
+      "niveau": "5e",
+      "url": "cours.html?niveau=5e"
+    },
+    {
+      "id": "res-4e-cours",
+      "type": "parcours",
+      "titre": "Parcours 4e : équations et Thalès",
+      "description": "Équations du premier degré, Thalès, trigonométrie et pourcentages évolutifs.",
+      "niveau": "4e",
+      "url": "cours.html?niveau=4e"
+    },
+    {
+      "id": "res-3e-cours",
+      "type": "parcours",
+      "titre": "Parcours 3e : second degré et fonctions",
+      "description": "Discriminant, vecteurs, fonctions affines et statistiques pour le brevet.",
+      "niveau": "3e",
+      "url": "cours.html?niveau=3e"
+    },
+    {
+      "id": "res-2de-cours",
+      "type": "parcours",
+      "titre": "Parcours 2de : algèbre et dérivation",
+      "description": "Trinôme du second degré, produit scalaire, dérivation et statistiques.",
+      "niveau": "2de",
+      "url": "cours.html?niveau=2de"
+    },
+    {
+      "id": "res-1re-cours",
+      "type": "parcours",
+      "titre": "Parcours 1re : complexes et suites",
+      "description": "Polynômes, nombres complexes, produit vectoriel, suites et probabilités.",
+      "niveau": "1re",
+      "url": "cours.html?niveau=1re"
+    },
+    {
+      "id": "res-tle-cours",
+      "type": "parcours",
+      "titre": "Parcours Tle : analyse et probabilités",
+      "description": "Limites, dérivées, lois binomiale et normale, arithmétique et complexes.",
+      "niveau": "Tle",
+      "url": "cours.html?niveau=Tle"
+    },
+    {
+      "id": "res-exercices-collège",
+      "type": "exercices",
+      "titre": "Exercices corrigés du collège",
+      "description": "28 exercices avec correction pas à pas du 6e à la 3e.",
+      "niveau": "6e-3e",
+      "url": "exercices.html"
+    },
+    {
+      "id": "res-exercices-lycee",
+      "type": "exercices",
+      "titre": "Exercices corrigés du lycée",
+      "description": "14 exercices de seconde à terminale avec solutions détaillées.",
+      "niveau": "2de-Tle",
+      "url": "exercices.html?niveau=2de"
+    },
+    {
+      "id": "res-quiz-collège",
+      "type": "quiz",
+      "titre": "Quiz du collège",
+      "description": "4 quiz interactifs de 5 questions : 6e, 5e, 4e et 3e, avec score immédiat.",
+      "niveau": "6e-3e",
+      "url": "quiz.html"
+    },
+    {
+      "id": "res-quiz-lycee",
+      "type": "quiz",
+      "titre": "Quiz du lycée",
+      "description": "2 quiz interactifs : seconde et première/terminale, corrections expliquées.",
+      "niveau": "2de-Tle",
+      "url": "quiz.html"
+    },
+    {
+      "id": "res-methode-second-degre",
+      "type": "methode",
+      "titre": "Fiche méthode : résoudre une équation du second degré",
+      "description": "Discriminant, formule quadratique et factorisation : les 4 étapes à connaître.",
+      "niveau": "3e",
+      "url": "cours.html?niveau=3e&lecon=3e-second-degre"
+    },
+    {
+      "id": "res-methode-thales",
+      "type": "methode",
+      "titre": "Fiche méthode : Thalès sans erreur",
+      "description": "Reconnaître le schéma, aligner les longueurs et conclure proprement.",
+      "niveau": "4e",
+      "url": "cours.html?niveau=4e&lecon=4e-thales"
+    },
+    {
+      "id": "res-methode-pythagore",
+      "type": "methode",
+      "titre": "Fiche méthode : Pythagore et réciproque",
+      "description": "Quand appliquer le théorème, comment vérifier l'angle droit.",
+      "niveau": "5e",
+      "url": "cours.html?niveau=5e&lecon=5e-pythagore"
+    },
+    {
+      "id": "res-methode-derivation",
+      "type": "methode",
+      "titre": "Fiche méthode : dériver une fonction",
+      "description": "Règles de dérivation, produit, quotient et étude rapide des variations.",
+      "niveau": "2de",
+      "url": "cours.html?niveau=2de&lecon=2de-derivation"
+    },
+    {
+      "id": "res-methode-probas",
+      "type": "methode",
+      "titre": "Fiche méthode : probabilités conditionnelles",
+      "description": "Loi des probabilités totales et formule de Bayes avec exemples.",
+      "niveau": "1re",
+      "url": "cours.html?niveau=1re&lecon=1re-probas"
+    }
+  ]
+}

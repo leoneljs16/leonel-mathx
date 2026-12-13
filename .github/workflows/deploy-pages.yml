@@ -1,0 +1,62 @@
+name: Deploy site GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Verifier et preparer le site
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verifier la syntaxe JavaScript
+        run: |
+          set -e
+          for f in site/js/*.js; do
+            node --check "$f"
+            echo "OK $f"
+          done
+
+      - name: Verifier les liens, les pages, les JSON et les quiz
+        run: python3 tests/check_site.py
+
+      - name: Verifier la presence des fichiers GitHub Pages
+        run: |
+          set -e
+          for f in site/index.html site/404.html site/.nojekyll site/css/style.css site/data/cours.json; do
+            test -f "$f" || { echo "Fichier manquant: $f"; exit 1; }
+            echo "Present: $f"
+          done
+
+      - name: Emballer le dossier site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    name: Publier sur GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

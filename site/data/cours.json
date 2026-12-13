@@ -1,0 +1,656 @@
+{
+  "meta": {
+    "titre": "Léonel MathX — Cours de mathématiques",
+    "maj": "2026-12-13",
+    "description": "Tous les cours de mathématiques du collège au lycée, organisés par niveau et par chapitre."
+  },
+  "niveaux": [
+    {
+      "id": "6e",
+      "titre": "Sixième",
+      "resume": "Nombres entiers, fractions, périmètres et aire du rectangle.",
+      "chapitres": [
+        {
+          "id": "6e-nombres",
+          "titre": "Nombres et calculs",
+          "lecons": [
+            {
+              "id": "6e-entiers-relatifs",
+              "titre": "Nombres entiers relatifs",
+              "resume": "Lire, comparer et calculer avec les nombres entiers relatifs.",
+              "contenu": [
+                { "p": "Un nombre entier relatif est obtenu en associant un signe à un nombre entier naturel. Sur la droite graduée, les positifs sont à droite de zéro et les négatifs à gauche." },
+                { "math": "a > 0 \\iff a \\text{ est positif}, \\qquad a < 0 \\iff a \\text{ est négatif}" },
+                { "p": "Pour additionner deux nombres de signes différents, on soustrait les valeurs absolues et on garde le signe du plus grand en valeur absolue." },
+                { "math": "(-7) + (+12) = +5, \\qquad (+5) + (-9) = -4" },
+                { "liste": ["Positif : $+3$, $+10$, $0$ (ni positif ni négatif)", "Négatif : $-4$, $-15$", "Opposé : $-( -8 ) = +8$"] }
+              ]
+            },
+            {
+              "id": "6e-puissances",
+              "titre": "Puissances d'un nombre",
+              "resume": "Écrire et calculer une puissance, reconnaître une puissance de 10.",
+              "contenu": [
+                { "p": "Multiplier un nombre par lui-même plusieurs fois s'écrit avec une puissance." },
+                { "math": "a^n = \\underbrace{a \\times a \\times \\cdots \\times a}_{n \\text{ facteurs}}" },
+                { "math": "2^5 = 2 \\times 2 \\times 2 \\times 2 \\times 2 = 32" },
+                { "p": "Les puissances de 10 servent à écrire les grands nombres en écriture scientifique." },
+                { "math": "45\\,300 = 4{,}53 \\times 10^4" },
+                { "liste": ["$10^3 = 1000$", "$10^{-2} = 0{,}01$", "$a^0 = 1$ pour $a \\neq 0$"] }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6e-geometrie",
+          "titre": "Géométrie",
+          "lecons": [
+            {
+              "id": "6e-perimetre-aire",
+              "titre": "Périmètre et aire du rectangle",
+              "resume": "Calculer le périmètre et l'aire d'un rectangle,aires de triangles et de disques.",
+              "contenu": [
+                { "p": "Le périmètre d'une figure est la longueur de son contour ; l'aire mesure la surface qu'elle occupe." },
+                { "math": "P_{\\text{rectangle}} = 2 \\times (L + l), \\qquad A_{\\text{rectangle}} = L \\times l" },
+                { "math": "A_{\\text{triangle}} = \\frac{\\text{base} \\times \\text{hauteur}}{2}" },
+                { "p": "Pour un disque de rayon $r$, on utilise $\\pi \\approx 3{,}14$." },
+                { "math": "A_{\\text{disque}} = \\pi r^2, \\qquad C_{\\text{cercle}} = 2\\pi r" }
+              ]
+            },
+            {
+              "id": "6e-symetrie",
+              "titre": "Symétrie orthogonale",
+              "resume": "Construire le symétrique d'une figure par rapport à une droite.",
+              "contenu": [
+                { "p": "Le symétrique d'un point $M$ par rapport à une droite $(d)$ est le point $M'$ tel que $(d)$ soit la médiatrice de $[MM']$." },
+                { "math": "\\overrightarrow{MM'} = 2\\,\\overrightarrow{MH} \\text{ où } H \\text{ est le projeté orthogonal de } M \\text{ sur } (d)" },
+                { "p": "La symétrie orthogonale conserve les longueurs, les angles et les aires." },
+                { "liste": ["Distance : $MM' = 2 \\times MH$", "Angle droit : $MH \\perp (d)$", "Une figure et son symétrique ont la même aire"] }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "6e-grandeurs",
+          "titre": "Grandeurs et mesures",
+          "lecons": [
+            {
+              "id": "6e-conversions",
+              "titre": "Conversions d'unités",
+              "resume": "Convertir des longueurs, masses et durées.",
+              "contenu": [
+                { "p": "Convertir une grandeur, c'est changer d'unité sans changer de valeur, en multipliant ou divisant par un multiple de 10." },
+                { "math": "1\\ \\text{km} = 1000\\ \\text{m}, \\qquad 1\\ \\text{m} = 100\\ \\text{cm}" },
+                { "math": "2{,}5\\ \\text{km} = 2{,}5 \\times 1000 = 2500\\ \\text{m}" },
+                { "liste": ["Longueur : $1\\ \\text{km} = 10^3\\ \\text{m}$, $1\\ \\text{mm} = 10^{-3}\\ \\text{m}$", "Masse : $1\\ \\text{t} = 1000\\ \\text{kg}$", "Durée : $1\\ \\text{h} = 60\\ \\text{min} = 3600\\ \\text{s}$"] }
+              ]
+            },
+            {
+              "id": "6e-unites",
+              "titre": "Unités d'aire et de volume",
+              "resume": "Aire en cm², volume en cm³ et conversions.",
+              "contenu": [
+                { "p": "L'aire se mesure en unités carrées, le volume en unités cubiques." },
+                { "math": "1\\ \\text{m}^2 = 10\\,000\\ \\text{cm}^2 = 10^4\\ \\text{cm}^2" },
+                { "math": "1\\ \\text{m}^3 = 1\\,000\\,000\\ \\text{cm}^3 = 10^6\\ \\text{cm}^3" },
+                { "p": "Le volume d'un pavé droit est $L \\times l \\times h$ ; celui d'un cylindre est $\\pi r^2 h$." },
+                { "math": "V_{\\text{pavé}} = L \\times l \\times h, \\qquad V_{\\text{cylindre}} = \\pi r^2 h" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5e",
+      "titre": "Cinquième",
+      "resume": "Fractions, parallélogrammes, proportionnalité et pourcentages.",
+      "chapitres": [
+        {
+          "id": "5e-nombres",
+          "titre": "Nombres et calculs",
+          "lecons": [
+            {
+              "id": "5e-fractions",
+              "titre": "Fractions : opérations",
+              "resume": "Additionner, soustraire et multiplier des fractions.",
+              "contenu": [
+                { "p": "Pour additionner deux fractions de même dénominateur, on additionne les numérateurs." },
+                { "math": "\\frac{3}{7} + \\frac{2}{7} = \\frac{5}{7}, \\qquad \\frac{5}{7} - \\frac{2}{7} = \\frac{3}{7}" },
+                { "p": "Sinon, on réduit au même dénominateur (PPCM) avant d'additionner." },
+                { "math": "\\frac{1}{4} + \\frac{1}{6} = \\frac{3}{12} + \\frac{2}{12} = \\frac{5}{12}" },
+                { "math": "\\frac{a}{b} \\times \\frac{c}{d} = \\frac{a \\times c}{b \\times d}" }
+              ]
+            },
+            {
+              "id": "5e-puissances",
+              "titre": "Puissances : propriétés",
+              "resume": "Produits, quotients et puissances de puissances.",
+              "contenu": [
+                { "p": "Quand on multiplie des puissances de même base, on additionne les exposants." },
+                { "math": "a^m \\times a^n = a^{m+n}, \\qquad \\frac{a^m}{a^n} = a^{m-n}" },
+                { "math": "\\left(a^m\\right)^n = a^{m \\times n}" },
+                { "liste": ["$2^3 \\times 2^4 = 2^7 = 128$", "$\\dfrac{10^6}{10^2} = 10^4$", "$(3^2)^3 = 3^6 = 729$"] }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5e-geometrie",
+          "titre": "Géométrie",
+          "lecons": [
+            {
+              "id": "5e-parallelogramme",
+              "titre": "Parallélogrammes",
+              "resume": "Propriétés du parallélogramme et du rectangle.",
+              "contenu": [
+                { "p": "Dans un parallélogramme, les côtés opposés sont parallèles et de même longueur ; les diagonales se coupent en leur milieu." },
+                { "math": "\\overrightarrow{AB} = \\overrightarrow{DC} \\text{ et } \\overrightarrow{AD} = \\overrightarrow{BC}" },
+                { "p": "Un parallélogramme qui a un angle droit est un rectangle : ses diagonales sont de même longueur." },
+                { "math": "AC = BD \\iff ABCD \\text{ est un rectangle}" }
+              ]
+            },
+            {
+              "id": "5e-pythagore",
+              "titre": "Théorème de Pythagore",
+              "resume": "Reconnaître un triangle rectangle et calculer une longueur.",
+              "contenu": [
+                { "p": "Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés." },
+                { "math": "ABC \\text{ rectangle en } A \\implies BC^2 = AB^2 + AC^2" },
+                { "math": "AB = 6,\\ AC = 8 \\implies BC = \\sqrt{36 + 64} = 10" },
+                { "liste": ["Réciproque : si $BC^2 = AB^2 + AC^2$, le triangle est rectangle en $A$", "Triple : $(3;4;5)$, $(5;12;13)$, $(8;15;17)$"] }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5e-donnees",
+          "titre": "Données et proportionnalité",
+          "lecons": [
+            {
+              "id": "5e-proportionnalite",
+              "titre": "Proportionnalité",
+              "resume": "Tables de proportionnalité, coefficient et pourcentages.",
+              "contenu": [
+                { "p": "Deux grandeurs sont proportionnelles si leur quotient est constant : c'est le coefficient de proportionnalité." },
+                { "math": "\\frac{y}{x} = k \\implies y = kx" },
+                { "p": "Un pourcentage est une fraction de dénominateur 100." },
+                { "math": "25\\% = \\frac{25}{100} = 0{,}25" },
+                { "math": "\\text{Nouvelle valeur} = \\text{valeur initiale} \\times \\left(1 + \\frac{p}{100}\\right)" }
+              ]
+            },
+            {
+              "id": "5e-vitesses",
+              "titre": "Vitesses et pourcentages",
+              "resume": "Relier distance, vitesse et durée ; appliquer un pourcentage.",
+              "contenu": [
+                { "p": "La vitesse est le quotient de la distance par la durée." },
+                { "math": "v = \\frac{d}{t}, \\qquad d = v \\times t, \\qquad t = \\frac{d}{v}" },
+                { "math": "d = 60\\ \\text{km/h} \\times 2{,}5\\ \\text{h} = 150\\ \\text{km}" },
+                { "p": "Pour un prix baissé de $20\\%$, on multiplie par $0{,}8$." },
+                { "math": "80\\ \\text{€} \\times 0{,}8 = 64\\ \\text{€}" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4e",
+      "titre": "Quatrième",
+      "resume": "Équations, Thalès, pourcentages évolutifs et proportionnalité.",
+      "chapitres": [
+        {
+          "id": "4e-nombres",
+          "titre": "Nombres et calculs",
+          "lecons": [
+            {
+              "id": "4e-equations",
+              "titre": "Équations du premier degré",
+              "resume": "Résoudre $ax + b = c$ et traduire une situation en équation.",
+              "contenu": [
+                { "p": "Résoudre une équation, c'est trouver les valeurs de l'inconnue qui la rendent vraie, en utilisant des opérations équivalentes." },
+                { "math": "3x + 5 = 20 \\implies 3x = 15 \\implies x = 5" },
+                { "math": "-2x + 7 = 1 \\implies -2x = -6 \\implies x = 3" },
+                { "liste": ["On isole l'inconnue par étapes", "On vérifie en remplaçant dans l'équation de départ"] }
+              ]
+            },
+            {
+              "id": "4e-priorites",
+              "titre": "Priorités opératoires et puissances",
+              "resume": "Enchaîner les opérations sans erreur de signe.",
+              "contenu": [
+                { "p": "L'ordre est : parenthèses, puissances, multiplications et divisions, additions et soustractions." },
+                { "math": "5 + 3 \\times 2^2 = 5 + 3 \\times 4 = 5 + 12 = 17" },
+                { "math": "\\frac{-4 \\times 3}{-2} = \\frac{-12}{-2} = 6" },
+                { "p": "Un produit de deux négatifs est positif : $(-3) \\times (-5) = 15$." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4e-geometrie",
+          "titre": "Géométrie",
+          "lecons": [
+            {
+              "id": "4e-thales",
+              "titre": "Théorème de Thalès",
+              "resume": "Utiliser Thalès dans un triangle pour calculer une longueur.",
+              "contenu": [
+                { "p": "Si deux droites coupent deux sécantes parallèles, les longueurs correspondantes sont proportionnelles." },
+                { "math": "\\frac{MN}{BC} = \\frac{AM}{AB} = \\frac{AN}{AC}" },
+                { "math": "AM = 3,\\ AB = 5,\\ BC = 10 \\implies MN = \\frac{3}{5} \\times 10 = 6" },
+                { "liste": ["Vérifier les droites parallèles", "Aligner les longueurs dans le bon ordre"] }
+              ]
+            },
+            {
+              "id": "4e-trigonomie",
+              "titre": "Trigonométrie dans le triangle rectangle",
+              "resume": "Cosinus, sinus et tangente.",
+              "contenu": [
+                { "p": "Dans un triangle rectangle, les rapports trigonométriques relient un angle aigu aux côtés." },
+                { "math": "\\cos \\hat{A} = \\frac{AB}{AC}, \\qquad \\sin \\hat{A} = \\frac{BC}{AC}, \\qquad \\tan \\hat{A} = \\frac{BC}{AB}" },
+                { "math": "AB = 5,\\ \\hat{A} = 60^\\circ \\implies AC = \\frac{5}{\\cos 60^\\circ} = \\frac{5}{0{,}5} = 10" },
+                { "liste": ["Moyen : CAH (cosinus), SOH (sinus), TOA (tangente)", "En calculatrice : mode degrés"] }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4e-proportionnalite",
+          "titre": "Proportionnalité et fonctions",
+          "lecons": [
+            {
+              "id": "4e-pourcentages",
+              "titre": "Pourcentages évolutifs",
+              "resume": "Augmentations, baisses successives et taux d'évolution.",
+              "contenu": [
+                { "p": "Un taux d'évolution positif est une augmentation, négatif une baisse." },
+                { "math": "V = V_0 \\times (1 + r)" },
+                { "math": "V_0 = 200,\\ r = 15\\% \\implies V = 200 \\times 1{,}15 = 230" },
+                { "p": "Deux baisses de $10\\%$ ne font pas $-20\\%$ : $0{,}9 \\times 0{,}9 = 0{,}81$." },
+                { "math": "200 \\times 0{,}9 \\times 0{,}9 = 162 \\quad (\\text{soit } -19\\%)" }
+              ]
+            },
+            {
+              "id": "4e-tableau",
+              "titre": "Tableaux et graphiques de proportionnalité",
+              "resume": "Lire, construire et interpréter un tableau de proportionnalité.",
+              "contenu": [
+                { "p": "Dans un tableau de proportionnalité, le quotient colonne sur colonne est constant." },
+                { "math": "\\frac{y}{x} = k \\text{ constant}" },
+                { "p": "Le graphique d'une proportionnalité est une droite passant par l'origine." },
+                { "math": "y = kx \\text{ avec } k > 0 \\text{ (droite croissante)}" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3e",
+      "titre": "Troisième",
+      "resume": "Second degré, Thalès et trigonométrie avancés, fonctions et statistiques.",
+      "chapitres": [
+        {
+          "id": "3e-nombres",
+          "titre": "Nombres et calculs",
+          "lecons": [
+            {
+              "id": "3e-second-degre",
+              "titre": "Équations du second degré",
+              "resume": "Discriminant et résolution de $ax^2 + bx + c = 0$.",
+              "contenu": [
+                { "p": "Le discriminant $\u0394 = b^2 - 4ac$ détermine le nombre de solutions réelles." },
+                { "math": "\\Delta = b^2 - 4ac" },
+                { "math": "\\Delta > 0 : 2\\ \\text{solutions}, \\quad \\Delta = 0 : 1\\ \\text{solution}, \\quad \\Delta < 0 : 0\\ \\text{solution}" },
+                { "math": "x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}" },
+                { "math": "x^2 - 5x + 6 = 0 \\implies \\Delta = 25 - 24 = 1 \\implies x = 2 \\text{ ou } x = 3" }
+              ]
+            },
+            {
+              "id": "3e-racines",
+              "titre": "Racines carrées et notations scientifiques",
+              "resume": "Calculer et comparer des racines, utiliser l'écriture scientifique.",
+              "contenu": [
+                { "p": "La racine carrée d'un nombre positif est le nombre positif dont le carré est ce nombre." },
+                { "math": "\\sqrt{49} = 7, \\qquad \\sqrt{2} \\approx 1{,}414" },
+                { "math": "\\sqrt{a} \\times \\sqrt{b} = \\sqrt{ab}, \\qquad \\frac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\frac{a}{b}}" },
+                { "math": "3{,}25 \\times 10^6 \\div 5 \\times 10^{-2} = 6{,}5 \\times 10^7" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3e-geometrie",
+          "titre": "Géométrie",
+          "lecons": [
+            {
+              "id": "3e-thales-cercle",
+              "titre": "Thalès dans le cercle et rapports trigonométriques",
+              "resume": "Enchaîner Thalès, cosinus et tangente.",
+              "contenu": [
+                { "p": "Dans un triangle rectangle, le théorème de Thalès prolongé donne les rapports trigonométriques." },
+                { "math": "\\cos \\hat{A} = \\frac{AB}{AC}, \\qquad \\sin \\hat{A} = \\frac{BC}{AC}" },
+                { "math": "AC = 10,\\ \\hat{A} = 30^\\circ \\implies BC = 10 \\sin 30^\\circ = 5" },
+                { "liste": ["Tangente : $\\tan = \\dfrac{\\text{opposé}}{\\text{adjacent}}$", "Angle de $45^\\circ$ : $\\sin = \\cos = \\dfrac{\\sqrt{2}}{2}$"] }
+              ]
+            },
+            {
+              "id": "3e-vecteurs",
+              "titre": "Vecteurs et coordonnées",
+              "resume": "Addition de vecteurs, milieu et coordonnées.",
+              "contenu": [
+                { "p": "Le milieu d'un segment se calcule avec la moyenne des coordonnées." },
+                { "math": "M\\left(\\frac{x_A + x_B}{2}; \\frac{y_A + y_B}{2}\\right)" },
+                { "math": "\\overrightarrow{AB} = (x_B - x_A;\\ y_B - y_A)" },
+                { "math": "A(1;3),\\ B(5;7) \\implies M(3;5),\\ \\overrightarrow{AB} = (4;4)" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3e-fonctions",
+          "titre": "Fonctions et statistiques",
+          "lecons": [
+            {
+              "id": "3e-affine",
+              "titre": "Fonctions affines",
+              "resume": "Lecture graphique, coefficient directeur et ordonnée à l'origine.",
+              "contenu": [
+                { "p": "Une fonction affine s'écrit $f(x) = ax + b$ : son graphe est une droite." },
+                { "math": "f(x) = ax + b, \\qquad a = \\frac{f(x_2) - f(x_1)}{x_2 - x_1}" },
+                { "math": "f(x) = 2x - 3 \\implies f(4) = 5,\\ a = 2,\\ b = -3" },
+                { "liste": ["$a > 0$ : fonction croissante", "$a < 0$ : fonction décroissante", "$b$ : point d'intersection avec l'axe des ordonnées"] }
+              ]
+            },
+            {
+              "id": "3e-statistiques",
+              "titre": "Statistiques : moyenne, médiane et dispersion",
+              "resume": "Calculer et interpréter les indicateurs d'un ensemble de données.",
+              "contenu": [
+                { "p": "La moyenne est la somme des valeurs divisée par leur nombre ; la médiane est la valeur qui partage l'effectif en deux moitiés." },
+                { "math": "\\bar{x} = \\frac{\\sum x_i \\times n_i}{N}" },
+                { "math": "\\text{Étendue} = \\max - \\min, \\qquad \\text{étendue interquartiles} = Q_3 - Q_1" },
+                { "liste": ["$N$ : effectif total", "Mode : valeur la plus fréquente", "Comparer deux séries : moyenne puis dispersion"] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2de",
+      "titre": "Seconde",
+      "resume": "Second degré, vecteurs, dérivation et statistiques en seconde.",
+      "chapitres": [
+        {
+          "id": "2de-algebre",
+          "titre": "Algèbre et second degré",
+          "lecons": [
+            {
+              "id": "2de-factorisation",
+              "titre": "Factorisation et équations produit",
+              "resume": "Mettre en facteur et résoudre un produit nul.",
+              "contenu": [
+                { "p": "Un produit est nul si et seulement si l'un de ses facteurs est nul." },
+                { "math": "AB = 0 \\iff A = 0 \\text{ ou } B = 0" },
+                { "math": "x^2 - 9 = (x-3)(x+3) = 0 \\implies x = 3 \\text{ ou } x = -3" },
+                { "math": "2x(x - 5) = 0 \\implies x = 0 \\text{ ou } x = 5" }
+              ]
+            },
+            {
+              "id": "2de-trinome",
+              "titre": "Trinôme du second degré",
+              "resume": "Résoudre $ax^2+bx+c$ et factoriser grâce au discriminant.",
+              "contenu": [
+                { "p": "Le trinôme $ax^2 + bx + c$ s'écrit $a(x - x_1)(x - x_2)$ quand les racines $x_1, x_2$ existent." },
+                { "math": "\\Delta = b^2 - 4ac, \\qquad x_{1,2} = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}" },
+                { "math": "2x^2 + 3x - 2 = 0 \\implies \\Delta = 9 + 16 = 25 \\implies x = \\frac{1}{2} \\text{ ou } x = -2" },
+                { "math": "2x^2 + 3x - 2 = 2\\left(x - \\frac{1}{2}\\right)(x + 2)" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2de-geometrie",
+          "titre": "Géométrie et vecteurs",
+          "lecons": [
+            {
+              "id": "2de-produit-scalaire",
+              "titre": "Produit scalaire",
+              "resume": "Calculer un produit scalaire et en déduire un angle.",
+              "contenu": [
+                { "p": "Le produit scalaire relie deux vecteurs et la longueur : $\\vec{u} \\cdot \\vec{v} = \\|\\vec{u}\\| \\, \\|\\vec{v}\\| \\cos \\theta$." },
+                { "math": "\\vec{u} \\cdot \\vec{v} = x_ux_v + y_uy_v" },
+                { "math": "\\vec{u} = (1;2),\\ \\vec{v} = (3;-1) \\implies \\vec{u} \\cdot \\vec{v} = 3 - 2 = 1" },
+                { "math": "\\vec{u} \\cdot \\vec{v} = 0 \\iff \\vec{u} \\perp \\vec{v}" }
+              ]
+            },
+            {
+              "id": "2de-reperage",
+              "titre": "Repérage et équations de droites",
+              "resume": "Équation cartésienne et paramétrique d'une droite.",
+              "contenu": [
+                { "p": "Une droite non verticale admet une équation $y = ax + b$ ; en coordonnées homogènes : $ax - y + b = 0$." },
+                { "math": "y = 2x - 1 \\iff 2x - y - 1 = 0" },
+                { "math": "\\frac{x - x_0}{u} = \\frac{y - y_0}{v} \\text{ (forme paramétrique)}" },
+                { "liste": ["$a$ : coefficient directeur (pente)", "$b$ : ordonnée à l'origine", "Deux droites parallèles : $a_1 = a_2$"] }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2de-fonctions",
+          "titre": "Fonctions et mesures",
+          "lecons": [
+            {
+              "id": "2de-derivation",
+              "titre": "Dérivation : premiers pas",
+              "resume": "Dériver une fonction somme, produit ou quotient simple.",
+              "contenu": [
+                { "p": "La dérivée donne la pente de la tangente et le sens de variation." },
+                { "math": "(x^n)' = nx^{n-1}, \\qquad (k)' = 0" },
+                { "math": "(x^3 + 2x)' = 3x^2 + 2" },
+                { "math": "(uv)' = u'v + uv', \\qquad \\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}" }
+              ]
+            },
+            {
+              "id": "2de-statistiques",
+              "titre": "Statistiques à deux variables",
+              "resume": "Nuage de points, régression et corrélation.",
+              "contenu": [
+                { "p": "Le nuage de points montre la relation entre deux variables ; la droite de régression résume cette relation." },
+                { "math": "\\hat{y} = ax + b \\text{ avec } a = r \\cdot \\frac{s_y}{s_x}" },
+                { "p": "Le coefficient de corrélation $r$ est compris entre $-1$ et $1$." },
+                { "math": "-1 \\le r \\le 1, \\qquad |r| \\text{ proche de } 1 \\implies \\text{relation forte}" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1re",
+      "titre": "Première",
+      "resume": "Polynômes, complexes, suites et probabilités.",
+      "chapitres": [
+        {
+          "id": "1re-algebre",
+          "titre": "Polynômes et nombres complexes",
+          "lecons": [
+            {
+              "id": "1re-polynomes",
+              "titre": "Polynômes : développement et factorisation",
+              "resume": "Identités remarquables et division d'un polynôme.",
+              "contenu": [
+                { "p": "Développer un produit de deux binômes utilise les identités remarquables." },
+                { "math": "(a+b)^2 = a^2 + 2ab + b^2, \\qquad (a-b)(a+b) = a^2 - b^2" },
+                { "math": "x^3 - 1 = (x-1)(x^2 + x + 1)" },
+                { "p": "Le quotient et le reste vérifient : $P = Q \\times D + R$ avec $\\deg R < \\deg D$." }
+              ]
+            },
+            {
+              "id": "1re-complexes",
+              "titre": "Nombres complexes",
+              "resume": "Forme algébrique, module et forme exponentielle.",
+              "contenu": [
+                { "p": "Un complexe s'écrit $z = a + ib$ avec $i^2 = -1$." },
+                { "math": "z = a + ib, \\qquad |z| = \\sqrt{a^2 + b^2}" },
+                { "math": "(2+3i) + (1-i) = 3 + 2i, \\qquad (2+3i)(1-i) = 5 + i" },
+                { "math": "z = re^{i\\theta} \\implies a = r\\cos\\theta,\\ b = r\\sin\\theta" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1re-geometrie",
+          "titre": "Géométrie dans l'espace",
+          "lecons": [
+            {
+              "id": "1re-produit-vectoriel",
+              "titre": "Produit vectoriel",
+              "resume": "Calculer $\\vec{u} \\wedge \\vec{v}$ et en déduire une aire.",
+              "contenu": [
+                { "p": "Le produit vectoriel est orthogonal aux deux vecteurs et son norme vaut l'aire du parallélogramme." },
+                { "math": "\\vec{u} \\wedge \\vec{v} = \\begin{vmatrix} \\vec{i} & \\vec{j} & \\vec{k} \\\\ u_1 & u_2 & u_3 \\\\ v_1 & v_2 & v_3 \\end{vmatrix}" },
+                { "math": "\\|\\vec{u} \\wedge \\vec{v}\\| = \\|\\vec{u}\\| \\, \\|\\vec{v}\\| \\sin\\theta" },
+                { "math": "A_{\\triangle} = \\frac{1}{2} \\|\\vec{AB} \\wedge \\vec{AC}\\|" }
+              ]
+            },
+            {
+              "id": "1re-equations-droites",
+              "titre": "Droites et plans dans l'espace",
+              "resume": "Équations vectorielles et condition d'alignement.",
+              "contenu": [
+                { "p": "Une droite passant par $A$ de vecteur directeur $\\vec{u}$ : $M \\in d \\iff \\overrightarrow{AM} \\wedge \\vec{u} = \\vec{0}$." },
+                { "math": "\\overrightarrow{OM} = \\overrightarrow{OA} + t\\vec{u}" },
+                { "p": "Trois points sont alignés si le déterminant de leurs coordonnées (avec la colonne des 1) est nul." },
+                { "math": "\\begin{vmatrix} x_A & y_A & 1 \\\\ x_B & y_B & 1 \\\\ x_C & y_C & 1 \\end{vmatrix} = 0" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1re-probas",
+          "titre": "Suites et probabilités",
+          "lecons": [
+            {
+              "id": "1re-suites",
+              "titre": "Suites numériques",
+              "resume": "Récurrence, suites arithmétiques et géométriques.",
+              "contenu": [
+                { "p": "Une suite est définie par sa première valeur et une relation de récurrence." },
+                { "math": "u_{n+1} = u_n + r \\implies u_n = u_0 + nr \\ \\text{(arithmétique)}" },
+                { "math": "u_{n+1} = q u_n \\implies u_n = u_0 q^n \\ \\text{(géométrique)}" },
+                { "math": "u_0 = 3,\\ r = 2 \\implies u_5 = 3 + 5 \\times 2 = 13" }
+              ]
+            },
+            {
+              "id": "1re-probas",
+              "titre": "Probabilités : non conditionnelles et conditionnelles",
+              "resume": "Loi des probabilités totales et formule de Bayes.",
+              "contenu": [
+                { "p": "La probabilité d'une réunion d'événements incompatibles est la somme des probabilités." },
+                { "math": "P(A \\cup B) = P(A) + P(B) \\text{ si } A \\cap B = \\emptyset" },
+                { "math": "P(A \\cap B) = P(A) \\times P(B \\mid A)" },
+                { "math": "P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)} \\text{ (Bayes)}" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Tle",
+      "titre": "Terminale",
+      "resume": "Limites, dérivées, arithmétique, probabilités et complexes.",
+      "chapitres": [
+        {
+          "id": "Tle-analyse",
+          "titre": "Analyse : limites et dérivées",
+          "lecons": [
+            {
+              "id": "Tle-limites",
+              "titre": "Limites de fonctions",
+              "resume": "Calculer une limite, indéterminations et expansions.",
+              "contenu": [
+                { "p": "Une limite décrit le comportement de $f(x)$ quand $x$ s'approche d'une valeur." },
+                { "math": "\\lim_{x \\to +\\infty} \\frac{1}{x} = 0, \\qquad \\lim_{x \\to 0} \\frac{\\sin x}{x} = 1" },
+                { "math": "\\lim_{x \\to 1} \\frac{x^2 - 1}{x - 1} = \\lim_{x \\to 1} (x+1) = 2" },
+                { "liste": ["Forme $\\frac{0}{0}$ : factoriser ou factoriser le numérateur", "Forme $\\infty - \\infty$ : mettre au même dénominateur"] }
+              ]
+            },
+            {
+              "id": "Tle-derivees",
+              "titre": "Dérivées et études de fonctions",
+              "resume": "Dérivées usuelles, tableau de variations et tangente.",
+              "contenu": [
+                { "p": "La dérivée indique le sens de variation et permet de tracer le tableau de variations." },
+                { "math": "(e^x)' = e^x, \\qquad (\\ln x)' = \\frac{1}{x}, \\qquad (x^n)' = nx^{n-1}" },
+                { "math": "f'(x) > 0 \\implies f \\text{ croissante}, \\qquad f'(x) < 0 \\implies f \\text{ décroissante}" },
+                { "math": "y = f(a) + f'(a)(x - a) \\ \\text{(tangente en } a\\text{)}" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Tle-probas",
+          "titre": "Probabilités et statistiques",
+          "lecons": [
+            {
+              "id": "Tle-lois",
+              "titre": "Lois binomiale et normale",
+              "resume": "Expériences de Bernoulli, espérance et écart-type.",
+              "contenu": [
+                { "p": "Une expérience de Bernoulli a deux issues, de probabilités $p$ et $1-p$." },
+                { "math": "P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}" },
+                { "math": "\\mathbb{E}(X) = np, \\qquad \\sigma(X) = \\sqrt{np(1-p)}" },
+                { "math": "\\mathbb{E}(aX+b) = a\\mathbb{E}(X) + b, \\qquad \\sigma(aX) = |a|\\sigma(X)" }
+              ]
+            },
+            {
+              "id": "Tle-ecarts",
+              "titre": "Écart-type et combinaisons",
+              "resume": "Calculs d'espérance, variance et compteurs.",
+              "contenu": [
+                { "p": "La variance mesure la dispersion ; elle est additive pour des variables indépendantes." },
+                { "math": "\\text{Var}(X) = \\mathbb{E}(X^2) - \\mathbb{E}(X)^2" },
+                { "math": "\\binom{n}{p} = \\frac{n!}{p!(n-p)!}, \\qquad \\binom{n}{p} = \\binom{n}{n-p}" },
+                { "math": "\\text{Var}(X+Y) = \\text{Var}(X) + \\text{Var}(Y) \\text{ si indépendantes}" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Tle-nombres",
+          "titre": "Nombres complexes et arithmétique",
+          "lecons": [
+            {
+              "id": "Tle-complexes-formes",
+              "titre": "Complexes : formes trigonométrique et exponentielle",
+              "resume": "Produits, quotients et formule de De Moivre.",
+              "contenu": [
+                { "p": "En forme exponentielle, les produits et quotients deviennent simples." },
+                { "math": "z = re^{i\\theta} \\implies z^n = r^n e^{in\\theta}" },
+                { "math": "(1+i)^2 = 2i, \\qquad \\frac{1+i}{1-i} = i" },
+                { "math": "\\cos(n\\theta) + i\\sin(n\\theta) = (\\cos\\theta + i\\sin\\theta)^n" }
+              ]
+            },
+            {
+              "id": "Tle-arithmetique",
+              "titre": "Arithmétique : divisibilité et congruences",
+              "resume": "PGCD, algorithme d'Euclide et reste modulaire.",
+              "contenu": [
+                { "p": "Le PGCD de deux entiers se calcule avec l'algorithme d'Euclide." },
+                { "math": "\\gcd(462, 252) = \\gcd(252, 210) = \\gcd(210, 42) = 42" },
+                { "math": "a \\equiv b \\pmod{n} \\iff n \\mid (a - b)" },
+                { "math": "3^{100} \\equiv 3^{100 \\bmod 4} = 3^0 = 1 \\pmod{4}" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

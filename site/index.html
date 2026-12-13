@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Léonel MathX — Cours, exercices et quiz de mathématiques</title>
+  <meta name="description" content="Plateforme de mathématiques du collège au lycée : cours, exercices corrigés, ressources et quiz interactifs. HTML5, CSS3, Bootstrap 5, JavaScript et MathJax.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='0.9em'%20font-size='90'%3E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <script defer src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/accueil.js"></script>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand brand-mark" href="index.html">Léonel <span>MathX</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" data-nav="index.html" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="cours.html" href="cours.html">Cours</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="exercices.html" href="exercices.html">Exercices</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="ressources.html" href="ressources.html">Ressources</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="quiz.html" href="quiz.html">Quiz</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero py-5 mb-5">
+    <div class="container py-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge text-bg-light mb-3">Collège · Lycée</span>
+          <h1 class="display-5 fw-bold">Les mathématiques, claires et accessibles partout</h1>
+          <p class="lead mt-3">Cours structurés par niveau, exercices corrigés pas à pas, quiz interactifs avec score immédiat. 100 % statique, léger et utilisable même sur une connexion lente.</p>
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <a class="btn btn-light btn-lg fw-semibold" href="cours.html">Commencer un cours</a>
+            <a class="btn btn-outline-light btn-lg" href="quiz.html">Tester mes connaissances</a>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center">
+          <div class="hero-formula text-white" aria-label="Formule : aire du disque">
+            \[A = \pi r^2\]
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+    <section class="row g-3 text-center mb-5" id="homeStats" aria-label="Chiffres clés">
+      <div class="col-6 col-lg-3">
+        <div class="card border-0 shadow-sm p-3"><span class="stat-number" id="statNiveaux">–</span><span class="text-secondary small">niveaux</span></div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="card border-0 shadow-sm p-3"><span class="stat-number" id="statLecons">–</span><span class="text-secondary small">leçons</span></div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="card border-0 shadow-sm p-3"><span class="stat-number" id="statExercices">–</span><span class="text-secondary small">exercices corrigés</span></div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="card border-0 shadow-sm p-3"><span class="stat-number" id="statQuiz">–</span><span class="text-secondary small">questions de quiz</span></div>
+      </div>
+    </section>
+
+    <section class="mb-5" aria-labelledby="levelsTitle">
+      <div class="d-flex justify-content-between align-items-end mb-3">
+        <div>
+          <h2 class="h3 mb-1" id="levelsTitle">Choisissez votre niveau</h2>
+          <p class="text-secondary mb-0">Sept parcours, du collège à la terminale.</p>
+        </div>
+        <a class="btn btn-outline-primary btn-sm" href="cours.html">Tous les cours</a>
+      </div>
+      <div class="row g-3" id="levelCards"></div>
+    </section>
+
+    <section class="mb-5" aria-labelledby="featuredTitle">
+      <h2 class="h3 mb-3" id="featuredTitle">Leçons à découvrir</h2>
+      <div class="row g-3" id="featuredLessons"></div>
+    </section>
+
+    <section class="card border-0 shadow-sm overflow-hidden" aria-labelledby="howTitle">
+      <div class="card-body p-4 p-md-5">
+        <h2 class="h3" id="howTitle">Comment utiliser le site</h2>
+        <div class="row g-4 mt-1">
+          <div class="col-md-4">
+            <div class="d-flex align-items-center mb-2"><span class="badge text-bg-primary rounded-pill me-2">1</span><strong>Lire</strong></div>
+            <p class="text-secondary small mb-0">Ouvre un niveau dans <a href="cours.html">Cours</a>, les formules MathJax s’affichent automatiquement.</p>
+          </div>
+          <div class="col-md-4">
+            <div class="d-flex align-items-center mb-2"><span class="badge text-bg-primary rounded-pill me-2">2</span><strong>S’entraîner</strong></div>
+            <p class="text-secondary small mb-0">Filtre les <a href="exercices.html">exercices</a> par chapitre et affiche la correction quand tu es prêt.</p>
+          </div>
+          <div class="col-md-4">
+            <div class="d-flex align-items-center mb-2"><span class="badge text-bg-primary rounded-pill me-2">3</span><strong>Se tester</strong></div>
+            <p class="text-secondary small mb-0">Lance un <a href="quiz.html">quiz</a> : correction immédiate, explications et record enregistré.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-dark text-light pt-4 pb-3 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <p class="brand-mark mb-1">Léonel <span class="text-primary">MathX</span></p>
+          <p class="small text-secondary mb-0">Ressources de mathématiques publiées sur GitHub Pages. Aucun service d’hébergement externe.</p>
+        </div>
+        <div class="col-md-4">
+          <p class="small text-uppercase text-secondary mb-2">Navigation</p>
+          <ul class="list-unstyled small mb-0">
+            <li><a class="link-light text-decoration-none" href="cours.html">Cours</a></li>
+            <li><a class="link-light text-decoration-none" href="exercices.html">Exercices</a></li>
+            <li><a class="link-light text-decoration-none" href="ressources.html">Ressources</a></li>
+            <li><a class="link-light text-decoration-none" href="quiz.html">Quiz</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <p class="small text-uppercase text-secondary mb-2">Technologies</p>
+          <p class="small mb-0">HTML5 · CSS3 · Bootstrap 5 · JavaScript · JSON · MathJax</p>
+        </div>
+      </div>
+      <hr class="border-secondary">
+      <p class="small text-secondary mb-0">© <span id="year">2026</span> Léonel MathX.</p>
+    </div>
+  </footer>
+
+  <button id="btn-top" class="btn btn-primary position-fixed bottom-0 end-0 m-3 d-none rounded-circle" style="width:3rem;height:3rem" aria-label="Revenir en haut" title="Revenir en haut">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+</body>
+</html>

@@ -1,0 +1,284 @@
+# Léonel MathX
+
+Plateforme de mathématiques **100 % statique** publiée exclusivement sur **GitHub Pages** :
+cours, exercices corrigés, ressources et quiz interactifs, du collège à la terminale.
+
+- **Front-end uniquement** : HTML5, CSS3, Bootstrap 5, JavaScript.
+- **Aucun back-end** : pas de Django, pas de PHP, pas de Node.js côté serveur, pas de PostgreSQL.
+- **Contenus dans des fichiers JSON** : on modifie un fichier JSON, le site se met à jour au prochain *push*.
+- **Formules avec MathJax** (chargé en différé depuis un CDN).
+- **Quiz interactifs en JavaScript** avec correction immédiate, explications et score enregistré dans `localStorage`.
+- **Interface responsive** (Bootstrap 5) et navigation fluide entre les rubriques.
+
+---
+
+## 1. Architecture du projet
+
+```
+.
+├── README.md                 ← ce fichier
+├── .github/
+│   └── workflows/
+│       ├── deploy-pages.yml  ← publie le site sur GitHub Pages à chaque push sur main
+│       └── build-apk.yml     ← (optionnel) build Android de l'application associée
+├── site/                     ← LE SITE GITHUB PAGES (racine publiée)
+│   ├── .nojekyll             ← désactive le traitement Jekyll de GitHub Pages
+│   ├── index.html            ← accueil
+│   ├── cours.html            ← cours par niveau / chapitre / leçon
+│   ├── exercices.html        ← exercices filtrables + corrections
+│   ├── ressources.html       ← catalogue de ressources filtrable
+│   ├── quiz.html             ← quiz interactifs
+│   ├── 404.html              ← page 404 personnalisée
+│   ├── css/style.css         ← styles personnalisés (complément Bootstrap)
+│   ├── js/
+│   │   ├── app.js            ← noyau : navigation, fetch JSON, typeset MathJax
+│   │   ├── accueil.js        ← statistiques et cartes de l'accueil
+│   │   ├── cours.js          ← rendu des niveaux/chapitres/leçons
+│   │   ├── exercices.js      ← filtres et affichage des corrections
+│   │   ├── ressources.js     ← catalogue filtrable
+│   │   └── quiz.js           ← moteur de quiz (questions, score, records)
+│   ├── data/                 ← CONTENUS ÉDITABLES (voir §3)
+│   │   ├── cours.json
+│   │   ├── exercices.json
+│   │   ├── ressources.json
+│   │   └── quiz.json
+│   └── vendor/               ← dépendances embarquées (aucune installation requise)
+│       ├── bootstrap/        ← Bootstrap 5.3.3 CSS + JS bundle
+│       └── bootstrap-icons/  ← polices d'icônes
+└── tests/                    ← scripts de vérification (dont check_site.py)
+```
+
+Le dépôt GitHub est préparé pour le nom **`leonel-mathx`** (voir §5).
+
+---
+
+## 2. Fonctionnement
+
+### 2.1 Pages et navigation
+
+| Page            | Rôle                                                             |
+| --------------- | ---------------------------------------------------------------- |
+| `index.html`    | accueil : chiffres clés, cartes de niveaux, leçons à découvrir    |
+| `cours.html`    | barre de niveaux + accordéon des chapitres + leçon affichée        |
+| `exercices.html`| filtres niveau / chapitre / difficulté + correction affichable     |
+| `ressources.html`| catalogue filtrable par type et niveau                           |
+| `quiz.html`     | liste des quiz → déroulé question par question → score             |
+| `404.html`      | page d'erreur fournie par GitHub Pages                            |
+
+La navigation est commune à toutes les pages (barre Bootstrap fixe), les liens sont
+**relatifs** : le site fonctionne aussi bien à la racine du domaine que sous
+`https://<utilisateur>.github.io/<depot>/`.
+
+Les paramètres d'URL permettent le lien direct (partage / historique) :
+
+- `cours.html?niveau=3e&lecon=3e-second-degre`
+- `exercices.html?niveau=2de`
+- `quiz.html?id=quiz-3e`
+
+### 2.2 Formules mathématiques (MathJax)
+
+Chaque page charge MathJax **en différé** (`defer`) depuis `cdn.jsdelivr.net`, avec la
+configuration :
+
+```js
+inlineMath:  [['$', '$'], ['\\(', '\\)']]
+displayMath: [['\\[', '\\]']]
+```
+
+Le JavaScript appelle `MathJax.typesetPromise()` après chaque rendu dynamique
+(leçon, correction, question de quiz). Si le CDN est lent ou indisponible, le site
+reste utilisable : le texte source des formules s'affiche et les fonctions ne bloquent pas.
+
+### 2.3 Quiz interactifs (`js/quiz.js`)
+
+1. Liste des quiz (cartes, nombre de questions, record personnel).
+2. Une question à la fois, 4 propositions, barre de progression.
+3. Clic sur une réponse → bonne/mauvaise réponse mise en couleur + **explication** affichée.
+4. Écran final : score / total, message d'encouragement, boutons *Recommencer* et *Retour*.
+5. Le meilleur score est conservé dans `localStorage` (`lmx-quiz-scores`).
+
+### 2.4 Optimisation pour connexions lentes
+
+- Aucun framework complet : Bootstrap 5 est **embarqué localement** (`site/vendor`), pas de jQuery.
+- JavaScript en `defer`, chargement asynchrone des JSON (`fetch` + cache mémoire).
+- MathJax n'est chargé qu'en différé et seulement utile aux pages de contenu.
+- Pas d'image lourde : icônes en police locale, zéro dépendance à un service externe hors MathJax.
+- Contenus JSON compressés par GitHub Pages (gzip automatique).
+
+---
+
+## 3. Modifier le contenu (sans toucher au code)
+
+Tout le contenu éducatif est dans `site/data/*.json` : on édite, on sauvegarde, on *push*.
+
+### `site/data/cours.json`
+
+```jsonc
+{
+  "niveaux": [
+    {
+      "id": "3e",              // utilisé dans les URLs : cours.html?niveau=3e
+      "titre": "Troisième",
+      "resume": "…",
+      "chapitres": [
+        {
+          "id": "3e-nombres",  // doit être unique
+          "titre": "Nombres et calculs",
+          "lecons": [
+            {
+              "id": "3e-second-degre",   // URL : &lecon=3e-second-degre
+              "titre": "Équations du second degré",
+              "resume": "…",
+              "contenu": [                // blocs de contenu, dans l'ordre
+                { "p": "Texte libre (HTML autorisé : <strong>, …)" },
+                { "math": "x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}" },
+                { "liste": ["élément avec $math$ inline", "…"] }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+### `site/data/exercices.json`
+
+```jsonc
+{
+  "exercices": [
+    {
+      "id": "ex-3e-nombres-1",
+      "niveau": "3e",                 // doit exister dans cours.json
+      "chapitre": "3e-nombres",       // doit exister dans cours.json
+      "difficulte": "facile",         // facile | moyen | difficile
+      "enonce": "Résoudre $x^2 - 5x + 6 = 0$.",
+      "solution": [ { "p": "…" }, { "math": "…" } ]
+    }
+  ]
+}
+```
+
+### `site/data/quiz.json`
+
+```jsonc
+{
+  "quiz": [
+    {
+      "id": "quiz-3e",
+      "titre": "Quiz 3e — Préparation au brevet",
+      "niveau": "3e",
+      "description": "…",
+      "questions": [
+        {
+          "q": "Question avec $formule$",
+          "options": ["$a$", "$b$", "$c$", "$d$"],  // 4 propositions
+          "reponse": 1,                             // index de la bonne réponse (0-3)
+          "explication": "Expliquée après réponse."
+        }
+      ]
+    }
+  ]
+}
+```
+
+### `site/data/ressources.json`
+
+Cartes du catalogue : `type` (`parcours`, `exercices`, `quiz`, `methode`), `niveau`,
+`titre`, `description`, `url` (lien **interne** du site, ex. `cours.html?niveau=6e`).
+
+> Après modification : valider le JSON avec `jq . site/data/cours.json` (ou un
+> validateur JSON en ligne) puis lancer `python3 tests/check_site.py`.
+
+---
+
+## 4. Prévisualiser le site en local
+
+Le site est 100 % statique : n'importe quel serveur de fichiers convient.
+
+```bash
+cd site
+python3 -m http.server 8000
+# puis ouvrir http://localhost:8000
+```
+
+Vérifications automatiques (liens, pages, JSON, formules, quiz) :
+
+```bash
+python3 tests/check_site.py     # structure, liens internes, cohérence JSON
+node --check site/js/*.js       # syntaxe JavaScript
+```
+
+---
+
+## 5. Publier sur GitHub Pages
+
+### 5.1 Préparation du dépôt `leonel-mathx`
+
+```bash
+# depuis la racine du projet
+git init
+git add .
+git commit -m "feat: site GitHub Pages — cours, exercices, ressources et quiz"
+
+# créer le dépôt GitHub (GitHub CLI requis et authentifié : gh auth login)
+gh repo create leonel-mathx --public --source=. --remote=origin --push
+
+# ou, sans GitHub CLI :
+#   créer le dépôt leonel-mathx sur https://github.com/new
+git remote add origin https://github.com/<votre-compte>/leonel-mathx.git
+git push -u origin main
+```
+
+### 5.2 Activation de GitHub Pages
+
+Le workflow **`Deploy site GitHub Pages`** (`.github/workflows/deploy-pages.yml`) se
+déclenche à chaque *push* sur `main` :
+
+1. vérifie la syntaxe JavaScript et l'intégrité des liens/JSON (`tests/check_site.py`) ;
+2. emballe le dossier `site/` (`upload-pages-artifact`) ;
+3. publie via `actions/deploy-pages`.
+
+Il faut seulement, **une seule fois**, choisir la source de Pages :
+
+> **Settings → Pages → Source : GitHub Actions**
+
+L'URL publique sera : `https://<votre-compte>.github.io/leonel-mathx/`
+
+> Aucun hébergement externe n'est utilisé : GitHub Pages est la seule solution de
+> publication du projet.
+
+---
+
+## 6. Contraintes respectées
+
+| # | Contrainte | Réponse |
+|---|------------|---------|
+| 1 | HTML5, CSS3, Bootstrap 5, JavaScript | `site/*.html`, `css/`, `vendor/bootstrap`, `js/` |
+| 2 | Pas de Django/PHP/Node.js serveur/PostgreSQL | site statique pur, aucun back-end |
+| 3 | Contenus en JSON | `site/data/{cours,exercices,ressources,quiz}.json` |
+| 4 | MathJax | configuration + typeset après chaque rendu |
+| 5 | Quiz interactifs en JavaScript | `site/js/quiz.js` |
+| 6 | Interface responsive | Bootstrap 5 + media queries |
+| 7 | Navigation fluide | barre commune, liens relatifs, URLs avec paramètres, retour en haut |
+| 8 | Contenus faciles à modifier | tout le contenu dans `data/*.json` (§3) |
+| 9 | Performances sur connexion lente | JS/CSS embarqués, `defer`, gzip, pas d'image lourde |
+| 10 | Configuration GitHub Pages | `.github/workflows/deploy-pages.yml` + `site/.nojekyll` |
+
+---
+
+## 7. Tests
+
+```bash
+python3 tests/check_site.py   # liens, pages, JSON, cohérence des références
+node --check site/js/app.js   # (et les autres fichiers js/)
+```
+
+`check_site.py` vérifie notamment :
+
+- la présence de toutes les pages et de tous les assets référencés ;
+- tous les liens internes (HTML et URL des ressources) ;
+- la validité JSON et la cohérence `niveau` / `chapitre` / `lecon` entre les fichiers ;
+- la structure des quiz (4 options, index de réponse valide, explication présente) ;
+- la présence des blocs de formules MathJax.

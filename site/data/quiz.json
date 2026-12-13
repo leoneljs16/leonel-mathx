@@ -1,0 +1,236 @@
+{
+  "meta": {
+    "titre": "Quiz interactifs",
+    "description": "Quiz en JavaScript : correction immédiate, explications et score enregistré."
+  },
+  "quiz": [
+    {
+      "id": "quiz-6e",
+      "titre": "Quiz 6e — Nombres et grandeurs",
+      "niveau": "6e",
+      "description": "Entiers relatifs, puissances, aire et conversions.",
+      "questions": [
+        {
+          "q": "Calculer $(-7) + (+12)$.",
+          "options": ["$-19$", "$+5$", "$-5$", "$+19$"],
+          "reponse": 1,
+          "explication": "Signes différents : on soustrait $12 - 7 = 5$ et on garde le signe du plus grand, soit $+5$."
+        },
+        {
+          "q": "Que vaut $2^5$ ?",
+          "options": ["$10$", "$16$", "$32$", "$64$"],
+          "reponse": 2,
+          "explication": "$2^5 = 2 \\times 2 \\times 2 \\times 2 \\times 2 = 32$."
+        },
+        {
+          "q": "Le périmètre d'un rectangle $8\\ \\text{cm} \\times 5\\ \\text{cm}$ vaut :",
+          "options": ["$13\\ \\text{cm}$", "$26\\ \\text{cm}$", "$40\\ \\text{cm}$", "$48\\ \\text{cm}$"],
+          "reponse": 1,
+          "explication": "$P = 2 \\times (8 + 5) = 26\\ \\text{cm}$ (l'aire, elle, vaut $40\\ \\text{cm}^2$)."
+        },
+        {
+          "q": "Convertir $2{,}5\\ \\text{km}$ en mètres :",
+          "options": ["$25\\ \\text{m}$", "$250\\ \\text{m}$", "$2500\\ \\text{m}$", "$25\\,000\\ \\text{m}$"],
+          "reponse": 2,
+          "explication": "$1\\ \\text{km} = 1000\\ \\text{m}$ donc $2{,}5 \\times 1000 = 2500\\ \\text{m}$."
+        },
+        {
+          "q": "Quelle est l'aire d'un disque de rayon $7\\ \\text{cm}$ (avec $\\pi \\approx 3{,}14$) ?",
+          "options": ["$43{,}96\\ \\text{cm}^2$", "$153{,}86\\ \\text{cm}^2$", "$21{,}98\\ \\text{cm}^2$", "$109{,}9\\ \\text{cm}^2$"],
+          "reponse": 1,
+          "explication": "$A = \\pi r^2 = 3{,}14 \\times 49 \\approx 153{,}9\\ \\text{cm}^2$."
+        }
+      ]
+    },
+    {
+      "id": "quiz-5e",
+      "titre": "Quiz 5e — Fractions et géométrie",
+      "niveau": "5e",
+      "description": "Fractions, puissances, Pythagore et pourcentages.",
+      "questions": [
+        {
+          "q": "Calculer $\\dfrac{1}{4} + \\dfrac{1}{6}$.",
+          "options": ["$\\dfrac{2}{10}$", "$\\dfrac{5}{12}$", "$\\dfrac{1}{24}$", "$\\dfrac{2}{12}$"],
+          "reponse": 1,
+          "explication": "PPCM de 4 et 6 : 12. $\\dfrac{3}{12} + \\dfrac{2}{12} = \\dfrac{5}{12}$."
+        },
+        {
+          "q": "Calculer $2^3 \\times 2^4$.",
+          "options": ["$2^7$", "$2^{12}$", "$4^7$", "$2^1$"],
+          "reponse": 0,
+          "explication": "Même base : on additionne les exposants, $3 + 4 = 7$, donc $2^7 = 128$."
+        },
+        {
+          "q": "Dans un triangle rectangle en $A$, $AB = 6$ et $AC = 8$. Longueur de $BC$ :",
+          "options": ["$10$", "$14$", "$12$", "$48$"],
+          "reponse": 0,
+          "explication": "$BC^2 = 36 + 64 = 100$ donc $BC = 10$."
+        },
+        {
+          "q": "Un article à $80\\ \\text{€}$ est baissé de $20\\%$. Nouveau prix :",
+          "options": ["$60\\ \\text{€}$", "$64\\ \\text{€}$", "$76\\ \\text{€}$", "$56\\ \\text{€}$"],
+          "reponse": 1,
+          "explication": "$80 \\times 0{,}8 = 64\\ \\text{€}$ (rester $20\\%$ au-dessus, c'est $96\\ \\text{€}$)."
+        },
+        {
+          "q": "Que vaut $\\dfrac{10^6}{10^2}$ ?",
+          "options": ["$10^3$", "$10^8$", "$10^4$", "$10$"],
+          "reponse": 2,
+          "explication": "Quotient de puissances : $10^{6-2} = 10^4 = 10\\,000$."
+        }
+      ]
+    },
+    {
+      "id": "quiz-4e",
+      "titre": "Quiz 4e — Équations et Thalès",
+      "niveau": "4e",
+      "description": "Équations, priorités opératoires, Thalès et pourcentages.",
+      "questions": [
+        {
+          "q": "Résoudre $3x + 5 = 20$.",
+          "options": ["$x = 5$", "$x = 8$", "$x = 15$", "$x = 25$"],
+          "reponse": 0,
+          "explication": "$3x = 15$ puis $x = 5$."
+        },
+        {
+          "q": "Calculer $5 + 3 \\times 2^2$.",
+          "options": ["$32$", "$17$", "$44$", "$11$"],
+          "reponse": 1,
+          "explication": "Puissance puis produit : $5 + 3 \\times 4 = 5 + 12 = 17$."
+        },
+        {
+          "q": "$AM = 3$, $AB = 5$, $BC = 10$ et $MN \\parallel BC$. Que vaut $MN$ ?",
+          "options": ["$6$", "$3$", "$15$", "$5$"],
+          "reponse": 0,
+          "explication": "Thalès : $MN = \\dfrac{AM}{AB} \\times BC = \\dfrac{3}{5} \\times 10 = 6$."
+        },
+        {
+          "q": "Dans un triangle rectangle en $B$, $AB = 5$ et $\\hat{A} = 60^\\circ$. Longueur $AC$ :",
+          "options": ["$2{,}5$", "$8{,}66$", "$10$", "$10\\sqrt{3}$"],
+          "reponse": 2,
+          "explication": "$\\cos 60^\\circ = \\dfrac{5}{AC}$ et $\\cos 60^\\circ = 0{,}5$, donc $AC = 10$."
+        },
+        {
+          "q": "Un prix passe de $200\\ \\text{€}$ à $230\\ \\text{€}$. Taux d'évolution :",
+          "options": ["$10\\%$", "$15\\%$", "$30\\%$", "$1{,}15\\%$"],
+          "reponse": 1,
+          "explication": "$r = \\dfrac{30}{200} = 0{,}15$, soit $+15\\%$."
+        }
+      ]
+    },
+    {
+      "id": "quiz-3e",
+      "titre": "Quiz 3e — Préparation au brevet",
+      "niveau": "3e",
+      "description": "Second degré, trigonométrie, fonctions et statistiques.",
+      "questions": [
+        {
+          "q": "Combien de solutions a $x^2 - 5x + 6 = 0$ ?",
+          "options": ["$0$", "$1$", "$2$", "$3$"],
+          "reponse": 2,
+          "explication": "$\\Delta = 25 - 24 = 1 > 0$ : deux solutions, $x = 2$ et $x = 3$."
+        },
+        {
+          "q": "Solutions de $x^2 - 5x + 6 = 0$ :",
+          "options": ["$2$ et $3$", "$-2$ et $-3$", "$1$ et $6$", "$-1$ et $-6$"],
+          "reponse": 0,
+          "explication": "$x = \\dfrac{5 \\pm 1}{2}$, soit $3$ et $2$."
+        },
+        {
+          "q": "$A(1;3)$, $B(5;7)$. Coordonnées du milieu :",
+          "options": ["$(2;3)$", "$(3;5)$", "$(4;5)$", "$(6;10)$"],
+          "reponse": 1,
+          "explication": "$M\\left(\\dfrac{1+5}{2}; \\dfrac{3+7}{2}\\right) = (3;5)$."
+        },
+        {
+          "q": "Pour $f(x) = 2x - 3$, que vaut $f(4)$ ?",
+          "options": ["$5$", "$8$", "$11$", "$-5$"],
+          "reponse": 0,
+          "explication": "$f(4) = 2 \\times 4 - 3 = 5$."
+        },
+        {
+          "q": "Série : $2; 5; 5; 7; 11$. Sa médiane vaut :",
+          "options": ["$5$", "$6$", "$7$", "$9$"],
+          "reponse": 0,
+          "explication": "Valeur centrale après rangement : $5$. La moyenne vaut $6$, l'étendue $9$."
+        }
+      ]
+    },
+    {
+      "id": "quiz-2de",
+      "titre": "Quiz 2de — Seconde",
+      "niveau": "2de",
+      "description": "Second degré, produit scalaire et dérivation.",
+      "questions": [
+        {
+          "q": "Factoriser $x^2 - 9$ :",
+          "options": ["$(x-3)(x+3)$", "$(x-9)(x+1)$", "$(x-3)^2$", "$(x+3)^2$"],
+          "reponse": 0,
+          "explication": "Identité remarquable : $a^2 - b^2 = (a-b)(a+b)$."
+        },
+        {
+          "q": "Solutions de $2x(x-5) = 0$ :",
+          "options": ["$0$ et $5$", "$2$ et $5$", "$0$ et $-5$", "$5$ seul"],
+          "reponse": 0,
+          "explication": "Un produit est nul si un facteur est nul : $x = 0$ ou $x = 5$."
+        },
+        {
+          "q": "$\\vec{u} = (1;2)$, $\\vec{v} = (3;-1)$. Que vaut $\\vec{u} \\cdot \\vec{v}$ ?",
+          "options": ["$0$", "$1$", "$-1$", "$5$"],
+          "reponse": 1,
+          "explication": "$1 \\times 3 + 2 \\times (-1) = 3 - 2 = 1$."
+        },
+        {
+          "q": "Dérivée de $f(x) = x^3 + 2x$ :",
+          "options": ["$3x^2 + 2$", "$3x^2$", "$x^4 + x^2$", "$3x + 2$"],
+          "reponse": 0,
+          "explication": "$(x^3)' = 3x^2$ et $(2x)' = 2$."
+        },
+        {
+          "q": "Pente de la droite $y = 2x - 1$ :",
+          "options": ["$-1$", "$1$", "$2$", "$2x$"],
+          "reponse": 2,
+          "explication": "Dans $y = ax + b$, la pente est $a = 2$."
+        }
+      ]
+    },
+    {
+      "id": "quiz-1re-tle",
+      "titre": "Quiz 1re / Tle — Lycée",
+      "niveau": "1re",
+      "description": "Complexes, suites, limites et probabilités.",
+      "questions": [
+        {
+          "q": "Que vaut $(1+i)^2$ ?",
+          "options": ["$1+i$", "$2i$", "$2$", "$-2$"],
+          "reponse": 1,
+          "explication": "$1 + 2i + i^2 = 1 + 2i - 1 = 2i$."
+        },
+        {
+          "q": "Module de $z = 2+3i$ :",
+          "options": ["$5$", "$\\sqrt{13}$", "$\\sqrt{5}$", "$1$"],
+          "reponse": 1,
+          "explication": "$|z| = \\sqrt{2^2 + 3^2} = \\sqrt{13}$."
+        },
+        {
+          "q": "$u_0 = 3$, $u_{n+1} = u_n + 2$. Que vaut $u_5$ ?",
+          "options": ["$10$", "$13$", "$15$", "$8$"],
+          "reponse": 1,
+          "explication": "Suite arithmétique : $u_5 = 3 + 5 \\times 2 = 13$."
+        },
+        {
+          "q": "$\\displaystyle\\lim_{x \\to 1} \\frac{x^2 - 1}{x - 1}$ vaut :",
+          "options": ["$0$", "$1$", "$2$", "$+\\infty$"],
+          "reponse": 2,
+          "explication": "$\\dfrac{(x-1)(x+1)}{x-1} = x + 1$ tend vers $2$."
+        },
+        {
+          "q": "$X \\sim B(10; 0{,}5)$. Espérance de $X$ :",
+          "options": ["$2{,}5$", "$5$", "$10$", "$0{,}5$"],
+          "reponse": 1,
+          "explication": "$\\mathbb{E}(X) = np = 10 \\times 0{,}5 = 5$."
+        }
+      ]
+    }
+  ]
+}
