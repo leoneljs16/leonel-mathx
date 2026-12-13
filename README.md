@@ -3,6 +3,9 @@
 Plateforme de mathématiques **100 % statique** publiée exclusivement sur **GitHub Pages** :
 cours, exercices corrigés, ressources et quiz interactifs, du collège à la terminale.
 
+> **Site en ligne : <https://leoneljs16.github.io/leonel-mathx/>**
+> Dépôt : <https://github.com/leoneljs16/leonel-mathx>
+
 - **Front-end uniquement** : HTML5, CSS3, Bootstrap 5, JavaScript.
 - **Aucun back-end** : pas de Django, pas de PHP, pas de Node.js côté serveur, pas de PostgreSQL.
 - **Contenus dans des fichiers JSON** : on modifie un fichier JSON, le site se met à jour au prochain *push*.
@@ -216,6 +219,9 @@ node --check site/js/*.js       # syntaxe JavaScript
 
 ### 5.1 Préparation du dépôt `leonel-mathx`
 
+> Le dépôt **<https://github.com/leoneljs16/leonel-mathx>** existe déjà et le code y est
+> poussé (`origin/main`). Les commandes ci-dessous servent à le recréer ou à cloner ailleurs.
+
 ```bash
 # depuis la racine du projet
 git init
@@ -244,7 +250,8 @@ Il faut seulement, **une seule fois**, choisir la source de Pages :
 
 > **Settings → Pages → Source : GitHub Actions**
 
-L'URL publique sera : `https://<votre-compte>.github.io/leonel-mathx/`
+L'URL publique est : **<https://leoneljs16.github.io/leonel-mathx/>**
+(déjà configurée : `Settings → Pages → Source : GitHub Actions`)
 
 > Aucun hébergement externe n'est utilisé : GitHub Pages est la seule solution de
 > publication du projet.
