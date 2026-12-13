@@ -135,9 +135,47 @@ jobs:
       - name: Installer Buildozer
         run: |
           python -m pip install --upgrade pip setuptools wheel
-          python -m pip install buildozer
+          python -m pip install "buildozer==1.6.0"
           buildozer --version
           cython --version
+
+      - name: Corriger le choix des build-tools (bogue upstream)
+        run: |
+          python - <<'PY'
+          import pathlib
+
+          import buildozer.targets.android as m
+
+          path = pathlib.Path(m.__file__)
+          src = path.read_text()
+
+          old = "latest_v_build_tools = sorted(available_v_build_tools)[-1]"
+          new = (
+              "stable_v_build_tools = [v for v in available_v_build_tools "
+              "if not getattr(v, 'is_prerelease', False)]\n"
+              "        latest_v_build_tools = sorted("
+              "stable_v_build_tools or available_v_build_tools)[-1]"
+          )
+
+          if new in src:
+              print("patch deja applique")
+          elif old in src:
+              path.write_text(src.replace(old, new, 1))
+              print("patch applique dans", path)
+          else:
+              raise SystemExit(
+                  "Ancre introuvable dans buildozer/targets/android.py : "
+                  "le bogue a peut-etre ete corrige en amont. "
+                  "Revoir le patch avant de relancer."
+              )
+
+          # verification: le module doit toujours s'importer et contenir le patch
+          import importlib
+
+          importlib.reload(m)
+          assert "stable_v_build_tools" in path.read_text()
+          print("verification OK")
+          PY
 
       - name: Cache SDK / NDK Android
         uses: actions/cache@v4
