@@ -25,12 +25,12 @@ class ObjectifsScreen(EcranBase):
             )
         )
 
-        self.ajouter(TextePedago("[b]Objectifs[/b]", taille=15))
+        self.ajouter(TextePedago("**Objectifs**", taille=15))
         for objectif in intro["objectifs"]:
             self.ajouter(TextePedago("• " + objectif, taille=13))
 
         if intro.get("prerequis"):
-            self.ajouter(TextePedago("[b]Prérequis[/b]", taille=15))
+            self.ajouter(TextePedago("**Prérequis**", taille=15))
             for i, prerequis in enumerate(intro["prerequis"], start=1):
                 self.ajouter(TextePedago(f"{i}. {prerequis}", taille=13))
 

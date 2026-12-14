@@ -33,6 +33,11 @@ class MathEduX6eApp(App):
         )
 
         from app.screens.accueil import AccueilScreen
+        from app.screens.banque import (
+            BanqueExercicesScreen,
+            ExerciceDetailScreen,
+        )
+        from app.screens.calculatrice import CalculatriceScreen
         from app.screens.chapitres import (
             ChapitreScreen,
             ChapitresScreen,
@@ -45,6 +50,7 @@ class MathEduX6eApp(App):
         )
         from app.screens.objectifs import ObjectifsScreen
         from app.screens.progression import ProgressionScreen
+        from app.screens.seance import SeanceScreen
 
         routeur = Routeur()
         for nom, classe in (
@@ -57,6 +63,10 @@ class MathEduX6eApp(App):
             ("enseignant_menu", EspaceEnseignantScreen),
             ("progression", ProgressionScreen),
             ("objectifs", ObjectifsScreen),
+            ("banque", BanqueExercicesScreen),
+            ("exercice", ExerciceDetailScreen),
+            ("seance", SeanceScreen),
+            ("calculatrice", CalculatriceScreen),
         ):
             routeur.enregistrer_fabrique(nom, classe)
 

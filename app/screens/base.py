@@ -6,6 +6,7 @@ from kivy.properties import BooleanProperty
 from kivy.uix.button import Button
 from kivy.uix.screenmanager import Screen
 from kivy.uix.scrollview import ScrollView
+from kivy.uix.spinner import Spinner
 from kivy.uix.textinput import TextInput
 from kivy.uix.boxlayout import BoxLayout
 
@@ -30,6 +31,28 @@ KV_BASE = """
     font_size: "15sp"
     bold: True
 
+<BoutonSelection>:
+    size_hint_y: None
+    height: dp(46)
+    background_normal: ""
+    background_down: ""
+    background_color: app.theme.accent if self.selectionne else app.theme.surface
+    color: (1, 1, 1, 1) if self.selectionne else app.theme.texte
+    font_size: "13.5sp"
+    halign: "left"
+    valign: "middle"
+    text_size: self.width - dp(22), self.height - dp(6)
+
+<FiltreSpinner>:
+    size_hint_y: None
+    height: dp(44)
+    background_normal: ""
+    background_down: ""
+    background_color: app.theme.surface
+    color: app.theme.texte
+    font_size: "13sp"
+    bold: True
+
 <ChampSaisie>:
     size_hint_y: None
     height: dp(50)
@@ -49,6 +72,16 @@ class BoutonLarge(Button):
     """Bouton pleine largeur : primaire (accent) ou secondaire (surface)."""
 
     primaire = BooleanProperty(True)
+
+
+class BoutonSelection(Button):
+    """Bouton a bascule (selection de lecons / exercices / options)."""
+
+    selectionne = BooleanProperty(False)
+
+
+class FiltreSpinner(Spinner):
+    """Liste deroulante de filtre (chapitre, niveau...)."""
 
 
 class ChampSaisie(TextInput):

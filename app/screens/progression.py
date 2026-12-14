@@ -2,6 +2,7 @@
 
 from kivy.metrics import dp
 from kivy.uix.gridlayout import GridLayout
+from kivy.utils import escape_markup
 
 from app.components.carte import Carte
 from app.components.texte import TextePedago
@@ -53,16 +54,16 @@ class ProgressionScreen(EcranBase):
             )
 
         # Badges
-        self.ajouter(TextePedago("[b]Badges[/b]", taille=15))
+        self.ajouter(TextePedago("**Badges**", taille=15))
         if stats["badges"]:
             for badge in stats["badges"]:
-                self.ajouter(
-                    TextePedago(
-                        f"[color=#00A86B]✓[/color] [b]{badge['nom']}[/b] — "
-                        f"{badge['description']}",
-                        taille=13,
-                    )
+                ligne = TextePedago("", taille=13)
+                ligne.text = (
+                    "[color=#00A86B]✓[/color] "
+                    f"**{escape_markup(badge['nom'])}** — "
+                    f"{escape_markup(badge['description'])}"
                 )
+                self.ajouter(ligne)
         else:
             self.ajouter(
                 TextePedago(
@@ -81,7 +82,7 @@ class ProgressionScreen(EcranBase):
             )
 
         # Activites recentes
-        self.ajouter(TextePedago("[b]Activités récentes[/b]", taille=15))
+        self.ajouter(TextePedago("**Activités récentes**", taille=15))
         activites = progression_service.activites(limit=8)
         if activites:
             for ligne in activites:

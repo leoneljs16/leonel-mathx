@@ -126,7 +126,7 @@ class EnseignantLoginScreen(EcranBase):
 
 
 class EspaceEnseignantScreen(EcranBase):
-    """Menu enseignant (session ouverte) : cours, objectifs, progression."""
+    """Menu enseignant (session ouverte) : outils de preparation."""
 
     def __init__(self, **kwargs):
         super().__init__(titre="Espace enseignant", **kwargs)
@@ -135,8 +135,8 @@ class EspaceEnseignantScreen(EcranBase):
         self.vider()
         self.ajouter(
             TextePedago(
-                "**Session enseignant ouverte** — navigation libre dans "
-                "les contenus du cours.",
+                "**Session enseignant ouverte** — prépare tes séances, "
+                "explore la banque d'exercices et suis la progression.",
                 taille=14,
             )
         )
@@ -144,6 +144,12 @@ class EspaceEnseignantScreen(EcranBase):
             _cartes(self, (
                 ("∑", "Consulter les cours", "Chapitres, leçons, bilans",
                  "chapitres"),
+                ("✎", "Banque d'exercices", "23 exercices filtrables",
+                 "banque"),
+                ("▤", "Préparer une séance", "Sélection + export PDF",
+                 "seance"),
+                ("±", "Calculatrice", "Priorités et opérations",
+                 "calculatrice"),
                 ("◎", "Objectifs & prérequis", "Programme de la classe",
                  "objectifs"),
                 ("★", "Progression", "Statistiques de travail",

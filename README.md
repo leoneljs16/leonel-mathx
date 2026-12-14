@@ -22,7 +22,7 @@ Plateforme de mathématiques **Léonel MathX** — deux projets dans un même d�
 |---|---|---|
 | 1 | Analyse du support, architecture, schéma de contenus, conversion des 6 chapitres + 23 exercices | ✅ fait |
 | 2 | Identité visuelle, thème clair/sombre, navigation, accueil, chapitres/leçons, progression, objectifs, espaces + login enseignant | ✅ fait |
-| 3 | Espace enseignant (suivi, gestion des contenus) | ⬜ à venir |
+| 3 | Espace enseignant : banque d'exercices filtrable, préparation de séance + export PDF, calculatrice | ✅ fait |
 | 4 | Espace élève complet (exercices interactifs, quiz notés) | ⬜ à venir |
 | 5 | Moteur de rendu mathématique (KaTeX hors ligne) | ⬜ |
 | 6 | Atelier de géométrie dynamique | ⬜ |
@@ -63,7 +63,7 @@ app/content/
   l'équipe pédagogique et sont marqués `origine: "corige-application"`.
 - Validation : `python3 tests/test_content.py` (ou `python3 tests/run_tests.py`).
 
-## A.3. Interface et navigation (Phase 2)
+## A.3. Interface et navigation (Phases 2 et 3)
 
 ```
 main.py                     ← MathEduX6eApp : routeur + thème + préférences
@@ -74,20 +74,31 @@ app/
 │   ├── bloc_view.py        ← paragraphes, listes, tableaux, boîtes colorées
 │   └── figure_view.py      ← rendu canvas des 7 figures JSON
 ├── screens/                ← accueil, chapitres/leçons, progression,
-│                             objectifs, espaces élève/enseignant (login local)
-├── services/               ← contenu JSON, progression, authentification
-├── database/               ← SQLite (progression, activités, préférences)
+│                             objectifs, espaces (login local),
+│                             banque + détail d'exercice, préparation de
+│                             séance, calculatrice
+├── services/               ← contenu JSON, progression, authentification,
+│                             séances (SQLite), export PDF (pur Python),
+│                             calculatrice (priorités)
+├── database/               ← SQLite (progression, séances, activités, préf.)
 └── content/                ← contenus pédagogiques éditables (JSON)
 ```
 
 - **Thème** bleu nuit / blanc : bouton `◐` sur l'accueil, mémorisé en base.
 - **Navigation** : routeur avec historique (bouton `←`), écrans créés à la demande.
 - **Espace enseignant** : mot de passe défini localement à la première
-  utilisation (empreinte SHA-256, 100 % hors ligne).
+  utilisation (empreinte SHA-256, 100 % hors ligne) → menu à 6 outils.
+- **Banque d'exercices** : 23 exercices filtrables par chapitre et niveau,
+  consultation avec énoncé et corrigé affichable.
+- **Préparation de séance** : sélection de leçons/exercices du chapitre,
+  titre, notes, corrigés optionnels, enregistrement SQLite, **export PDF**
+  (générateur pur Python Helvetica/WinAnsi — aucune dépendance ajoutée).
+- **Calculatrice** : priorités (× et ÷ avant + et −), unaires (x², √, 1/x,
+  %, ±), `Ans`, gestion d'erreur (division par 0, racine négative).
 - **Rendu des formules** : convertisseur LaTeX → unicode natif (repli de KaTeX,
   Phase 5), testé par `tests/test_math_native.py`.
 - **Tests** : `python3 tests/run_tests.py` (contenus, spec, convertisseur,
-  interface — 35 tests, sans appareil Android).
+  interface, Phase 3 — 51 tests, sans appareil Android).
 
 ## A.4. Compiler l'APK (100 % cloud)
 

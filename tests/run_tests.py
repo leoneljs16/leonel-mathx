@@ -27,6 +27,7 @@ def main():
     failures += _run("test_spec.py")
     failures += _run("test_math_native.py")
     failures += _run("test_app.py")
+    failures += _run("test_phase3.py")
     print(f"\nTOTAL FAILURES: {len(failures)}")
     return 1 if failures else 0
 

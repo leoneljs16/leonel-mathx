@@ -42,6 +42,13 @@ CREATE TABLE IF NOT EXISTS constructions (
     donnees TEXT NOT NULL,
     ts REAL NOT NULL
 );
+CREATE TABLE IF NOT EXISTS seances (
+    id TEXT PRIMARY KEY,
+    titre TEXT NOT NULL,
+    chapitre_id TEXT,
+    donnees TEXT NOT NULL,
+    ts REAL NOT NULL
+);
 """
 
 _conn = None

@@ -75,14 +75,14 @@ class ChapitreScreen(EcranBase):
         if chapitre.get("objectifs"):
             from app.components.bloc_view import construire
 
-            self.ajouter(TextePedago("[b]Objectifs[/b]", taille=15))
+            self.ajouter(TextePedago("**Objectifs**", taille=15))
             for widget in construire([
                 {"type": "liste", "enumere": True,
                  "items": chapitre["objectifs"]}
             ]):
                 self.ajouter(widget)
 
-        self.ajouter(TextePedago("[b]Leçons[/b]", taille=15))
+        self.ajouter(TextePedago("**Leçons**", taille=15))
         for i, lecon in enumerate(chapitre["lecons"], start=1):
             carte = Carte(
                 icone=str(i),
@@ -97,7 +97,7 @@ class ChapitreScreen(EcranBase):
             self.ajouter(carte)
 
         if chapitre.get("bilan"):
-            self.ajouter(TextePedago("[b]Bilan du chapitre[/b]", taille=15))
+            self.ajouter(TextePedago("**Bilan du chapitre**", taille=15))
             from app.components.bloc_view import conteneur
 
             self.ajouter(conteneur(chapitre["bilan"]))

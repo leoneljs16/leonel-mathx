@@ -48,10 +48,10 @@ class AccueilScreen(EcranBase):
         stats = content_service.statistiques()
         self.ajouter(
             TextePedago(
-                f"[b]{stats['chapitres']}[/b] chapitres · "
-                f"[b]{stats['lecons']}[/b] leçons · "
-                f"[b]{stats['exercices']}[/b] exercices · "
-                f"[b]{stats['figures']}[/b] figures",
+                f"**{stats['chapitres']}** chapitres · "
+                f"**{stats['lecons']}** leçons · "
+                f"**{stats['exercices']}** exercices · "
+                f"**{stats['figures']}** figures",
                 taille=13,
                 aligne="center",
             )
@@ -75,7 +75,7 @@ class AccueilScreen(EcranBase):
             grille.add_widget(carte)
         self.ajouter(grille)
 
-        self.ajouter(TextePedago("[b]Activités récentes[/b]", taille=14))
+        self.ajouter(TextePedago("**Activités récentes**", taille=14))
         activites = progression_service.activites(limit=5)
         if activites:
             for ligne in activites:
