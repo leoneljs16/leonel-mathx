@@ -1,0 +1,181 @@
+{
+  "id": "ch6-donnees",
+  "ordre": 6,
+  "composante": "VI",
+  "titre": "Données et probabilités",
+  "resume": "Lecture des diagrammes, moyenne, médiane et mode des séries statistiques.",
+  "objectifs": [
+    "Lire et interpréter des diagrammes.",
+    "Calculer la moyenne, la médiane et le mode d'une série statistique."
+  ],
+  "prerequis": [
+    "Connaître la notion de diagramme simple.",
+    "Savoir additionner et diviser des nombres."
+  ],
+  "lecons": [
+    {
+      "id": "lecon-diagrammes",
+      "titre": "Les diagrammes",
+      "blocs": [
+        {
+          "type": "definition",
+          "titre": "Diagramme à pictogrammes",
+          "corps": [
+            { "type": "paragraphe", "texte": "Un diagramme à pictogrammes présente les résultats d'une enquête à l'aide d'**images** appelées pictogrammes." },
+            { "type": "paragraphe", "texte": "**Comment le lire ?**" },
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "Le diagramme a toujours un **titre** qui présente le sujet de l'enquête.",
+                "Les **catégories** précisent les informations recueillies.",
+                "Chaque pictogramme correspond à une donnée."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "definition",
+          "titre": "Diagramme à ligne brisée",
+          "corps": [
+            { "type": "paragraphe", "texte": "Un diagramme à ligne brisée présente les résultats d'une enquête qui **évoluent dans le temps** sous la forme d'une ligne brisée." },
+            { "type": "paragraphe", "texte": "**Parties du diagramme :**" },
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "Un **titre** présentant le sujet.",
+                "Un **axe horizontal** présentant les unités de temps (mois, jours, heures...).",
+                "Un **axe vertical** indiquant le nombre de données recueillies."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "definition",
+          "titre": "Diagramme à bandes",
+          "corps": [
+            { "type": "paragraphe", "texte": "Un diagramme à bandes présente les résultats d'une enquête sous la forme de **bandes verticales**." },
+            { "type": "paragraphe", "texte": "La hauteur de chaque bande indique le nombre de données de chaque catégorie." }
+          ]
+        },
+        { "type": "figure", "ref": "fig-diagramme-barres", "legende": "Exemple de diagramme à bandes" }
+      ]
+    },
+    {
+      "id": "lecon-moyenne-mediane-mode",
+      "titre": "Moyenne, médiane et mode",
+      "blocs": [
+        {
+          "type": "definition",
+          "titre": "Moyenne",
+          "corps": [
+            { "type": "paragraphe", "texte": "La moyenne d'une série de valeurs est égale à la **somme de toutes les valeurs** divisée par l'**effectif total** de la série." },
+            { "type": "math", "latex": "\\text{Moyenne} = \\dfrac{\\text{somme des valeurs}}{\\text{effectif total}}", "bloc": true }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemples",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Exemple 1 — Moyenne simple :** Koto a obtenu les notes : 12, 15, 9." },
+            { "type": "math", "latex": "\\text{Moyenne} = \\dfrac{12 + 15 + 9}{3} = \\dfrac{36}{3} = 12", "bloc": true },
+            { "type": "paragraphe", "texte": "**Exemple 2 — Moyenne à partir d'un tableau :**" },
+            {
+              "type": "tableau",
+              "entetes": ["Note", "7", "9", "10", "11", "12", "14", "15", "17"],
+              "lignes": [["Effectif", "2", "3", "2", "5", "7", "3", "2", "1"]]
+            },
+            { "type": "math", "latex": "\\text{Moyenne} = \\dfrac{7 \\times 2 + 9 \\times 3 + 10 \\times 2 + 11 \\times 5 + 12 \\times 7 + 14 \\times 3 + 15 \\times 2 + 17 \\times 1}{25}", "bloc": true },
+            { "type": "math", "latex": "= \\dfrac{14 + 27 + 20 + 55 + 84 + 42 + 30 + 17}{25} = \\dfrac{289}{25} = 11{,}56", "bloc": true }
+          ]
+        },
+        {
+          "type": "definition",
+          "titre": "Médiane",
+          "corps": [
+            { "type": "paragraphe", "texte": "Lorsqu'une série statistique est **ordonnée**, la médiane est la valeur qui partage cette série en deux séries de même effectif." },
+            { "type": "paragraphe", "texte": "Il y a autant de valeurs inférieures à la médiane que de valeurs supérieures." }
+          ]
+        },
+        {
+          "type": "methode",
+          "titre": "Calcul de la médiane",
+          "corps": [
+            {
+              "type": "liste",
+              "enumere": true,
+              "items": [
+                "On **ordonne** la série du plus petit au plus grand.",
+                "On calcule l'**effectif total** $n$.",
+                "Si $n$ est **impair** : la médiane est la $\\dfrac{n+1}{2}$e valeur.",
+                "Si $n$ est **pair** : la médiane est la moyenne entre les valeurs $\\dfrac{n}{2}$ et $\\dfrac{n}{2}+1$."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple 1 — Effectif impair",
+          "corps": [
+            { "type": "paragraphe", "texte": "Série : $7\\,;\\,4\\,;\\,13\\,;\\,14\\,;\\,9\\,;\\,2\\,;\\,16$" },
+            { "type": "paragraphe", "texte": "Série ordonnée : $2\\,;\\,4\\,;\\,7\\,;\\,9\\,;\\,13\\,;\\,14\\,;\\,16$" },
+            { "type": "paragraphe", "texte": "Effectif total : $n = 7$ (impair)." },
+            { "type": "math", "latex": "\\text{Position} = \\dfrac{7+1}{2} = 4. \\text{ La médiane est la 4e valeur.}", "bloc": true },
+            { "type": "math", "latex": "\\text{Médiane} = 9", "bloc": true }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple 2 — Effectif pair",
+          "corps": [
+            { "type": "paragraphe", "texte": "Série : $8\\,;\\,14\\,;\\,3\\,;\\,19\\,;\\,24\\,;\\,52\\,;\\,1\\,;\\,6\\,;\\,10\\,;\\,37$" },
+            { "type": "paragraphe", "texte": "Série ordonnée : $1\\,;\\,3\\,;\\,6\\,;\\,8\\,;\\,10\\,;\\,14\\,;\\,19\\,;\\,24\\,;\\,37\\,;\\,52$" },
+            { "type": "paragraphe", "texte": "Effectif total : $n = 10$ (pair). Position : les 5e et 6e valeurs." },
+            { "type": "math", "latex": "\\text{Médiane} = \\dfrac{10 + 14}{2} = 12", "bloc": true }
+          ]
+        },
+        {
+          "type": "definition",
+          "titre": "Mode",
+          "corps": [
+            { "type": "paragraphe", "texte": "Le mode d'une série statistique est la valeur qui a le **plus grand effectif**." },
+            { "type": "paragraphe", "texte": "Remarque : il peut y avoir **plusieurs modes**." }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "Notes sur 20 obtenues par une classe de 30 élèves :" },
+            {
+              "type": "tableau",
+              "entetes": ["Note", "1", "2", "3", "4", "6", "7", "8", "9", "10", "11", "13", "16"],
+              "lignes": [["Effectif", "0", "1", "2", "1", "2", "3", "5", "6", "2", "3", "2", "1"]]
+            },
+            { "type": "paragraphe", "texte": "Le mode est la note avec le plus grand effectif. Ici, la note 9 a l'effectif le plus grand (6)." },
+            { "type": "math", "latex": "\\text{Mode} = 9", "bloc": true }
+          ]
+        }
+      ]
+    }
+  ],
+  "bilan": [
+    {
+      "type": "retenir",
+      "titre": "À retenir absolument — Données",
+      "corps": [
+        {
+          "type": "liste",
+          "enumere": false,
+          "items": [
+            "Moyenne $= \\dfrac{\\text{somme des valeurs}}{\\text{effectif total}}$.",
+            "Médiane = valeur centrale d'une série ordonnée.",
+            "Mode = valeur la plus fréquente."
+          ]
+        }
+      ]
+    }
+  ],
+  "exercice_ids": ["ex-n2-18", "ex-n2-19"]
+}

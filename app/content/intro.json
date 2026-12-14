@@ -1,0 +1,21 @@
+{
+  "titre": "Mathématiques 6e",
+  "sous_titre": "Comprendre, raisonner, construire et réussir",
+  "edition": "FRP Mathématiques — Classe de 6e — T6, édition révisée (2024-2025)",
+  "source": "T6/cours_6e.tex — Ministère de l'Éducation Nationale (Madagascar)",
+  "objectifs": [
+    "**Composante I — Nombres :** manipuler les fractions, les nombres décimaux, les fractions impropres, les nombres fractionnaires, effectuer des conversions, comparer et ranger des nombres décimaux, comprendre les critères de divisibilité, calculer le PPCM et le PGCD.",
+    "**Composante II — Opérations :** appliquer les règles de priorité des opérations, multiplier et diviser des nombres par 10, 100, 1000.",
+    "**Composante III — Algèbre :** reconnaître une situation de proportionnalité, déterminer le coefficient de proportionnalité, lire et compléter un tableau de proportionnalité.",
+    "**Composante IV — Géométrie :** identifier et classer les quadrilatères, connaître leurs propriétés, calculer des angles dans un triangle et un quadrilatère, construire des figures géométriques, comprendre les transformations géométriques, placer des points dans un plan cartésien.",
+    "**Composante V — Mesure :** connaître la relation rayon—diamètre, calculer les aires d'un rectangle, d'un parallélogramme et d'un triangle, effectuer des conversions d'unités.",
+    "**Composante VI — Données et probabilités :** lire et interpréter des diagrammes, calculer la moyenne, la médiane et le mode d'une série statistique."
+  ],
+  "prerequis": [
+    "Connaître les nombres entiers naturels et les opérations de base (addition, soustraction, multiplication, division).",
+    "Savoir lire et écrire des nombres entiers.",
+    "Connaître les formes géométriques de base : carré, rectangle, triangle, cercle.",
+    "Savoir utiliser une règle et un compas pour tracer des segments.",
+    "Connaître la notion de diagramme simple."
+  ]
+}

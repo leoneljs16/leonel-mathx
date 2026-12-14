@@ -1,0 +1,495 @@
+{
+  "exercices": [
+    {
+      "id": "ex-n1-1",
+      "niveau": 1,
+      "niveau_libelle": "Je m'entraîne",
+      "composantes": ["I"],
+      "chapitres": ["ch1-nombres"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Convertir $5\\dfrac{3}{8}$ en fraction impropre." }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "**Méthode (formule rapide) :** dénominateur × entier + numérateur." },
+        { "type": "math", "latex": "8 \\times 5 + 3 = 40 + 3 = 43", "bloc": true },
+        { "type": "paragraphe", "texte": "Le dénominateur ne change pas :" },
+        { "type": "math", "latex": "5\\dfrac{3}{8} = \\dfrac{43}{8}", "bloc": true }
+      ],
+      "bareme": "1 point",
+      "origine": "support-cours",
+      "tags": ["fractions", "conversion"]
+    },
+    {
+      "id": "ex-n1-2",
+      "niveau": 1,
+      "niveau_libelle": "Je m'entraîne",
+      "composantes": ["I"],
+      "chapitres": ["ch1-nombres"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Convertir $\\dfrac{47}{6}$ en nombre fractionnaire." }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "**Division euclidienne** du numérateur par le dénominateur :" },
+        { "type": "math", "latex": "47 \\div 6 = 7 \\text{ reste } 5", "bloc": true },
+        { "type": "paragraphe", "texte": "Le quotient (7) donne l'entier, le reste (5) donne le numérateur, le dénominateur reste 6 :" },
+        { "type": "math", "latex": "\\dfrac{47}{6} = 7\\dfrac{5}{6}", "bloc": true }
+      ],
+      "bareme": "1 point",
+      "origine": "support-cours",
+      "tags": ["fractions", "conversion"]
+    },
+    {
+      "id": "ex-n1-3",
+      "niveau": 1,
+      "niveau_libelle": "Je m'entraîne",
+      "composantes": ["I"],
+      "chapitres": ["ch1-nombres"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Écrire $0{,}037$ sous forme de fraction décimale." }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "On écrit le nombre sans virgule au numérateur : 37." },
+        { "type": "paragraphe", "texte": "Il y a **3 chiffres** après la virgule, donc le dénominateur est $1\\,000$." },
+        { "type": "math", "latex": "0{,}037 = \\dfrac{37}{1\\,000}", "bloc": true }
+      ],
+      "bareme": "1 point",
+      "origine": "support-cours",
+      "tags": ["decimaux", "ecriture"]
+    },
+    {
+      "id": "ex-n1-4",
+      "niveau": 1,
+      "niveau_libelle": "Je m'entraîne",
+      "composantes": ["I"],
+      "chapitres": ["ch1-nombres"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Écrire $\\dfrac{247}{1\\,000}$ sous forme de nombre décimal." }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "Le dénominateur $1\\,000$ possède **3 zéros** : on décale la virgule de 3 rangs vers la gauche à partir du numérateur 247." },
+        { "type": "math", "latex": "\\dfrac{247}{1\\,000} = 0{,}247", "bloc": true }
+      ],
+      "bareme": "1 point",
+      "origine": "support-cours",
+      "tags": ["decimaux", "ecriture"]
+    },
+    {
+      "id": "ex-n1-5",
+      "niveau": 1,
+      "niveau_libelle": "Je m'entraîne",
+      "composantes": ["I"],
+      "chapitres": ["ch1-nombres"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Comparer : $3{,}452$ … $3{,}425$." }
+      ],
+      "corriges": [
+        { "type": "liste", "enumere": true, "items": [
+          "Parties entières : $3 = 3$ (égales).",
+          "Dixièmes : $4 = 4$ (égaux).",
+          "Centièmes : $5$ et $2$. Comme $5 > 2$ :"
+        ] },
+        { "type": "math", "latex": "3{,}452 > 3{,}425", "bloc": true }
+      ],
+      "bareme": "1 point",
+      "origine": "support-cours",
+      "tags": ["decimaux", "comparaison"]
+    },
+    {
+      "id": "ex-n1-6",
+      "niveau": 1,
+      "niveau_libelle": "Je m'entraîne",
+      "composantes": ["I"],
+      "chapitres": ["ch1-nombres"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Ranger dans l'ordre croissant : $2{,}7$ ; $2{,}07$ ; $2{,}71$ ; $2{,}17$ ; $2{,}007$." }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "Parties entières égales (2). On compare les dixièmes : 0 (dans $2{,}07$ et $2{,}007$), 1 (dans $2{,}17$), 7 (dans $2{,}7$ et $2{,}71$)." },
+        { "type": "paragraphe", "texte": "Puis les centièmes pour $2{,}07$ et $2{,}007$ : 7 > 0." },
+        { "type": "math", "latex": "2{,}007 < 2{,}07 < 2{,}17 < 2{,}7 < 2{,}71", "bloc": true }
+      ],
+      "bareme": "2 points",
+      "origine": "support-cours",
+      "tags": ["decimaux", "rangement"]
+    },
+    {
+      "id": "ex-n1-7",
+      "niveau": 1,
+      "niveau_libelle": "Je m'entraîne",
+      "composantes": ["II"],
+      "chapitres": ["ch2-operations"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Calculer : $4{,}56 \\times 100$." }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "Multiplier par 100 revient à déplacer la virgule de **2 rangs vers la droite** :" },
+        { "type": "math", "latex": "4{,}56 \\times 100 = 456", "bloc": true }
+      ],
+      "bareme": "1 point",
+      "origine": "support-cours",
+      "tags": ["operations", "virgule"]
+    },
+    {
+      "id": "ex-n1-8",
+      "niveau": 1,
+      "niveau_libelle": "Je m'entraîne",
+      "composantes": ["II"],
+      "chapitres": ["ch2-operations"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Calculer : $783 \\div 1\\,000$." }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "Diviser par 1 000 revient à déplacer la virgule de **3 rangs vers la gauche** (on ajoute des zéros si nécessaire) :" },
+        { "type": "math", "latex": "783 \\div 1\\,000 = 0{,}783", "bloc": true }
+      ],
+      "bareme": "1 point",
+      "origine": "support-cours",
+      "tags": ["operations", "virgule"]
+    },
+    {
+      "id": "ex-n1-9",
+      "niveau": 1,
+      "niveau_libelle": "Je m'entraîne",
+      "composantes": ["I"],
+      "chapitres": ["ch1-nombres"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Le nombre $12\\,456$ est-il divisible par 2, par 3 et par 5 ?" }
+      ],
+      "corriges": [
+        { "type": "liste", "enumere": false, "items": [
+          "**Par 2 :** le chiffre des unités est 6, qui est pair → **oui**, $12\\,456$ est divisible par 2.",
+          "**Par 5 :** le chiffre des unités n'est ni 0 ni 5 → **non**, $12\\,456$ n'est pas divisible par 5.",
+          "**Par 3 :** somme des chiffres : $1 + 2 + 4 + 5 + 6 = 18$, et 18 est divisible par 3 ($18 \\div 3 = 6$) → **oui**, $12\\,456$ est divisible par 3."
+        ] }
+      ],
+      "bareme": "2 points (0,5 par critère + justification)",
+      "origine": "support-cours",
+      "tags": ["divisibilite"]
+    },
+    {
+      "id": "ex-n1-10",
+      "niveau": 1,
+      "niveau_libelle": "Je m'entraîne",
+      "composantes": ["I"],
+      "chapitres": ["ch1-nombres"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Quel est le PPCM de 4 et 6 ?" }
+      ],
+      "corriges": [
+        { "type": "liste", "enumere": false, "items": [
+          "Multiples de 4 : $4, 8, 12, 16, 20, 24, \\ldots$",
+          "Multiples de 6 : $6, 12, 18, 24, \\ldots$",
+          "Multiples communs : $12, 24, \\ldots$ — le plus petit est 12."
+        ] },
+        { "type": "math", "latex": "\\PPCM(4, 6) = 12", "bloc": true }
+      ],
+      "bareme": "1 point",
+      "origine": "support-cours",
+      "tags": ["ppcm"]
+    },
+    {
+      "id": "ex-n1-11",
+      "niveau": 1,
+      "niveau_libelle": "Je m'entraîne",
+      "composantes": ["I"],
+      "chapitres": ["ch1-nombres"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Quel est le PGCD de 12 et 18 ?" }
+      ],
+      "corriges": [
+        { "type": "liste", "enumere": false, "items": [
+          "Diviseurs de 12 : $1, 2, 3, 4, 6, 12$",
+          "Diviseurs de 18 : $1, 2, 3, 6, 9, 18$",
+          "Diviseurs communs : $1, 2, 3, 6$ — le plus grand est 6."
+        ] },
+        { "type": "math", "latex": "\\PGCD(12, 18) = 6", "bloc": true },
+        { "type": "paragraphe", "texte": "Vérification : $\\PPCM(12,18) \\times \\PGCD(12,18) = 36 \\times 6 = 216 = 12 \\times 18$ ✓" }
+      ],
+      "bareme": "1 point",
+      "origine": "support-cours",
+      "tags": ["pgcd"]
+    },
+    {
+      "id": "ex-n2-12",
+      "niveau": 2,
+      "niveau_libelle": "Je consolide",
+      "composantes": ["IV"],
+      "chapitres": ["ch4-geometrie"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Dans un triangle $ABC$, on a $\\widehat{A} = 65°$ et $\\widehat{B} = 48°$. Calculer $\\widehat{C}$." }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "La somme des angles d'un triangle est $180°$ :" },
+        { "type": "math", "latex": "\\widehat{C} = 180° - (65° + 48°) = 180° - 113° = 67°", "bloc": true }
+      ],
+      "bareme": "1 point",
+      "origine": "support-cours",
+      "tags": ["angles", "triangle"]
+    },
+    {
+      "id": "ex-n2-13",
+      "niveau": 2,
+      "niveau_libelle": "Je consolide",
+      "composantes": ["IV"],
+      "chapitres": ["ch4-geometrie"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Dans un quadrilatère $EFGH$, on a $\\widehat{E} = 95°$, $\\widehat{F} = 110°$ et $\\widehat{G} = 80°$. Calculer $\\widehat{H}$." }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "La somme des angles d'un quadrilatère est $360°$ :" },
+        { "type": "math", "latex": "\\widehat{H} = 360° - (95° + 110° + 80°) = 360° - 285° = 75°", "bloc": true }
+      ],
+      "bareme": "1 point",
+      "origine": "support-cours",
+      "tags": ["angles", "quadrilatere"]
+    },
+    {
+      "id": "ex-n2-14",
+      "niveau": 2,
+      "niveau_libelle": "Je consolide",
+      "composantes": ["III"],
+      "chapitres": ["ch3-algebre"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Un tableau de proportionnalité est donné :" },
+        {
+          "type": "tableau",
+          "entetes": ["$x$", "2", "5", "8", "10"],
+          "lignes": [["$y$", "6", "15", "24", "30"]]
+        },
+        { "type": "paragraphe", "texte": "Ce tableau est-il un tableau de proportionnalité ? Si oui, quel est le coefficient ?" }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "On divise chaque nombre de la deuxième ligne par le nombre correspondant de la première :" },
+        { "type": "math", "latex": "\\dfrac{6}{2} = 3,\\quad \\dfrac{15}{5} = 3,\\quad \\dfrac{24}{8} = 3,\\quad \\dfrac{30}{10} = 3", "bloc": true },
+        { "type": "paragraphe", "texte": "On trouve **le même résultat partout** : c'est un tableau de proportionnalité, de coefficient $a = 3$." },
+        { "type": "math", "latex": "y = 3x", "bloc": true }
+      ],
+      "bareme": "2 points (1 vérification + 1 coefficient)",
+      "origine": "support-cours",
+      "tags": ["proportionnalite"]
+    },
+    {
+      "id": "ex-n2-15",
+      "niveau": 2,
+      "niveau_libelle": "Je consolide",
+      "composantes": ["V"],
+      "chapitres": ["ch5-mesure"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Calculer l'aire d'un rectangle de longueur 12 cm et de largeur 7,5 cm." }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "Aire d'un rectangle : $A = l \\times L$." },
+        { "type": "math", "latex": "A = 12 \\times 7{,}5 = 90 \\text{ cm}^2", "bloc": true }
+      ],
+      "bareme": "1 point",
+      "origine": "support-cours",
+      "tags": ["aires", "rectangle"]
+    },
+    {
+      "id": "ex-n2-16",
+      "niveau": 2,
+      "niveau_libelle": "Je consolide",
+      "composantes": ["V"],
+      "chapitres": ["ch5-mesure"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Calculer l'aire d'un triangle de base 14 cm et de hauteur 9 cm." }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "Aire d'un triangle : $A = \\dfrac{b \\times h}{2}$." },
+        { "type": "math", "latex": "A = \\dfrac{14 \\times 9}{2} = \\dfrac{126}{2} = 63 \\text{ cm}^2", "bloc": true }
+      ],
+      "bareme": "1 point",
+      "origine": "support-cours",
+      "tags": ["aires", "triangle"]
+    },
+    {
+      "id": "ex-n2-17",
+      "niveau": 2,
+      "niveau_libelle": "Je consolide",
+      "composantes": ["V"],
+      "chapitres": ["ch5-mesure"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Un cercle a un diamètre de 10 cm. Calculer son rayon et sa circonférence (arrondir au dixième)." }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "Rayon : $d = 2r$ donc :" },
+        { "type": "math", "latex": "r = \\dfrac{d}{2} = \\dfrac{10}{2} = 5 \\text{ cm}", "bloc": true },
+        { "type": "paragraphe", "texte": "Circonférence avec $\\pi \\approx 3{,}14$ :" },
+        { "type": "math", "latex": "C = 2\\pi r = 2 \\times 3{,}14 \\times 5 = 31{,}4 \\text{ cm}", "bloc": true }
+      ],
+      "bareme": "2 points (1 rayon + 1 circonférence)",
+      "origine": "support-cours",
+      "tags": ["cercle", "circonference"]
+    },
+    {
+      "id": "ex-n2-18",
+      "niveau": 2,
+      "niveau_libelle": "Je consolide",
+      "composantes": ["VI"],
+      "chapitres": ["ch6-donnees"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Lire le diagramme ci-dessous et répondre à la question :" },
+        { "type": "figure", "ref": "fig-diagramme-barres", "legende": "Effectifs par catégorie" },
+        { "type": "paragraphe", "texte": "Quelle est la catégorie la plus fréquente ?" }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "On lit la hauteur de chaque bande :" },
+        { "type": "liste", "enumere": false, "items": [
+          "Catégorie A : 3",
+          "Catégorie B : 4",
+          "Catégorie C : 2"
+        ] },
+        { "type": "paragraphe", "texte": "La bande la plus haute est B : **la catégorie la plus fréquente est B** (effectif 4)." }
+      ],
+      "bareme": "1 point",
+      "origine": "support-cours",
+      "tags": ["diagramme", "donnees"]
+    },
+    {
+      "id": "ex-n2-19",
+      "niveau": 2,
+      "niveau_libelle": "Je consolide",
+      "composantes": ["VI"],
+      "chapitres": ["ch6-donnees"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "Voici les notes de Mina : 8, 12, 15, 10, 14, 9, 12, 11." },
+        {
+          "type": "liste",
+          "enumere": true,
+          "items": [
+            "Calculer la moyenne de Mina.",
+            "Calculer la médiane.",
+            "Quel est le mode ?"
+          ]
+        }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "**1. Moyenne :** somme des valeurs divisée par l'effectif total (8 valeurs) :" },
+        { "type": "math", "latex": "\\text{Moyenne} = \\dfrac{8 + 12 + 15 + 10 + 14 + 9 + 12 + 11}{8} = \\dfrac{91}{8} = 11{,}375", "bloc": true },
+        { "type": "paragraphe", "texte": "**2. Médiane :** on ordonne la série :" },
+        { "type": "math", "latex": "8; 9; 10; 11; 12; 12; 14; 15", "bloc": true },
+        { "type": "paragraphe", "texte": "$n = 8$ (pair) : la médiane est la moyenne des valeurs positions 4 et 5 :" },
+        { "type": "math", "latex": "\\text{Médiane} = \\dfrac{11 + 12}{2} = 11{,}5", "bloc": true },
+        { "type": "paragraphe", "texte": "**3. Mode :** la valeur qui apparaît le plus souvent est **12** (2 fois)." },
+        { "type": "math", "latex": "\\text{Mode} = 12", "bloc": true }
+      ],
+      "bareme": "3 points (1 par question)",
+      "origine": "support-cours",
+      "tags": ["statistiques", "moyenne", "mediane", "mode"]
+    },
+    {
+      "id": "ex-n3-20",
+      "niveau": 3,
+      "niveau_libelle": "Je réfléchis",
+      "composantes": ["V"],
+      "chapitres": ["ch5-mesure"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "**Problème :** Un terrain rectangulaire a une longueur de 250 m et une largeur de 120 m." },
+        {
+          "type": "liste",
+          "enumere": true,
+          "items": [
+            "Calculer l'aire du terrain en $\\text{m}^2$.",
+            "Convertir cette aire en hectares.",
+            "Le terrain produit 45 quintaux de riz par hectare. Quelle est la production totale ?"
+          ]
+        }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "**1.** Aire du rectangle : $A = l \\times L$." },
+        { "type": "math", "latex": "A = 250 \\times 120 = 30\\,000 \\text{ m}^2", "bloc": true },
+        { "type": "paragraphe", "texte": "**2.** $1 \\text{ ha} = 10\\,000 \\text{ m}^2$, donc on divise par 10 000 :" },
+        { "type": "math", "latex": "30\\,000 \\div 10\\,000 = 3 \\text{ ha}", "bloc": true },
+        { "type": "paragraphe", "texte": "**3.** Production totale : 45 quintaux par hectare × 3 hectares :" },
+        { "type": "math", "latex": "45 \\times 3 = 135 \\text{ quintaux}", "bloc": true }
+      ],
+      "bareme": "3 points (1 par question)",
+      "origine": "support-cours",
+      "tags": ["probleme", "aires", "conversions"]
+    },
+    {
+      "id": "ex-n3-21",
+      "niveau": 3,
+      "niveau_libelle": "Je réfléchis",
+      "composantes": ["II", "V"],
+      "chapitres": ["ch2-operations", "ch5-mesure"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "**Problème :** Un cycliste parcourt 7,97 m à chaque tour de pédale. Il effectue 50 tours par minute." },
+        {
+          "type": "liste",
+          "enumere": true,
+          "items": [
+            "Quelle distance parcourt-il en une minute (en m) ?",
+            "Quelle distance parcourt-il en une heure (en km) ?"
+          ]
+        }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "**1.** Distance en une minute :" },
+        { "type": "math", "latex": "7{,}97 \\times 50 = 398{,}5 \\text{ m}", "bloc": true },
+        { "type": "paragraphe", "texte": "**2.** En une heure, il y a 60 minutes :" },
+        { "type": "math", "latex": "398{,}5 \\times 60 = 23\\,910 \\text{ m}", "bloc": true },
+        { "type": "paragraphe", "texte": "On convertit en kilomètres ($1\\,000 \\text{ m} = 1 \\text{ km}$), soit on divise par 1 000 :" },
+        { "type": "math", "latex": "23\\,910 \\text{ m} = 23{,}91 \\text{ km}", "bloc": true }
+      ],
+      "bareme": "2 points",
+      "origine": "support-cours",
+      "tags": ["probleme", "operations", "conversions"]
+    },
+    {
+      "id": "ex-n3-22",
+      "niveau": 3,
+      "niveau_libelle": "Je réfléchis",
+      "composantes": ["V"],
+      "chapitres": ["ch5-mesure"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "**Problème :** Un torrent coule à un débit de $3 \\text{ m}^3$ par seconde." },
+        {
+          "type": "liste",
+          "enumere": true,
+          "items": [
+            "Combien de litres d'eau coulent en une seconde ?",
+            "Combien de litres d'eau coulent en une journée (24 h) ?"
+          ]
+        }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "**1.** $1 \\text{ dm}^3 = 1 \\text{ L}$ et $1 \\text{ m}^3 = 1\\,000 \\text{ dm}^3$, donc $1 \\text{ m}^3 = 1\\,000 \\text{ L}$ :" },
+        { "type": "math", "latex": "3 \\text{ m}^3 = 3 \\times 1\\,000 = 3\\,000 \\text{ L par seconde}", "bloc": true },
+        { "type": "paragraphe", "texte": "**2.** Une journée compte $60 \\times 60 \\times 24 = 86\\,400$ secondes :" },
+        { "type": "math", "latex": "3\\,000 \\times 86\\,400 = 259\\,200\\,000 \\text{ L}", "bloc": true },
+        { "type": "paragraphe", "texte": "Soit $259\\,200 \\text{ m}^3$ d'eau en une journée." }
+      ],
+      "bareme": "2 points",
+      "origine": "support-cours",
+      "tags": ["probleme", "volumes"]
+    },
+    {
+      "id": "ex-n3-23",
+      "niveau": 3,
+      "niveau_libelle": "Je réfléchis",
+      "composantes": ["V", "IV"],
+      "chapitres": ["ch5-mesure", "ch4-geometrie"],
+      "enonce": [
+        { "type": "paragraphe", "texte": "**Problème :** Un parallélogramme a une base de 15 cm et une hauteur de 8 cm." },
+        {
+          "type": "liste",
+          "enumere": true,
+          "items": [
+            "Calculer son aire.",
+            "On découpe ce parallélogramme en deux triangles égaux par une diagonale. Quelle est l'aire de chaque triangle ?"
+          ]
+        }
+      ],
+      "corriges": [
+        { "type": "paragraphe", "texte": "**1.** Aire du parallélogramme : $A = b \\times h$." },
+        { "type": "math", "latex": "A = 15 \\times 8 = 120 \\text{ cm}^2", "bloc": true },
+        { "type": "paragraphe", "texte": "**2.** La diagonale partage le parallélogramme en **deux triangles égaux** : leurs aires sont égales, chacune la moitié de l'aire du parallélogramme." },
+        { "type": "math", "latex": "A_{\\triangle} = \\dfrac{120}{2} = 60 \\text{ cm}^2", "bloc": true }
+      ],
+      "bareme": "2 points",
+      "origine": "support-cours",
+      "tags": ["probleme", "aires", "parallelogramme"]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "id": "ch5-mesure",
+  "ordre": 5,
+  "composante": "V",
+  "titre": "Mesure",
+  "resume": "Conversions d'unités, relation rayon—diamètre, circonférence et aires des figures planes.",
+  "objectifs": [
+    "Connaître la relation rayon—diamètre.",
+    "Calculer les aires d'un rectangle, d'un parallélogramme et d'un triangle.",
+    "Effectuer des conversions d'unités."
+  ],
+  "prerequis": [
+    "Savoir multiplier et diviser des nombres décimaux."
+  ],
+  "lecons": [
+    {
+      "id": "lecon-conversions",
+      "titre": "Conversions d'unités",
+      "blocs": [
+        {
+          "type": "propriete",
+          "titre": "Conversions d'aires",
+          "corps": [
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "$1$ ha (hectare) $= 10\\,000 \\text{ m}^2 = 1 \\text{ hm}^2$",
+                "$1 \\text{ km}^2 = 1\\,000\\,000 \\text{ m}^2 = 100$ ha",
+                "$1 \\text{ m}^2 = 10\\,000 \\text{ cm}^2$"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "propriete",
+          "titre": "Conversions de volumes",
+          "corps": [
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "$1 \\text{ m}^3 = 1\\,000 \\text{ dm}^3 = 1\\,000\\,000 \\text{ cm}^3$",
+                "$1 \\text{ dm}^3 = 1 \\text{ L} = 1\\,000 \\text{ mL}$ (ou $\\text{cm}^3$)",
+                "$1 \\text{ L} = 1\\,000 \\text{ mL}$"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Exemple :** Un champ de 2,8 $\\text{km}^2$ produit 60 quintaux de blé par hectare." },
+            {
+              "type": "liste",
+              "enumere": true,
+              "items": [
+                "Aire en hectares : $2{,}8 \\times 100 = 280$ ha.",
+                "Masse de blé : $280 \\times 60 = 16\\,800$ quintaux."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Exemple :** Aire d'un rectangle de longueur 1,2 km et de largeur 456 m." },
+            { "type": "paragraphe", "texte": "On convertit : $1{,}2 \\text{ km} = 1\\,200$ m." },
+            { "type": "math", "latex": "\\text{Aire} = 1\\,200 \\times 456 = 547\\,200 \\text{ m}^2", "bloc": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecon-rayon-diametre",
+      "titre": "Relation rayon et diamètre d'un cercle",
+      "blocs": [
+        { "type": "figure", "ref": "fig-cercle-rd", "legende": "Rayon r et diamètre d du cercle (O)" },
+        {
+          "type": "definition",
+          "titre": "Rayon et diamètre",
+          "corps": [
+            { "type": "paragraphe", "texte": "Soit $(O)$ un cercle de centre $O$ et de rayon $r$." },
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "Le **rayon** $r$ est la longueur du segment $[OA]$ reliant le centre à un point du cercle.",
+                "Le **diamètre** $d$ est la longueur du segment $[AB]$ reliant deux points diamétralement opposés.",
+                "La relation entre le diamètre et le rayon est : $d = 2r$."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "propriete",
+          "titre": "Circonférence du cercle",
+          "corps": [
+            { "type": "paragraphe", "texte": "La longueur de la circonférence d'un cercle de rayon $r$ est :" },
+            { "type": "math", "latex": "C = 2\\pi r \\quad \\text{ou encore} \\quad C = \\pi d", "bloc": true },
+            { "type": "paragraphe", "texte": "avec $\\pi \\approx 3{,}14$." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecon-aires",
+      "titre": "Aires des figures planes",
+      "blocs": [
+        {
+          "type": "propriete",
+          "titre": "Aire d'un rectangle",
+          "corps": [
+            { "type": "paragraphe", "texte": "L'aire d'un rectangle est égale à la longueur multipliée par la largeur." },
+            { "type": "math", "latex": "A = l \\times L", "bloc": true }
+          ]
+        },
+        {
+          "type": "propriete",
+          "titre": "Aire d'un parallélogramme",
+          "corps": [
+            { "type": "paragraphe", "texte": "L'aire d'un parallélogramme est égale à la base multipliée par la hauteur." },
+            { "type": "math", "latex": "A = b \\times h", "bloc": true }
+          ]
+        },
+        {
+          "type": "propriete",
+          "titre": "Aire d'un triangle",
+          "corps": [
+            { "type": "paragraphe", "texte": "L'aire d'un triangle est égale à la base multipliée par la hauteur, divisée par 2." },
+            { "type": "math", "latex": "A = \\dfrac{b \\times h}{2}", "bloc": true }
+          ]
+        },
+        { "type": "figure", "ref": "fig-aires", "legende": "Bases et hauteurs du rectangle, du parallélogramme et du triangle" },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Exemple :** Aire d'un triangle de base 8 cm et de hauteur 5 cm." },
+            { "type": "math", "latex": "A = \\dfrac{8 \\times 5}{2} = \\dfrac{40}{2} = 20 \\text{ cm}^2", "bloc": true }
+          ]
+        }
+      ]
+    }
+  ],
+  "bilan": [
+    {
+      "type": "retenir",
+      "titre": "À retenir absolument — Mesure",
+      "corps": [
+        {
+          "type": "liste",
+          "enumere": false,
+          "items": [
+            "Aire rectangle $= l \\times L$ ; aire parallélogramme $= b \\times h$ ; aire triangle $= \\dfrac{b \\times h}{2}$.",
+            "Circonférence : $C = 2\\pi r = \\pi d$."
+          ]
+        }
+      ]
+    }
+  ],
+  "exercice_ids": ["ex-n2-15", "ex-n2-16", "ex-n2-17", "ex-n3-20", "ex-n3-21", "ex-n3-22", "ex-n3-23"]
+}

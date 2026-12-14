@@ -23,6 +23,7 @@ def _run(module):
 
 def main():
     failures = []
+    failures += _run("test_content.py")
     failures += _run("test_spec.py")
     failures += _run("test_app.py")
     print(f"\nTOTAL FAILURES: {len(failures)}")

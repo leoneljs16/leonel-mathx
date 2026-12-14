@@ -1,0 +1,1558 @@
+\documentclass[a4paper,12pt]{article}
+
+% === PACKAGES ===
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{margin=2.2cm, top=2.5cm, bottom=2.5cm}
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, decorations.markings, positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{ragged2e}
+
+% === COULEURS ===
+\definecolor{bleucours}{RGB}{0,82,136}
+\definecolor{vertcours}{RGB}{0,120,80}
+\definecolor{orangecours}{RGB}{210,105,0}
+\definecolor{rougecours}{RGB}{180,30,30}
+\definecolor{violetcours}{RGB}{100,40,140}
+\definecolor{fonddef}{RGB}{232,245,255}
+\definecolor{fondprop}{RGB}{232,255,232}
+\definecolor{fondmeth}{RGB}{255,248,230}
+\definecolor{fondex}{RGB}{245,232,255}
+\definecolor{fondret}{RGB}{255,235,235}
+\definecolor{fondprob}{RGB}{255,245,232}
+
+% === BOÎTES tcColorBox ===
+\newtcolorbox{definitionbox}[1][]{
+  colback=fonddef, colframe=bleucours, coltitle=white,
+  fonttitle=\bfseries\large, title={Définition},
+  boxrule=0.8pt, arc=4pt, breakable,
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  #1
+}
+
+\newtcolorbox{propbox}[1][]{
+  colback=fondprop, colframe=vertcours, coltitle=white,
+  fonttitle=\bfseries\large, title={Propriété},
+  boxrule=0.8pt, arc=4pt, breakable,
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  #1
+}
+
+\newtcolorbox{methbox}[1][]{
+  colback=fondmeth, colframe=orangecours, coltitle=white,
+  fonttitle=\bfseries\large, title={Méthode},
+  boxrule=0.8pt, arc=4pt, breakable,
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  #1
+}
+
+\newtcolorbox{exbox}[1][]{
+  colback=fondex, colframe=violetcours, coltitle=white,
+  fonttitle=\bfseries\large, title={Exemple},
+  boxrule=0.8pt, arc=4pt, breakable,
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  #1
+}
+
+\newtcolorbox{retbox}[1][]{
+  colback=fondret, colframe=rougecours, coltitle=white,
+  fonttitle=\bfseries\large, title={\large À retenir},
+  boxrule=1pt, arc=4pt, breakable,
+  top=8pt, bottom=8pt, left=10pt, right=10pt,
+  #1
+}
+
+\newtcolorbox{probbox}[1][]{
+  colback=fondprob, colframe=orangecours, coltitle=white,
+  fonttitle=\bfseries\large, title={Problème},
+  boxrule=0.8pt, arc=4pt, breakable,
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  #1
+}
+
+\newtcolorbox{activitebox}[1][]{
+  colback=fondmeth, colframe=orangecours, coltitle=white,
+  fonttitle=\bfseries\large, title={Activité de découverte},
+  boxrule=0.8pt, arc=4pt, breakable,
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  #1
+}
+
+% === TÊTE DE PAGE / PIED DE PAGE ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleucours}{\textbf{Mathématiques --- Classe de 6\textsupersème}}}
+\fancyhead[R]{\small\textcolor{bleucours}{FRP --- Madagascar}}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\small\textit{Page \thepage\ / \pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% === TITRES ===
+\titleformat{\section}
+  {\Large\bfseries\color{bleucours}}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{vertcours}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{orangecours}}{\thesubsubsection}{1em}{}
+
+% === COMPTEURS ===
+\newcounter{exnum}[section]
+\renewcommand{\theexnum}{\thesection.\arabic{exnum}}
+
+% === NOUVELLES COMMANDES MATHÉMATIQUES ===
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\PPCM}{\operatorname{PPCM}}
+\newcommand{\PGCD}{\operatorname{PGCD}}
+
+\begin{document}
+
+% =====================================================================
+% PAGE DE GARDE
+% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+
+\vspace{1.5cm}
+
+{\Large\textcolor{bleucours}{MINISTÈRE DE L'ÉDUCATION NATIONALE}}
+
+\vspace{0.3cm}
+
+{\small Direction du Développement des Intrants Scolaires}
+
+\vspace{2.5cm}
+
+\textcolor{bleucours}{\rule{\textwidth}{1.5pt}}
+
+\vspace{0.8cm}
+
+{\Huge\bfseries\textcolor{bleucours}{FRP MATHÉMATIQUES}}
+
+\vspace{0.4cm}
+
+{\Huge\bfseries\textcolor{bleucours}{Classe de 6\textsupersème --- T6}}
+
+\vspace{0.8cm}
+
+\textcolor{bleucours}{\rule{\textwidth}{1.5pt}}
+
+\vspace{1.5cm}
+
+{\Large\textcolor{vertcours}{\textbf{Cours complet --- Édition révisée}}}
+
+\vspace{0.8cm}
+
+{\large\textcolor{vertcours}{Fascicule de Ressources Pédagogiques}}
+
+\vspace{2cm}
+
+\begin{tikzpicture}
+  \draw[bleucours, line width=1pt, rounded corners=8pt]
+    (-4,-1.2) rectangle (4,1.2);
+  \node[align=center] at (0,0) {
+    \large\textcolor{bleucours}{\textbf{Composantes du programme :}}\\[4pt]
+    \small
+    \textcolor{rougecours}{\textbf{I --- Nombres}} \quad
+    \textcolor{vertcours}{\textbf{II --- Opérations}} \quad
+    \textcolor{orangecours}{\textbf{III --- Algèbre}}\\[3pt]
+    \textcolor{violetcours}{\textbf{IV --- Géométrie}} \quad
+    \textcolor{bleucours}{\textbf{V --- Mesure}} \quad
+    \textcolor{rougecours}{\textbf{VI --- Données et probabilités}}
+  };
+\end{tikzpicture}
+
+\vspace{3cm}
+
+{\small\textit{Année scolaire 2024 -- 2025}}
+
+\end{center}
+
+\newpage
+
+% =====================================================================
+% SOMMAIRE
+% =====================================================================
+\tableofcontents
+\newpage
+
+% =====================================================================
+% OBJECTIFS DE LA LEÇON
+% =====================================================================
+\section*{Objectifs de ce cours}
+\addcontentsline{toc}{section}{Objectifs de ce cours}
+
+À l'issue de ce cours, l'élève de 6\textsupersème sera capable de :
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Composante I --- Nombres} : manipuler les fractions, les nombres décimaux, les fractions impropres, les nombres fractionnaires, effectuer des conversions, comparer et ranger des nombres décimaux, comprendre les critères de divisibilité, calculer le PPCM et le PGCD.
+  \item \textbf{Composante II --- Opérations} : appliquer les règles de priorité des opérations, multiplier et diviser des nombres par 10, 100, 1000.
+  \item \textbf{Composante III --- Algèbre} : reconnaître une situation de proportionnalité, déterminer le coefficient de proportionnalité, lire et compléter un tableau de proportionnalité.
+  \item \textbf{Composante IV --- Géométrie} : identifier et classer les quadrilatères, connaître leurs propriétés, calculer des angles dans un triangle et un quadrilatère, construire des figures géométriques, comprendre les transformations géométriques, placer des points dans un plan cartésien.
+  \item \textbf{Composante V --- Mesure} : connaître la relation rayon---diamètre, calculer les aires d'un rectangle, d'un parallélogramme et d'un triangle, effectuer des conversions d'unités.
+  \item \textbf{Composante VI --- Données et probabilités} : lire et interpréter des diagrammes, calculer la moyenne, la médiane et le mode d'une série statistique.
+\end{itemize}
+
+\newpage
+
+% =====================================================================
+% PRÉ-REQUIS
+% =====================================================================
+\section*{Pré-requis}
+\addcontentsline{toc}{section}{Pré-requis}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Connaître les nombres entiers naturels et les opérations de base (addition, soustraction, multiplication, division).
+  \item Savoir lire et écrire des nombres entiers.
+  \item Connaître les formes géométriques de base : carré, rectangle, triangle, cercle.
+  \item Savoir utiliser une règle et un compas pour tracer des segments.
+  \item Connaître la notion de diagramme simple.
+\end{itemize}
+
+\newpage
+
+% =====================================================================
+% COMPOSANTE I : NOMBRES
+% =====================================================================
+\section{Composante I --- Nombres}
+
+% -------------------------------------------------------------------
+\subsection{Les fractions}
+% -------------------------------------------------------------------
+
+\begin{activitebox}
+\textbf{Situation de départ :}\\
+Une pizza est coupée en 8 parts égales. Tu en manges 3 parts.
+\begin{itemize}
+  \item Quelle fraction de la pizza as-tu mangée ? \dotfill
+  \item Si tu manges 5 parts, quelle fraction represents-t-elle ? \dotfill
+  \item Quelle fraction représente une part entière ? \dotfill
+\end{itemize}
+\textbf{Observation :} La pizza entière correspond à la fraction $\dfrac{8}{8}$. Chaque part correspond à $\dfrac{1}{8}$.
+\end{activitebox}
+
+\begin{definitionbox}
+\textbf{Fraction :}\\
+Une fraction est l'écriture d'un nombre obtenu en divisant un entier en parts égales.
+
+Une fraction s'écrit sous la forme $\dfrac{a}{b}$ où :
+\begin{itemize}[leftmargin=1.5em]
+  \item $a$ est le \textbf{numérateur} (le nombre de parts prises) ;
+  \item $b$ est le \textbf{dénominateur} (le nombre total de parts égales), $b \neq 0$.
+\end{itemize}
+\end{definitionbox}
+
+\begin{definitionbox}
+\textbf{Fraction propre et fraction impropre :}
+\begin{itemize}[leftmargin=1.5em]
+  \item Une fraction est \textbf{propre} si le numérateur est \textbf{plus petit} que le dénominateur : $a < b$. Exemple : $\dfrac{3}{5}$.
+  \item Une fraction est \textbf{impropre} si le numérateur est \textbf{plus grand} que le dénominateur : $a > b$. Exemple : $\dfrac{7}{4}$.
+\end{itemize}
+\end{definitionbox}
+
+\begin{definitionbox}
+\textbf{Nombre fractionnaire :}\\
+Un nombre fractionnaire est composé d'un entier suivi d'une fraction.\\
+Exemple : $3\dfrac{2}{5}$ se lit « trois et deux cinquièmes ».
+\end{definitionbox}
+
+% -------------------------------------------------------------------
+\subsection{Conversion de nombres fractionnaires en fractions impropres}
+% -------------------------------------------------------------------
+
+\begin{methbox}
+\textbf{Convertir un nombre fractionnaire en fraction impropre :}
+
+\textbf{Méthode 1 --- Décomposition :}
+\begin{enumerate}[leftmargin=1.5em]
+  \item On sépare l'entier et la fraction : $3\dfrac{2}{5} = 3 + \dfrac{2}{5}$.
+  \item On écrit l'entier sous forme de fraction : $3 = \dfrac{15}{5}$.
+  \item On additionne : $\dfrac{15}{5} + \dfrac{2}{5} = \dfrac{17}{5}$.
+\end{enumerate}
+
+\textbf{Méthode 2 --- Formule rapide :}
+\begin{enumerate}[leftmargin=1.5em]
+  \item On multiplie le dénominateur par l'entier : $5 \times 3 = 15$.
+  \item On ajoute le numérateur : $15 + 2 = 17$.
+  \item Le dénominateur ne change pas : $\dfrac{17}{5}$.
+\end{enumerate}
+\end{methbox}
+
+\begin{exbox}
+\textbf{Exemple :} Convertir $4\dfrac{3}{7}$ en fraction impropre.\\[6pt]
+Méthode rapide : $7 \times 4 + 3 = 28 + 3 = 31$.\\
+Donc $4\dfrac{3}{7} = \dfrac{31}{7}$.
+\end{exbox}
+
+\begin{methbox}
+\textbf{Convertir une fraction impropre en nombre fractionnaire :}
+\begin{enumerate}[leftmargin=1.5em]
+  \item On effectue la division euclidienne du numérateur par le dénominateur.
+  \item Le quotient donne l'entier, le reste donne le numérateur de la fraction.
+  \item Le dénominateur reste le même.
+\end{enumerate}
+\end{methbox}
+
+\begin{exbox}
+\textbf{Exemple :} Convertir $\dfrac{15}{7}$ en nombre fractionnaire.\\[6pt]
+$15 \div 7 = 2$ reste $1$.\\
+Donc $\dfrac{15}{7} = 2\dfrac{1}{7}$ (on lit « deux un septième »).
+\end{exbox}
+
+\newpage
+
+% -------------------------------------------------------------------
+\subsection{Les nombres décimaux}
+% -------------------------------------------------------------------
+
+\begin{activitebox}
+\textbf{Situation de départ :}\\
+Un mètre est découpé en 10 parties égales. Chaque partie mesure combien ?\\
+Si on découpe chaque partie en 10 parts encore, combien obtient-on au total ?\\
+\textbf{Réponse :} On obtient des dixièmes, des centièmes, des millièmes.
+\end{activitebox}
+
+\begin{definitionbox}
+\textbf{Fraction décimale :}\\
+Une fraction décimale est une fraction dont le dénominateur est 10, 100, 1000, etc.
+\begin{itemize}[leftmargin=1.5em]
+  \item Si le dénominateur est 10 : on a des \textbf{dixièmes} d'unité.
+  \item Si le dénominateur est 100 : on a des \textbf{centièmes} d'unité.
+  \item Si le dénominateur est 1000 : on a des \textbf{millièmes} d'unité.
+\end{itemize}
+
+1 unité $= 10$ dixièmes $= 100$ centièmes $= 1\,000$ millièmes
+\end{definitionbox}
+
+\begin{exbox}
+$\dfrac{3}{10}$ se lit « trois dixièmes ».\\
+$\dfrac{5}{100}$ se lit « cinq centièmes ».\\
+$\dfrac{127}{1\,000}$ se lit « cent vingt-sept millièmes ».
+\end{exbox}
+
+\begin{definitionbox}
+\textbf{Nombre décimal :}\\
+Un nombre décimal est un nombre qui peut s'écrire sous la forme d'une fraction décimale.\\
+Tous les nombres entiers sont des nombres décimaux.
+
+\textbf{Exemples :}
+\begin{itemize}[leftmargin=1.5em]
+  \item $35{,}961 = \dfrac{35\,961}{1\,000}$
+  \item $550{,}3 = \dfrac{5\,503}{10}$
+  \item $27 = \dfrac{27}{1} = 27{,}00$
+\end{itemize}
+\end{definitionbox}
+
+\begin{definitionbox}
+\textbf{Vocabulaire :}\\
+Dans le nombre $4732{,}625$ :
+\begin{itemize}[leftmargin=1.5em]
+  \item $4732$ est la \textbf{partie entière} ;
+  \item $625$ (ou $0{,}625$) est la \textbf{partie décimale}.
+\end{itemize}
+\end{definitionbox}
+
+% -------------------------------------------------------------------
+\subsection{Présentation de fraction décimale et de nombre décimal}
+% -------------------------------------------------------------------
+
+\begin{propbox}
+\textbf{Représentation sur un carré unité :}\\
+Quand on découpe une unité en 10 parties égales, on obtient des dixièmes.\\
+Un dixième se note $\dfrac{1}{10}$.\\
+Dans l'unité, il y a 10 dixièmes : $1 = \dfrac{10}{10}$.
+\end{propbox}
+
+\begin{exbox}
+\textbf{Exemple :} Quelle fraction de l'aire du rectangle représente l'aire coloriée ?\\
+Le rectangle est divisé en 10 parts. Si 8 parts sont coloriées, alors la fraction est $\dfrac{8}{10} = 1 + \dfrac{8}{10} = 1{,}8$.
+\end{exbox}
+
+\begin{propbox}
+Quand on découpe une unité en 100 parties égales, on obtient des centièmes.\\
+Un centième se note $\dfrac{1}{100}$.\\
+Dans l'unité, il y a 100 centièmes : $1 = \dfrac{100}{100}$.
+\end{propbox}
+
+\begin{exbox}
+\textbf{Exemple :} Exprimer la fraction de l'aire du carré sous forme de nombre décimal.\\
+Si le carré est divisé en 100 parties et que 75 parties sont coloriées : $\dfrac{75}{100} = 0{,}75$.
+\end{exbox}
+
+\begin{methbox}
+\textbf{Repérage sur une droite numérique :}\\
+Pour trouver l'abscisse d'un point sur une droite graduée :
+\begin{enumerate}[leftmargin=1.5em]
+  \item Identifier l'unité de graduation (par exemple 0,1 ou 0,01).
+  \item Compter le nombre de divisions entre 0 et le point.
+  \item Écrire le résultat sous forme de fraction ou de nombre décimal.
+\end{enumerate}
+\end{methbox}
+
+\newpage
+
+% -------------------------------------------------------------------
+\subsection{Comparaison et rangement des nombres décimaux}
+% -------------------------------------------------------------------
+
+\begin{definitionbox}
+\textbf{Comparaison de deux nombres décimaux :}\\
+On utilise les symboles $<$ (plus petit que) et $>$ (plus grand que).
+\end{definitionbox}
+
+\begin{methbox}
+\textbf{Méthode de comparaison :}
+\begin{enumerate}[leftmargin=1.5em]
+  \item On compare les \textbf{parties entières}.
+  \item Si les parties entières sont égales, on compare les chiffres des \textbf{dixièmes}.
+  \item Si les chiffres des dixièmes sont égaux, on compare les chiffres des \textbf{centièmes}.
+  \item Et ainsi de suite jusqu'à trouver deux chiffres différents.
+\end{enumerate}
+\end{methbox}
+
+\begin{exbox}
+\textbf{Exemple :} Comparer $81{,}357$ et $81{,}36$.\\[4pt]
+\begin{itemize}[leftmargin=1.5em]
+  \item Parties entières : $81 = 81$ (égales).
+  \item Dixièmes : $3 = 3$ (égaux).
+  \item Centièmes : $5$ et $6$. Comme $5 < 6$, on conclut :
+\end{itemize}
+$\boxed{81{,}357 < 81{,}36}$
+\end{exbox}
+
+\begin{methbox}
+\textbf{Rangement des nombres décimaux :}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Ordre croissant :} ranger du plus petit au plus grand, en utilisant le signe $<$.
+  \item \textbf{Ordre décroissant :} ranger du plus grand au plus petit, en utilisant le signe $>$.
+\end{itemize}
+\end{methbox}
+
+\begin{exbox}
+\textbf{Exemple :} Ranger dans l'ordre croissant : $3$ ; $3{,}82$ ; $4$ ; $4{,}9$ ; $1{,}9$ ; $5$ ; $10$ ; $1{,}6$.\\[4pt]
+$1{,}6 < 1{,}9 < 3 < 3{,}82 < 4 < 4{,}9 < 5 < 10$
+\end{exbox}
+
+\newpage
+
+% -------------------------------------------------------------------
+\subsection{Écriture fractionnaire et écriture décimale}
+% -------------------------------------------------------------------
+
+\begin{methbox}
+\textbf{Passage de l'écriture fractionnaire à l'écriture décimale :}
+\begin{enumerate}[leftmargin=1.5em]
+  \item On considère que la virgule se situe à droite du dernier chiffre du numérateur.
+  \item On déplace la virgule vers la gauche d'autant de rangs qu'il y a de zéros au dénominateur (en ajoutant des zéros si nécessaire).
+\end{enumerate}
+\end{methbox}
+
+\begin{exbox}
+\textbf{Exemple 1 :} Écriture décimale de $\dfrac{2\,653}{1\,000}$.\\
+On part du numérateur : $2\,653\text{,}$.\\
+Le dénominateur a 3 zéros, on décale la virgule de 3 rangs à gauche : $\boxed{2{,}653}$.\\[8pt]
+
+\textbf{Exemple 2 :} Écriture décimale de $\dfrac{53}{1\,000}$.\\
+On part du numérateur : $53\text{,}$.\\
+Le dénominateur a 3 zéros, on décale de 3 rangs : $\boxed{0{,}053}$.
+\end{exbox}
+
+\begin{methbox}
+\textbf{Passage de l'écriture décimale à l'écriture fractionnaire :}
+\begin{enumerate}[leftmargin=1.5em]
+  \item On écrit le nombre sans virgule au numérateur.
+  \item On compte le nombre de chiffres après la virgule. Le dénominateur est 10, 100, 1\,000... selon ce nombre de chiffres.
+\end{enumerate}
+\end{methbox}
+
+\begin{exbox}
+\textbf{Exemple :} Écriture fractionnaire de $2{,}653$.\\
+Nombre sans virgule : $2\,653$.\\
+3 chiffres après la virgule, donc dénominateur $= 1\,000$.\\
+$2{,}653 = \dfrac{2\,653}{1\,000}$.
+\end{exbox}
+
+\newpage
+
+% -------------------------------------------------------------------
+\subsection{Facteurs, diviseurs et multiples}
+% -------------------------------------------------------------------
+
+\begin{definitionbox}
+\textbf{Multiples et diviseurs :}\\
+Après avoir effectué la division euclidienne de $A$ par $B$ :
+\begin{itemize}[leftmargin=1.5em]
+  \item Si le reste est nul, alors $A$ est un \textbf{multiple} de $B$ et $B$ est un \textbf{diviseur} de $A$.
+  \item On dit aussi que $A$ est \textbf{divisible} par $B$.
+\end{itemize}
+\end{definitionbox}
+
+\begin{exbox}
+$3\,577 \div 49 = 73$ reste $0$.\\
+Donc $3\,577$ est un multiple de $49$ et de $73$.\\
+On dit aussi : $3\,577$ est divisible par $49$.
+\end{exbox}
+
+\begin{propbox}
+\textbf{Critères de divisibilité :}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\rowcolor{fonddef} \textbf{Diviseur} & \textbf{Critère} \\
+\hline
+2 & Le chiffre des unités est pair (0, 2, 4, 6, 8) \\
+\hline
+3 & La somme des chiffres est divisible par 3 \\
+\hline
+4 & Le nombre formé par les deux derniers chiffres est divisible par 4 \\
+\hline
+5 & Le chiffre des unités est 0 ou 5 \\
+\hline
+9 & La somme des chiffres est divisible par 9 \\
+\hline
+10 & Le chiffre des unités est 0 \\
+\hline
+\end{tabular}
+\end{center}
+\end{propbox}
+
+\begin{exbox}
+\textbf{Exemple :} Le nombre $23\,928$ est-il divisible par 2, 5, 4, 3 et 9 ?
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Par 2 :} Le chiffre des unités est 8 (pair). \textbf{Oui, il est divisible par 2.}
+  \item \textbf{Par 5 :} Le chiffre des unités n'est ni 0 ni 5. \textbf{Non, il n'est pas divisible par 5.}
+  \item \textbf{Par 4 :} Les deux derniers chiffres forment 28, et $28 \div 4 = 7$. \textbf{Oui, il est divisible par 4.}
+  \item \textbf{Par 3 :} Somme des chiffres : $2 + 3 + 9 + 2 + 8 = 24$, et $24 \div 3 = 8$. \textbf{Oui, il est divisible par 3.}
+  \item \textbf{Par 9 :} Somme des chiffres : $24$, et $24$ n'est pas divisible par 9. \textbf{Non, il n'est pas divisible par 9.}
+\end{itemize}
+\end{exbox}
+
+\newpage
+
+% -------------------------------------------------------------------
+\subsection{PPCM et PGCD}
+% -------------------------------------------------------------------
+
+\begin{definitionbox}
+\textbf{Plus petit commun multiple (PPCM) :}\\
+Le PPCM de deux nombres est le plus petit multiple commun à ces deux nombres (hors zéro).
+\end{definitionbox}
+
+\begin{methbox}
+\textbf{Trouver le PPCM de 3 et 7 :}
+\begin{enumerate}[leftmargin=1.5em]
+  \item On écrit les multiples de chaque nombre :
+  \begin{itemize}
+    \item Multiples de 3 : $3, 6, 9, 12, 15, 18, 21, 24, 27, 30, \ldots$
+    \item Multiples de 7 : $7, 14, 21, 28, 35, 42, \ldots$
+  \end{itemize}
+  \item On repère les multiples communs : $21, 42, 63, \ldots$
+  \item Le plus petit est $\PPCM(3, 7) = 21$.
+\end{enumerate}
+\end{methbox}
+
+\begin{definitionbox}
+\textbf{Plus grand commun diviseur (PGCD) :}\\
+Le PGCD de deux nombres est le plus grand diviseur commun à ces deux nombres.
+\end{definitionbox}
+
+\begin{methbox}
+\textbf{Trouver le PGCD de 18 et 27 :}
+\begin{enumerate}[leftmargin=1.5em]
+  \item On écrit les diviseurs de chaque nombre :
+  \begin{itemize}
+    \item Diviseurs de 18 : $1, 2, 3, 6, 9, 18$
+    \item Diviseurs de 27 : $1, 3, 9, 27$
+  \end{itemize}
+  \item On repère les diviseurs communs : $1, 3, 9$.
+  \item Le plus grand est $\PGCD(18, 27) = 9$.
+\end{enumerate}
+\end{methbox}
+
+\begin{retbox}
+\begin{itemize}[leftmargin=1.5em]
+  \item $\PPCM(a, b)$ est le plus petit nombre positif divisible à la fois par $a$ et par $b$.
+  \item $\PGCD(a, b)$ est le plus grand nombre qui divise à la fois $a$ et $b$.
+  \item $\PPCM(a, b) \times \PGCD(a, b) = a \times b$.
+\end{itemize}
+\end{retbox}
+
+\newpage
+
+% =====================================================================
+% COMPOSANTE II : OPÉRATIONS
+% =====================================================================
+\section{Composante II --- Opérations}
+
+% -------------------------------------------------------------------
+\subsection{Priorité des opérations}
+% -------------------------------------------------------------------
+
+\begin{propbox}
+\textbf{Règle de priorité sans parenthèse :}
+\begin{enumerate}[leftmargin=1.5em]
+  \item On effectue d'abord les \textbf{multiplications et divisions} (de gauche à droite).
+  \item Puis les \textbf{additions et soustractions} (de gauche à droite).
+\end{enumerate}
+
+\textbf{Règle de priorité avec parenthèse :}
+\begin{enumerate}[leftmargin=1.5em]
+  \item On calcule d'abord ce qui est \textbf{à l'intérieur des parenthèses}.
+  \item Puis on applique les règles de priorité habituelles.
+\end{enumerate}
+\end{propbox}
+
+\begin{exbox}
+\textbf{Exemple 1 :} $3 + 4 \times 2 = 3 + 8 = 11$ (on fait d'abord la multiplication).\\[4pt]
+\textbf{Exemple 2 :} $(3 + 4) \times 2 = 7 \times 2 = 14$ (on calcule d'abord dans les parenthèses).
+\end{exbox}
+
+% -------------------------------------------------------------------
+\subsection{Multiplication par 10, 100, 1000}
+% -------------------------------------------------------------------
+
+\begin{propbox}
+\textbf{Nombres décimaux :}\\
+Multiplier un nombre décimal par 10, 100 ou 1\,000 revient à \textbf{déplacer la virgule} respectivement de 1, 2 ou 3 rangs vers la \textbf{droite}. On complète par des zéros si nécessaire.
+\end{propbox}
+
+\begin{exbox}
+\begin{itemize}[leftmargin=1.5em]
+  \item $5{,}276 \times 10 = 52{,}76$
+  \item $5{,}276 \times 100 = 527{,}6$
+  \item $5{,}276 \times 1\,000 = 5\,276$
+  \item $628{,}45 \times 1\,000 = 628\,450$
+\end{itemize}
+\end{exbox}
+
+\begin{propbox}
+\textbf{Nombres entiers :}\\
+Multiplier un nombre entier par 10, 100 ou 1\,000 revient à ajouter respectivement 1, 2 ou 3 zéros à droite.
+\end{propbox}
+
+\begin{exbox}
+\begin{itemize}[leftmargin=1.5em]
+  \item $527 \times 10 = 5\,270$
+  \item $527 \times 100 = 52\,700$
+  \item $527 \times 1\,000 = 527\,000$
+\end{itemize}
+\end{exbox}
+
+% -------------------------------------------------------------------
+\subsection{Division par 10, 100, 1000}
+% -------------------------------------------------------------------
+
+\begin{propbox}
+Diviser un nombre par 10, 100 ou 1\,000 revient à \textbf{déplacer la virgule} respectivement de 1, 2 ou 3 rangs vers la \textbf{gauche}. On complète par des zéros si nécessaire.
+\end{propbox}
+
+\begin{exbox}
+\begin{itemize}[leftmargin=1.5em]
+  \item $5{,}27 \div 10 = 0{,}527$
+  \item $527 \div 10 = 52{,}7$
+  \item $5{,}27 \div 100 = 0{,}0527$
+  \item $527 \div 100 = 5{,}27$
+  \item $5{,}27 \div 1\,000 = 0{,}00527$
+  \item $527 \div 1\,000 = 0{,}527$
+\end{itemize}
+\end{exbox}
+
+\begin{retbox}
+\begin{itemize}[leftmargin=1.5em]
+  \item $\times 10$ : la virgule se déplace de 1 rang vers la \textbf{droite}.
+  \item $\times 100$ : la virgule se déplace de 2 rangs vers la \textbf{droite}.
+  \item $\times 1\,000$ : la virgule se déplace de 3 rangs vers la \textbf{droite}.
+  \item $\div 10$ : la virgule se déplace de 1 rang vers la \textbf{gauche}.
+  \item $\div 100$ : la virgule se déplace de 2 rangs vers la \textbf{gauche}.
+  \item $\div 1\,000$ : la virgule se déplace de 3 rangs vers la \textbf{gauche}.
+\end{itemize}
+\end{retbox}
+
+\newpage
+
+% =====================================================================
+% COMPOSANTE III : ALGÈBRE
+% =====================================================================
+\section{Composante III --- Algèbre}
+
+% -------------------------------------------------------------------
+\subsection{Situation de proportionnalité $y = ax$}
+% -------------------------------------------------------------------
+
+\begin{activitebox}
+\textbf{Situation de départ :}\\
+Au marché, 1\,kg de bananes coûte 2\,400\,Ar.
+\begin{itemize}
+  \item Si j'achète 1\,kg, je paie : \dotfill
+  \item Si j'achète 2\,kg, je paie : \dotfill
+  \item Si j'achète 3\,kg, je paie : \dotfill
+\end{itemize}
+\textbf{Observation :} Le prix est toujours obtenu en multipliant le nombre de kilos par 2\,400.
+\end{activitebox}
+
+\begin{definitionbox}
+\textbf{Proportionnalité :}\\
+Deux grandeurs sont dites \textbf{proportionnelles} si, pour passer des valeurs de l'une aux valeurs de l'autre, on multiplie \textbf{toujours par le même nombre}.
+
+Ce nombre est appelé \textbf{coefficient de proportionnalité} (noté $a$).
+\end{definitionbox}
+
+\begin{definitionbox}
+\textbf{Coefficient de proportionnalité :}\\
+Le coefficient de proportionnalité est le nombre non nul par lequel on multiplie les valeurs de la première grandeur pour obtenir les valeurs correspondantes de la seconde grandeur.
+
+Pour le trouver : $a = \dfrac{\text{valeur de la 2\textsupersème grandeur}}{\text{valeur correspondante de la 1\textsupersère grandeur}}$.
+\end{definitionbox}
+
+\begin{definitionbox}
+\textbf{Tableau de proportionnalité :}\\
+Un tableau de proportionnalité est un tableau dans lequel les nombres d'une ligne sont obtenus en multipliant ceux d'une autre ligne par un même nombre (le coefficient de proportionnalité).
+
+La relation s'écrit : $\boxed{y = ax}$ où :
+\begin{itemize}[leftmargin=1.5em]
+  \item $y$ : seconde grandeur,
+  \item $x$ : première grandeur,
+  \item $a$ : coefficient de proportionnalité.
+\end{itemize}
+\end{definitionbox}
+
+\begin{exbox}
+\textbf{Exemple :} Un kilo de bananes coûte 2\,400\,Ar.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\rowcolor{fonddef} Masse (kg) & 1 & 2 & 3 & 4 \\
+\hline
+\rowcolor{fondprop} Prix (Ar) & 2\,400 & 4\,800 & 7\,200 & 9\,600 \\
+\hline
+\end{tabular}
+\end{center}
+
+Coefficient : $a = \dfrac{2\,400}{1} = 2\,400$.
+\end{exbox}
+
+\begin{methbox}
+\textbf{Vérifier si un tableau est un tableau de proportionnalité :}
+\begin{enumerate}[leftmargin=1.5em]
+  \item On divise chaque nombre de la deuxième ligne par le nombre correspondant de la première ligne.
+  \item Si on trouve le \textbf{même résultat} partout, c'est un tableau de proportionnalité.
+  \item Sinon, ce n'en est pas un.
+\end{enumerate}
+\end{methbox}
+
+\begin{propbox}
+\textbf{Exemples de situations de proportionnalité :}
+\begin{itemize}[leftmargin=1.5em]
+  \item Dans une recette, la quantité de farine est proportionnelle au nombre de personnes.
+  \item La distance sur une carte est proportionnelle à la distance réelle.
+  \item À vitesse constante, la distance parcourue est proportionnelle à la durée du parcours.
+\end{itemize}
+\end{propbox}
+
+\newpage
+
+% =====================================================================
+% COMPOSANTE IV : GÉOMÉTRIE
+% =====================================================================
+\section{Composante IV --- Géométrie}
+
+% -------------------------------------------------------------------
+\subsection{Les quadrilatères --- Définition}
+% -------------------------------------------------------------------
+
+\begin{definitionbox}
+\textbf{Quadrilatère :}\\
+Un quadrilatère est un polygone à \textbf{quatre côtés}.\\
+Il possède :
+\begin{itemize}[leftmargin=1.5em]
+  \item 4 sommets,
+  \item 4 côtés,
+  \item 2 diagonales.
+\end{itemize}
+\end{definitionbox}
+
+\begin{exbox}
+Dans le quadrilatère $EFGH$ :
+\begin{itemize}[leftmargin=1.5em]
+  \item Le sommet opposé au sommet $E$ est le sommet $G$.
+  \item Un côté consécutif au côté $[EF]$ est le côté $[FG]$ ou le côté $[EH]$.
+  \item Les diagonales sont les segments $[EG]$ et $[FH]$.
+\end{itemize}
+\end{exbox}
+
+% -------------------------------------------------------------------
+\subsection{Les différentes sortes de quadrilatères}
+% -------------------------------------------------------------------
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  % Parallélogramme
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick, bleucours] (0,0) -- (2.5,0) -- (3.2,1.5) -- (0.7,1.5) -- cycle;
+    \node[below] at (1.25,-0.2) {\textbf{Parallélogramme}};
+    \node[below left] at (0,0) {$A$};
+    \node[below right] at (2.5,0) {$B$};
+    \node[above right] at (3.2,1.5) {$C$};
+    \node[above left] at (0.7,1.5) {$D$};
+  \end{scope}
+
+  % Rectangle
+  \begin{scope}[shift={(5,0)}]
+    \draw[thick, vertcours] (0,0) -- (3,0) -- (3,1.5) -- (0,1.5) -- cycle;
+    \node[below] at (1.5,-0.2) {\textbf{Rectangle}};
+    \node[below left] at (0,0) {$E$};
+    \node[below right] at (3,0) {$F$};
+    \node[above right] at (3,1.5) {$G$};
+    \node[above left] at (0,1.5) {$H$};
+  \end{scope}
+
+  % Losange
+  \begin{scope}[shift={(0,-3)}]
+    \draw[thick, orangecours] (1.5,0) -- (3,1) -- (1.5,2) -- (0,1) -- cycle;
+    \node[below] at (1.5,-0.2) {\textbf{Losange}};
+    \node[below] at (1.5,0) {$I$};
+    \node[right] at (3,1) {$J$};
+    \node[above] at (1.5,2) {$K$};
+    \node[left] at (0,1) {$L$};
+  \end{scope}
+
+  % Carré
+  \begin{scope}[shift={(5,-3)}]
+    \draw[thick, rougecours] (0,0) -- (2,0) -- (2,2) -- (0,2) -- cycle;
+    \node[below] at (1,-0.2) {\textbf{Carré}};
+    \node[below left] at (0,0) {$M$};
+    \node[below right] at (2,0) {$N$};
+    \node[above right] at (2,2) {$O$};
+    \node[above left] at (0,2) {$P$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+% -------------------------------------------------------------------
+\subsection{Propriétés particulières des quadrilatères}
+% -------------------------------------------------------------------
+
+\begin{center}
+\small
+\begin{tabular}{|p{3cm}|p{9cm}|}
+\hline
+\rowcolor{fonddef} \textbf{Quadrilatère} & \textbf{Propriétés particulières} \\
+\hline
+\textbf{Parallélogramme} &
+$\bullet$ Les côtés opposés ont la même longueur : $AB = CD$ et $AD = BC$.\\
+$\bullet$ Les diagonales ont le même milieu. \\
+\hline
+\textbf{Rectangle} &
+$\bullet$ Les côtés opposés ont la même longueur : $AB = CD$ et $AD = BC$.\\
+$\bullet$ Les diagonales ont le même milieu et la même longueur : $OA = OB = OC = OD$.\\
+\hline
+\textbf{Losange} &
+$\bullet$ Les 4 côtés ont la même longueur : $AB = BC = CD = DA$.\\
+$\bullet$ Les diagonales ont le même milieu et sont \textbf{perpendiculaires} : $(AC) \perp (BD)$.\\
+\hline
+\textbf{Carré} &
+$\bullet$ 4 angles droits et 4 côtés de même longueur : $AB = BC = CD = DA$.\\
+$\bullet$ Les diagonales ont le même milieu, la même longueur et sont perpendiculaires : $OA = OB = OC = OD$ et $(AC) \perp (BD)$.\\
+\hline
+\end{tabular}
+\end{center}
+
+\newpage
+
+% -------------------------------------------------------------------
+\subsection{Calcul de l'angle manquant dans un triangle et un quadrilatère}
+% -------------------------------------------------------------------
+
+\begin{propbox}
+\textbf{Dans un triangle :}\\
+La somme des angles d'un triangle est égale à $180°$.\\[4pt]
+$\widehat{A} + \widehat{B} + \widehat{C} = 180°$
+\end{propbox}
+
+\begin{exbox}
+\textbf{Exemple :} Dans le triangle $ABC$, on a $\widehat{A} = 55°$ et $\widehat{B} = 70°$.\\
+Calculer $\widehat{C}$.\\[4pt]
+D'après la propriété : $\widehat{C} = 180° - (55° + 70°) = 180° - 125° = \boxed{55°}$.
+\end{exbox}
+
+\begin{propbox}
+\textbf{Dans un quadrilatère :}\\
+La somme des angles d'un quadrilatère est égale à $360°$.\\[4pt]
+$\widehat{A} + \widehat{B} + \widehat{C} + \widehat{D} = 360°$
+\end{propbox}
+
+\begin{exbox}
+\textbf{Exemple :} Dans le quadrilatère $EFGH$, on a $\widehat{E} = 100°$, $\widehat{F} = 85°$ et $\widehat{G} = 130°$.\\
+Calculer $\widehat{H}$.\\[4pt]
+$\widehat{H} = 360° - (100° + 85° + 130°) = 360° - 315° = \boxed{45°}$.
+\end{exbox}
+
+\newpage
+
+% -------------------------------------------------------------------
+\subsection{Diagramme de Venn et classification des quadrilatères}
+% -------------------------------------------------------------------
+
+\begin{definitionbox}
+\textbf{Diagramme de Venn :}\\
+Un diagramme de Venn est un diagramme qui montre toutes les relations logiques possibles entre différents ensembles. Il est utilisé pour classer les quadrilatères en fonction de leurs propriétés.
+\end{definitionbox}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  % Grand rectangle = quadrilatères
+  \draw[thick, bleucours, fill=blue!3] (-1,-3) rectangle (8,3.5);
+  \node[above, font=\bfseries] at (3.5,3.5) {Quadrilatères};
+
+  % Parallélogrammes
+  \draw[thick, vertcours, fill=green!5] (0,-2.2) rectangle (7,2.8);
+  \node[above, font=\bfseries, vertcours] at (3.5,2.8) {Parallélogrammes};
+
+  % Rectangles
+  \draw[thick, orangecours, fill=orange!5] (0.5,-1.5) rectangle (3.5,2);
+  \node[above, font=\bfseries, orangecours] at (2,2) {Rectangles};
+
+  % Losanges
+  \draw[thick, rougecours, fill=red!5] (3.8,-1.5) rectangle (6.5,2);
+  \node[above, font=\bfseries, rougecours] at (5.15,2) {Losanges};
+
+  % Carré
+  \draw[thick, violetcours, fill=violet!8] (2.3,-0.8) rectangle (4.2,1.2);
+  \node[font=\bfseries, violetcours] at (3.25,0.2) {Carré};
+
+  % Trapèzes (hors parallélogrammes)
+  \node[font=\small] at (3.5,-2.8) {Trapèzes};
+\end{tikzpicture}
+\end{center}
+
+\begin{retbox}
+\begin{itemize}[leftmargin=1.5em]
+  \item Un \textbf{carré} est à la fois un rectangle et un losange.
+  \item Un \textbf{rectangle} est un parallélogramme avec 4 angles droits.
+  \item Un \textbf{losange} est un parallélogramme avec 4 côtés égaux.
+  \item Un \textbf{trapèze} n'est pas un parallélogramme (il a au moins 2 côtés parallèles).
+\end{itemize}
+\end{retbox}
+
+\newpage
+
+% -------------------------------------------------------------------
+\subsection{Construction de polygones}
+% -------------------------------------------------------------------
+
+\begin{methbox}
+\textbf{Construire un triangle connaissant trois côtés :}\\
+Exemple : Construire le triangle $ABC$ avec $AB = 5$\,cm, $AC = 4$\,cm, $BC = 6$\,cm.
+\begin{enumerate}[leftmargin=1.5em]
+  \item Tracer le segment $[AB]$ de longueur 5\,cm à l'aide d'une règle.
+  \item Avec le compas, tracer un arc de cercle de centre $A$ et de rayon 4\,cm.
+  \item Avec le compas, tracer un arc de cercle de centre $B$ et de rayon 6\,cm.
+  \item Les deux arcs se coupent au point $C$.
+  \item Tracer les segments $[AC]$ et $[BC]$.
+\end{enumerate}
+Le triangle $ABC$ est construit.
+\end{methbox}
+
+% -------------------------------------------------------------------
+\subsection{Transformations géométriques}
+% -------------------------------------------------------------------
+
+\begin{definitionbox}
+\textbf{Transformation géométrique :}\\
+Une transformation géométrique consiste à déplacer une figure initiale pour obtenir une figure image.
+
+\textbf{Important :} Pour différencier la figure initiale de la figure image, on utilise une notation différente pour les sommets (par exemple $A, B, C$ pour l'initiale et $A', B', C'$ pour l'image).
+\end{definitionbox}
+
+\begin{definitionbox}
+\textbf{Isométrie :}\\
+Une transformation géométrique est dite \textbf{isométrique} si la figure image conserve les mesures des angles et des côtés de la figure initiale.
+\end{definitionbox}
+
+\begin{propbox}
+\textbf{La translation :}\\
+Lors d'une translation, on \textbf{glisse} une figure sur une certaine distance dans une certaine direction.\\
+La figure image conserve les mêmes caractéristiques que la figure initiale (côtés et angles identiques).
+\end{propbox}
+
+\begin{propbox}
+\textbf{La réflexion :}\\
+Une réflexion est une transformation géométrique qui donne une image \textbf{miroir} de la figure initiale.\\
+La figure image est \textbf{inversée} par rapport à la figure initiale.
+\end{propbox}
+
+\begin{propbox}
+\textbf{La rotation :}\\
+Une rotation est une transformation géométrique qui consiste à faire \textbf{tourner} une figure autour d'un point ou d'un axe.
+\end{propbox}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  % Translation
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick, bleucours, fill=blue!10] (0,0) -- (1.2,0) -- (1.2,1) -- (0,1) -- cycle;
+    \draw[thick, bleucours, dashed, ->, >=Stealth] (1.4,0.5) -- (2.4,0.5);
+    \draw[thick, vertcours, fill=green!10] (3,0) -- (4.2,0) -- (4.2,1) -- (3,1) -- cycle;
+    \node[below] at (0.6,-0.3) {\small Initiale};
+    \node[below] at (3.6,-0.3) {\small Image};
+    \node[above] at (1.9,0.5) {\small translation};
+  \end{scope}
+
+  % Réflexion
+  \begin{scope}[shift={(0,-2.5)}]
+    \draw[thick, bleucours, fill=blue!10] (0,0) -- (1.2,0) -- (0.8,1) -- cycle;
+    \draw[thick, gray, dashed] (1.8,-0.3) -- (1.8,1.3);
+    \draw[thick, rougecours, fill=red!10] (1.8,0) -- (3,0) -- (2.2,1) -- cycle;
+    \node[below] at (0.6,-0.3) {\small Initiale};
+    \node[below] at (2.4,-0.3) {\small Image};
+    \node[above] at (1.8,1.5) {\small réflexion};
+  \end{scope}
+
+  % Rotation
+  \begin{scope}[shift={(6,0)}]
+    \draw[thick, bleucours, fill=blue!10] (0,0) -- (1.5,0) -- (1.5,0.8) -- (0,0.8) -- cycle;
+    \filldraw (0.75,0.4) circle (2pt);
+    \node[below] at (0.75,-0.3) {\small Initiale};
+    \draw[thick, violetcours, fill=violet!10] (0.75,0.4) -- (0.35,1.8) -- (1.55,1.8) -- (1.15,0.4) -- cycle;
+    \node[above] at (0.95,2) {\small Image};
+    \node at (0.75,0.9) {\small rotation};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\newpage
+
+% -------------------------------------------------------------------
+\subsection{Le plan cartésien}
+% -------------------------------------------------------------------
+
+\begin{definitionbox}
+\textbf{Plan cartésien :}\\
+Le plan cartésien est une surface définie par l'intersection de deux droites \textbf{perpendiculaires} appelées axes.
+\end{definitionbox}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  % Axes
+  \draw[thick, ->, >=Stealth] (-5,0) -- (5,0) node[right] {$x$};
+  \draw[thick, ->, >=Stealth] (0,-4) -- (0,4) node[above] {$y$};
+
+  % Graduations
+  \foreach \x in {-4,-3,-2,-1,1,2,3,4}
+    \draw (\x,-0.1) -- (\x,0.1) node[below, font=\small] {\x};
+  \foreach \y in {-3,-2,-1,1,2,3}
+    \draw (-0.1,\y) -- (0.1,\y) node[left, font=\small] {\y};
+
+  % Origine
+  \node[below left, font=\small] at (0,0) {$O$};
+
+  % Quadrants
+  \node[font=\small\itshape, blue!60] at (2.5,2.5) {Quadrant I};
+  \node[font=\small\itshape, blue!60] at (-2.5,2.5) {Quadrant II};
+  \node[font=\small\itshape, blue!60] at (-2.5,-2.5) {Quadrant III};
+  \node[font=\small\itshape, blue!60] at (2.5,-2.5) {Quadrant IV};
+
+  % Point A
+  \filldraw[rougecours] (3,2) circle (3pt) node[above right] {$A(3\,;\,2)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definitionbox}
+\textbf{Vocabulaire du plan cartésien :}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Axe des abscisses (axe des $x$)} : axe horizontal, orienté vers la droite. On y lit la valeur de la variable indépendante.
+  \item \textbf{Axe des ordonnées (axe des $y$)} : axe vertical, orienté vers le haut. On y lit la valeur de la variable dépendante.
+  \item \textbf{Origine} : point de croisement des deux axes, noté $O(0\,;\,0)$.
+  \item \textbf{Quadrants} : les 4 régions délimitées par les axes, numérotées dans le sens anti-horaire.
+  \item \textbf{Abscisse} : valeur $x$ d'un point (position horizontale).
+  \item \textbf{Ordonnée} : valeur $y$ d'un point (position verticale).
+\end{itemize}
+\end{definitionbox}
+
+\begin{propbox}
+\textbf{Signes des coordonnées selon le quadrant :}
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\rowcolor{fonddef} \textbf{Quadrant} & \textbf{Abscisse ($x$)} & \textbf{Ordonnée ($y$)} \\
+\hline
+I & $+$ & $+$ \\
+\hline
+II & $-$ & $+$ \\
+\hline
+III & $-$ & $-$ \\
+\hline
+IV & $+$ & $-$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{propbox}
+
+\newpage
+
+% =====================================================================
+% COMPOSANTE V : MESURE
+% =====================================================================
+\section{Composante V --- Mesure}
+
+% -------------------------------------------------------------------
+\subsection{Conversions d'unités}
+% -------------------------------------------------------------------
+
+\begin{propbox}
+\textbf{Conversions d'aires :}
+\begin{itemize}[leftmargin=1.5em]
+  \item $1$\,ha (hectare) $= 10\,000$\,m$^2 = 1$\,hm$^2$
+  \item $1$\,km$^2 = 1\,000\,000$\,m$^2 = 100$\,ha
+  \item $1$\,m$^2 = 10\,000$\,cm$^2$
+\end{itemize}
+\end{propbox}
+
+\begin{propbox}
+\textbf{Conversions de volumes :}
+\begin{itemize}[leftmargin=1.5em]
+  \item $1$\,m$^3 = 1\,000$\,dm$^3 = 1\,000\,000$\,cm$^3$
+  \item $1$\,dm$^3 = 1$\,L = $1\,000$\,mL (ou cm$^3$)
+  \item $1$\,L $= 1\,000$\,mL
+\end{itemize}
+\end{propbox}
+
+\begin{exbox}
+\textbf{Exemple :} Un champ de 2,8\,km$^2$ produit 60 quintaux de blé par hectare.
+\begin{enumerate}[leftmargin=1.5em]
+  \item Aire en hectares : $2{,}8 \times 100 = 280$\,ha.
+  \item Masse de blé : $280 \times 60 = 16\,800$ quintaux.
+\end{enumerate}
+\end{exbox}
+
+\begin{exbox}
+\textbf{Exemple :} Aire d'un rectangle de longueur 1,2\,km et de largeur 456\,m.\\
+On convertit : $1{,}2$\,km $= 1\,200$\,m.\\
+Aire $= 1\,200 \times 456 = 547\,200$\,m$^2$.
+\end{exbox}
+
+% -------------------------------------------------------------------
+\subsection{Relation rayon et diamètre d'un cercle}
+% -------------------------------------------------------------------
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+  \draw[thick, bleucours] (0,0) circle (2);
+  \filldraw (0,0) circle (2pt) node[below left] {$O$};
+  \draw[thick, rougecours, <->] (0,0) -- (2,0) node[midway, below] {$r$};
+  \draw[thick, vertcours, <->] (-2,0) -- (2,0) node[midway, above] {$d$};
+  \filldraw[rougecours] (2,0) circle (2pt) node[below right] {$A$};
+  \filldraw[rougecours] (-2,0) circle (2pt) node[below left] {$B$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definitionbox}
+Soit $(O)$ un cercle de centre $O$ et de rayon $r$.
+\begin{itemize}[leftmargin=1.5em]
+  \item Le \textbf{rayon} $r$ est la longueur du segment $[OA]$ reliant le centre à un point du cercle.
+  \item Le \textbf{diamètre} $d$ est la longueur du segment $[AB]$ reliant deux points diamétralement opposés.
+  \item La relation entre le diamètre et le rayon est : $\boxed{d = 2r}$.
+\end{itemize}
+\end{definitionbox}
+
+\begin{propbox}
+\textbf{Circonférence du cercle :}\\
+La longueur de la circonférence d'un cercle de rayon $r$ est :\\
+$\boxed{C = 2\pi r}$ \quad ou encore \quad $\boxed{C = \pi d}$\\
+avec $\pi \approx 3{,}14$.
+\end{propbox}
+
+\newpage
+
+% -------------------------------------------------------------------
+\subsection{Aires des figures planes}
+% -------------------------------------------------------------------
+
+\begin{propbox}
+\textbf{Aire d'un rectangle :}\\
+L'aire d'un rectangle est égale à la longueur multipliée par la largeur.\\[4pt]
+$\boxed{A = l \times L}$
+\end{propbox}
+
+\begin{propbox}
+\textbf{Aire d'un parallélogramme :}\\
+L'aire d'un parallélogramme est égale à la base multipliée par la hauteur.\\[4pt]
+$\boxed{A = b \times h}$
+\end{propbox}
+
+\begin{propbox}
+\textbf{Aire d'un triangle :}\\
+L'aire d'un triangle est égale à la base multipliée par la hauteur, divisée par 2.\\[4pt]
+$\boxed{A = \dfrac{b \times h}{2}}$
+\end{propbox}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  % Rectangle
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick, bleucours, fill=blue!8] (0,0) rectangle (3,1.5);
+    \node[below] at (1.5,-0.3) {\textbf{Rectangle}};
+    \node[right] at (3.2,0.75) {$h$};
+    \node[below] at (1.5,0) {$b$};
+  \end{scope}
+
+  % Parallélogramme
+  \begin{scope}[shift={(5,0)}]
+    \draw[thick, vertcours, fill=green!8] (0,0) -- (3,0) -- (3.8,1.5) -- (0.8,1.5) -- cycle;
+    \draw[dashed, gray] (0.8,0) -- (0.8,1.5);
+    \node[below] at (5,-0.3) {\textbf{Parallélogramme}};
+    \node[left] at (0.6,0.75) {$h$};
+    \node[below] at (1.5,0) {$b$};
+  \end{scope}
+
+  % Triangle
+  \begin{scope}[shift={(0,-3)}]
+    \draw[thick, rougecours, fill=red!8] (0,0) -- (3,0) -- (1.5,2) -- cycle;
+    \draw[dashed, gray] (1.5,0) -- (1.5,2);
+    \node[below] at (1.5,-0.3) {\textbf{Triangle}};
+    \node[left] at (1.3,1) {$h$};
+    \node[below] at (1.5,0) {$b$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{exbox}
+\textbf{Exemple :} Aire d'un triangle de base 8\,cm et de hauteur 5\,cm.\\[4pt]
+$A = \dfrac{8 \times 5}{2} = \dfrac{40}{2} = 20$\,cm$^2$.
+\end{exbox}
+
+\newpage
+
+% =====================================================================
+% COMPOSANTE VI : TRAITEMENT DES DONNÉES
+% =====================================================================
+\section{Composante VI --- Données et probabilités}
+
+% -------------------------------------------------------------------
+\subsection{Les diagrammes}
+% -------------------------------------------------------------------
+
+\begin{definitionbox}
+\textbf{Diagramme à pictogrammes :}\\
+Un diagramme à pictogrammes présente les résultats d'une enquête à l'aide d'\textbf{images} appelées pictogrammes.
+
+\textbf{Comment le lire ?}
+\begin{itemize}[leftmargin=1.5em]
+  \item Le diagramme a toujours un \textbf{titre} qui présente le sujet de l'enquête.
+  \item Les \textbf{catégories} précisent les informations recueillies.
+  \item Chaque pictogramme correspond à une donnée.
+\end{itemize}
+\end{definitionbox}
+
+\begin{definitionbox}
+\textbf{Diagramme à ligne brisée :}\\
+Un diagramme à ligne brisée présente les résultats d'une enquête qui \textbf{évoluent dans le temps} sous la forme d'une ligne brisée.
+
+\textbf{Parties du diagramme :}
+\begin{itemize}[leftmargin=1.5em]
+  \item Un \textbf{titre} présentant le sujet.
+  \item Un \textbf{axe horizontal} présentant les unités de temps (mois, jours, heures...).
+  \item Un \textbf{axe vertical} indiquant le nombre de données recueillies.
+\end{itemize}
+\end{definitionbox}
+
+\begin{definitionbox}
+\textbf{Diagramme à bandes :}\\
+Un diagramme à bandes présente les résultats d'une enquête sous la forme de \textbf{bandes verticales}.\\
+La hauteur de chaque bande indique le nombre de données de chaque catégorie.
+\end{definitionbox}
+
+% -------------------------------------------------------------------
+\subsection{Moyenne, médiane et mode}
+% -------------------------------------------------------------------
+
+\begin{definitionbox}
+\textbf{Moyenne :}\\
+La moyenne d'une série de valeurs est égale à la \textbf{somme de toutes les valeurs} divisée par l'\textbf{effectif total} de la série.\\[6pt]
+$\boxed{\text{Moyenne} = \dfrac{\text{somme des valeurs}}{\text{effectif total}}}$
+\end{definitionbox}
+
+\begin{exbox}
+\textbf{Exemple 1 --- Moyenne simple :}\\
+Koto a obtenu les notes : 12, 15, 9.\\[4pt]
+Moyenne $= \dfrac{12 + 15 + 9}{3} = \dfrac{36}{3} = 12$.\\[8pt]
+
+\textbf{Exemple 2 --- Moyenne à partir d'un tableau :}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{fonddef} Note & 7 & 9 & 10 & 11 & 12 & 14 & 15 & 17 \\
+\hline
+Effectif & 2 & 3 & 2 & 5 & 7 & 3 & 2 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+
+Moyenne $= \dfrac{7 \times 2 + 9 \times 3 + 10 \times 2 + 11 \times 5 + 12 \times 7 + 14 \times 3 + 15 \times 2 + 17 \times 1}{25}$\\[4pt]
+$= \dfrac{14 + 27 + 20 + 55 + 84 + 42 + 30 + 17}{25} = \dfrac{289}{25} = 11{,}56$.
+\end{exbox}
+
+\begin{definitionbox}
+\textbf{Médiane :}\\
+Lorsqu'une série statistique est \textbf{ordonnée}, la médiane est la valeur qui partage cette série en deux séries de même effectif.\\
+Il y a autant de valeurs inférieures à la médiane que de valeurs supérieures.
+\end{definitionbox}
+
+\begin{methbox}
+\textbf{Calcul de la médiane :}
+\begin{enumerate}[leftmargin=1.5em]
+  \item On \textbf{ordonne} la série du plus petit au plus grand.
+  \item On calcule l'\textbf{effectif total} $n$.
+  \item Si $n$ est \textbf{impair} : la médiane est la $\dfrac{n+1}{2}$\textsupersème{} valeur.
+  \item Si $n$ est \textbf{pair} : la médiane est la moyenne entre les valeurs $\dfrac{n}{2}$ et $\dfrac{n}{2}+1$.
+\end{enumerate}
+\end{methbox}
+
+\begin{exbox}
+\textbf{Exemple 1 --- Effectif impair :}\\
+Série : $7\,;\,4\,;\,13\,;\,14\,;\,9\,;\,2\,;\,16$\\[4pt]
+Série ordonnée : $2\,;\,4\,;\,7\,;\,9\,;\,13\,;\,14\,;\,16$\\
+Effectif total : $n = 7$ (impair).\\
+Position : $\dfrac{7+1}{2} = 4$. La médiane est la 4\textsupersème{} valeur.\\
+$\boxed{\text{Médiane} = 9}$
+\end{exbox}
+
+\begin{exbox}
+\textbf{Exemple 2 --- Effectif pair :}\\
+Série : $8\,;\,14\,;\,3\,;\,19\,;\,24\,;\,52\,;\,1\,;\,6\,;\,10\,;\,37$\\[4pt]
+Série ordonnée : $1\,;\,3\,;\,6\,;\,8\,;\,10\,;\,14\,;\,19\,;\,24\,;\,37\,;\,52$\\
+Effectif total : $n = 10$ (pair).\\
+Position : les 5\textsupersème{} et 6\textsupersème{} valeurs.\\
+$\text{Médiane} = \dfrac{10 + 14}{2} = 12$.\\
+$\boxed{\text{Médiane} = 12}$
+\end{exbox}
+
+\begin{definitionbox}
+\textbf{Mode :}\\
+Le mode d'une série statistique est la valeur qui a le \textbf{plus grand effectif}.\\
+Remarque : il peut y avoir \textbf{plusieurs modes}.
+\end{definitionbox}
+
+\begin{exbox}
+\textbf{Exemple :}\\
+Notes sur 20 obtenues par une classe de 30 élèves :
+\begin{center}
+\small
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{fonddef} Note & 1 & 2 & 3 & 4 & 6 & 7 & 8 & 9 & 10 & 11 & 13 & 16 \\
+\hline
+Effectif & 0 & 1 & 2 & 1 & 2 & 3 & 5 & 6 & 2 & 3 & 2 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+
+Le mode est la note avec le plus grand effectif. Ici, la note 9 a l'effectif le plus grand (6).\\
+$\boxed{\text{Mode} = 9}$
+\end{exbox}
+
+\newpage
+
+% =====================================================================
+% EXERCICES
+% =====================================================================
+\section{Exercices}
+
+% -------------------------------------------------------------------
+\subsection{Niveau 1 --- Je m'entraîne}
+% -------------------------------------------------------------------
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item Convertir $5\dfrac{3}{8}$ en fraction impropre.
+
+  \item Convertir $\dfrac{47}{6}$ en nombre fractionnaire.
+
+  \item Écrire $0{,}037$ sous forme de fraction décimale.
+
+  \item Écrire $\dfrac{247}{1\,000}$ sous forme de nombre décimal.
+
+  \item Comparer : $3{,}452$ \rule{0.5cm}{0.15mm} $3{,}425$.
+
+  \item Ranger dans l'ordre croissant : $2{,}7$ ; $2{,}07$ ; $2{,}71$ ; $2{,}17$ ; $2{,}007$.
+
+  \item Calculer : $4{,}56 \times 100$.
+
+  \item Calculer : $783 \div 1\,000$.
+
+  \item Le nombre $12\,456$ est-il divisible par 2, par 3 et par 5 ?
+
+  \item Quel est le PPCM de 4 et 6 ?
+
+  \item Quel est le PGCD de 12 et 18 ?
+\end{enumerate}
+
+% -------------------------------------------------------------------
+\subsection{Niveau 2 --- Je consolide}
+% -------------------------------------------------------------------
+
+\begin{enumerate}[leftmargin=1.5em, resume]
+  \item Dans un triangle $ABC$, on a $\widehat{A} = 65°$ et $\widehat{B} = 48°$. Calculer $\widehat{C}$.
+
+  \item Dans un quadrilatère $EFGH$, on a $\widehat{E} = 95°$, $\widehat{F} = 110°$ et $\widehat{G} = 80°$. Calculer $\widehat{H}$.
+
+  \item Un tableau de proportionnalité est donné :
+  \begin{center}
+  \begin{tabular}{|c|c|c|c|c|}
+  \hline
+  \rowcolor{fonddef} $x$ & 2 & 5 & 8 & 10 \\
+  \hline
+  \rowcolor{fondprop} $y$ & 6 & 15 & 24 & 30 \\
+  \hline
+  \end{tabular}
+  \end{center}
+  Ce tableau est-il un tableau de proportionnalité ? Si oui, quel est le coefficient ?
+
+  \item Calculer l'aire d'un rectangle de longueur 12\,cm et de largeur 7,5\,cm.
+
+  \item Calculer l'aire d'un triangle de base 14\,cm et de hauteur 9\,cm.
+
+  \item Un cercle a un diamètre de 10\,cm. Calculer son rayon et sa circonférence (arrondir au dixième).
+
+  \item Lire le diagramme suivant et répondre aux questions :
+  \begin{center}
+  \begin{tikzpicture}[scale=0.7]
+    \draw[->, >=Stealth] (0,0) -- (6,0) node[right] {Catégories};
+    \draw[->, >=Stealth] (0,0) -- (0,5) node[above] {Effectif};
+    \foreach \y in {1,2,3,4,5}
+      \draw (-0.1,\y) -- (0.1,\y) node[left, font=\small] {\y};
+    \filldraw[bleucours] (1,0) rectangle (2,3);
+    \filldraw[vertcours] (2.5,0) rectangle (3.5,4);
+    \filldraw[orangecours] (4,0) rectangle (5,2);
+    \node[below, font=\small] at (1.5,0) {A};
+    \node[below, font=\small] at (3,0) {B};
+    \node[below, font=\small] at (4.5,0) {C};
+  \end{tikzpicture}
+  \end{center}
+  Quelle est la catégorie la plus fréquente ?
+
+  \item Voici les notes de Mina : 8, 12, 15, 10, 14, 9, 12, 11.
+  \begin{enumerate}
+    \item Calculer la moyenne de Mina.
+    \item Calculer la médiane.
+    \item Quel est le mode ?
+  \end{enumerate}
+\end{enumerate}
+
+% -------------------------------------------------------------------
+\subsection{Niveau 3 --- Je réfléchis}
+% -------------------------------------------------------------------
+
+\begin{enumerate}[leftmargin=1.5em, resume]
+  \item \textbf{Problème :} Un terrain rectangulaire a une longueur de 250\,m et une largeur de 120\,m.
+  \begin{enumerate}
+    \item Calculer l'aire du terrain en m$^2$.
+    \item Convertir cette aire en hectares.
+    \item Le terrain produit 45 quintaux de riz par hectare. Quelle est la production totale ?
+  \end{enumerate}
+
+  \item \textbf{Problème :} Un cycliste parcourt 7,97\,m à chaque tour de pédale. Il effectue 50 tours par minute.
+  \begin{enumerate}
+    \item Quelle distance parcourt-il en une minute (en m) ?
+    \item Quelle distance parcourt-il en une heure (en km) ?
+  \end{enumerate}
+
+  \item \textbf{Problème :} Un torrent coule à un débit de 3\,m$^3$ par seconde.
+  \begin{enumerate}
+    \item Combien de litres d'eau coulent en une seconde ?
+    \item Combien de litres d'eau coulent en une journée (24\,h) ?
+  \end{enumerate}
+
+  \item \textbf{Problème :} Un parallélogramme a une base de 15\,cm et une hauteur de 8\,cm.
+  \begin{enumerate}
+    \item Calculer son aire.
+    \item On découpe ce parallélogramme en deux triangles égaux par une diagonale. Quelle est l'aire de chaque triangle ?
+  \end{enumerate}
+\end{enumerate}
+
+\newpage
+
+% =====================================================================
+% BILAN DE LA LEÇON
+% =====================================================================
+\section{Bilan de la leçon}
+
+\begin{retbox}
+\textbf{À retenir absolument :}
+
+\textbf{Nombres :}
+\begin{itemize}[leftmargin=1.5em]
+  \item Une fraction s'écrit $\dfrac{a}{b}$ avec $a$ le numérateur et $b$ le dénominateur.
+  \item Un nombre fractionnaire $a\dfrac{b}{c}$ se convertit en fraction impropre par $c \times a + b$ au numérateur.
+  \item Les fractions décimales ont pour dénominateur 10, 100, 1\,000, etc.
+  \item Pour comparer des nombres décimaux, on compare les parties entières, puis les dixièmes, centièmes, etc.
+  \item $\PPCM(a,b)$ = plus petit multiple commun ; $\PGCD(a,b)$ = plus grand diviseur commun.
+\end{itemize}
+
+\textbf{Opérations :}
+\begin{itemize}[leftmargin=1.5em]
+  \item Priorité : multiplications/divisions avant additions/soustractions.
+  \item $\times 10, 100, 1\,000$ : déplacer la virgule vers la droite.
+  \item $\div 10, 100, 1\,000$ : déplacer la virgule vers la gauche.
+\end{itemize}
+
+\textbf{Algèbre :}
+\begin{itemize}[leftmargin=1.5em]
+  \item Deux grandeurs sont proportionnelles si $y = ax$ avec $a$ le coefficient de proportionnalité.
+\end{itemize}
+
+\textbf{Géométrie :}
+\begin{itemize}[leftmargin=1.5em]
+  \item Somme des angles d'un triangle $= 180°$.
+  \item Somme des angles d'un quadrilatère $= 360°$.
+  \item $d = 2r$ (diamètre $= 2 \times$ rayon).
+  \item Transformations : translation (glissement), réflexion (miroir), rotation (tour).
+\end{itemize}
+
+\textbf{Mesure :}
+\begin{itemize}[leftmargin=1.5em]
+  \item Aire rectangle $= l \times L$ ; aire parallélogramme $= b \times h$ ; aire triangle $= \dfrac{b \times h}{2}$.
+  \item Circonférence : $C = 2\pi r = \pi d$.
+\end{itemize}
+
+\textbf{Données :}
+\begin{itemize}[leftmargin=1.5em]
+  \item Moyenne $= \dfrac{\text{somme des valeurs}}{\text{effectif total}}$.
+  \item Médiane = valeur centrale d'une série ordonnée.
+  \item Mode = valeur la plus fréquente.
+\end{itemize}
+\end{retbox}
+
+\vfill
+
+\begin{center}
+\textcolor{bleucours}{\rule{0.6\textwidth}{1pt}}\\[6pt]
+{\large\textcolor{bleucours}{\textbf{Fin du cours --- Mathématiques 6\textsupersème}}}\\[4pt]
+\textit{Fascicule de Ressources Pédagogiques --- Édition révisée}
+\end{center}
+
+\end{document}

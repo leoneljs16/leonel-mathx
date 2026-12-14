@@ -1,0 +1,23 @@
+{
+  "id": "fig-diagramme-barres",
+  "titre": "Diagramme en bandes (exercice 19)",
+  "largeur": 340,
+  "hauteur": 240,
+  "repere": "y-haut",
+  "objets": [
+    { "type": "axe", "de": [30, 20], "a": [330, 20], "fleche": true, "legende": "Catégories", "pos_legende": "droite" },
+    { "type": "axe", "de": [30, 20], "a": [30, 210], "fleche": true, "legende": "Effectif", "pos_legende": "haut" },
+    { "type": "grille", "de": [30, 20], "a": [330, 210], "pas_x": 0, "pas_y": 36, "couleur": "#E8F5FF" },
+    { "type": "texte", "at": [22, 56], "texte": "1", "align": "droite" },
+    { "type": "texte", "at": [22, 92], "texte": "2", "align": "droite" },
+    { "type": "texte", "at": [22, 128], "texte": "3", "align": "droite" },
+    { "type": "texte", "at": [22, 164], "texte": "4", "align": "droite" },
+    { "type": "texte", "at": [22, 200], "texte": "5", "align": "droite" },
+    { "type": "rectangle", "de": [60, 20], "a": [120, 128], "couleur": "#005288", "remplissage": true },
+    { "type": "rectangle", "de": [150, 20], "a": [210, 164], "couleur": "#007850", "remplissage": true },
+    { "type": "rectangle", "de": [240, 20], "a": [300, 92], "couleur": "#D26900", "remplissage": true },
+    { "type": "texte", "at": [90, 6], "texte": "A", "align": "centre" },
+    { "type": "texte", "at": [180, 6], "texte": "B", "align": "centre" },
+    { "type": "texte", "at": [270, 6], "texte": "C", "align": "centre" }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "fig-venn-quadrilateres",
+  "titre": "Classification des quadrilatères (diagramme de Venn)",
+  "largeur": 440,
+  "hauteur": 340,
+  "repere": "y-haut",
+  "objets": [
+    {
+      "type": "rectangle",
+      "de": [
+        40,
+        40
+      ],
+      "a": [
+        400,
+        300
+      ],
+      "couleur": "#005288",
+      "remplissage": "#EAF4FD"
+    },
+    {
+      "type": "texte",
+      "at": [
+        220,
+        306
+      ],
+      "texte": "Quadrilatères",
+      "gras": true,
+      "couleur": "#005288",
+      "align": "centre"
+    },
+    {
+      "type": "rectangle",
+      "de": [
+        80,
+        72
+      ],
+      "a": [
+        360,
+        272
+      ],
+      "couleur": "#007850",
+      "remplissage": "#EAF9F1"
+    },
+    {
+      "type": "texte",
+      "at": [
+        220,
+        276
+      ],
+      "texte": "Parallélogrammes",
+      "gras": true,
+      "couleur": "#007850",
+      "align": "centre"
+    },
+    {
+      "type": "rectangle",
+      "de": [
+        100,
+        100
+      ],
+      "a": [
+        220,
+        240
+      ],
+      "couleur": "#D26900",
+      "remplissage": "#FFF4E5"
+    },
+    {
+      "type": "texte",
+      "at": [
+        160,
+        244
+      ],
+      "texte": "Rectangles",
+      "gras": true,
+      "couleur": "#D26900",
+      "align": "centre"
+    },
+    {
+      "type": "rectangle",
+      "de": [
+        232,
+        100
+      ],
+      "a": [
+        340,
+        240
+      ],
+      "couleur": "#B41E1E",
+      "remplissage": "#FDECEC"
+    },
+    {
+      "type": "texte",
+      "at": [
+        286,
+        244
+      ],
+      "texte": "Losanges",
+      "gras": true,
+      "couleur": "#B41E1E",
+      "align": "centre"
+    },
+    {
+      "type": "rectangle",
+      "de": [
+        172,
+        128
+      ],
+      "a": [
+        248,
+        208
+      ],
+      "couleur": "#64288C",
+      "remplissage": "#F3EAF9"
+    },
+    {
+      "type": "texte",
+      "at": [
+        210,
+        168
+      ],
+      "texte": "Carré",
+      "gras": true,
+      "couleur": "#64288C",
+      "align": "centre"
+    },
+    {
+      "type": "texte",
+      "at": [
+        220,
+        54
+      ],
+      "texte": "Trapèzes (hors parallélogrammes)",
+      "align": "centre"
+    }
+  ]
+}

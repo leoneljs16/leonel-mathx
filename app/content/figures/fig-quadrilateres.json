@@ -1,0 +1,185 @@
+{
+  "id": "fig-quadrilateres",
+  "titre": "Les quatre quadrilatères",
+  "largeur": 400,
+  "hauteur": 320,
+  "repere": "y-haut",
+  "objets": [
+    {
+      "type": "polygone",
+      "sommets": [
+        [
+          30,
+          170
+        ],
+        [
+          130,
+          170
+        ],
+        [
+          158,
+          230
+        ],
+        [
+          58,
+          230
+        ]
+      ],
+      "couleur": "#005288",
+      "noms": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "pos_noms": [
+        "bas-gauche",
+        "bas-droite",
+        "haut-droite",
+        "haut-gauche"
+      ]
+    },
+    {
+      "type": "texte",
+      "at": [
+        94,
+        152
+      ],
+      "texte": "Parallélogramme",
+      "gras": true,
+      "align": "centre"
+    },
+    {
+      "type": "polygone",
+      "sommets": [
+        [
+          220,
+          170
+        ],
+        [
+          340,
+          170
+        ],
+        [
+          340,
+          230
+        ],
+        [
+          220,
+          230
+        ]
+      ],
+      "couleur": "#007850",
+      "noms": [
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "pos_noms": [
+        "bas-gauche",
+        "bas-droite",
+        "haut-droite",
+        "haut-gauche"
+      ]
+    },
+    {
+      "type": "texte",
+      "at": [
+        280,
+        152
+      ],
+      "texte": "Rectangle",
+      "gras": true,
+      "align": "centre"
+    },
+    {
+      "type": "polygone",
+      "sommets": [
+        [
+          90,
+          40
+        ],
+        [
+          150,
+          80
+        ],
+        [
+          90,
+          120
+        ],
+        [
+          30,
+          80
+        ]
+      ],
+      "couleur": "#D26900",
+      "noms": [
+        "I",
+        "J",
+        "K",
+        "L"
+      ],
+      "pos_noms": [
+        "bas",
+        "droite",
+        "haut",
+        "gauche"
+      ]
+    },
+    {
+      "type": "texte",
+      "at": [
+        90,
+        22
+      ],
+      "texte": "Losange",
+      "gras": true,
+      "align": "centre"
+    },
+    {
+      "type": "polygone",
+      "sommets": [
+        [
+          240,
+          40
+        ],
+        [
+          320,
+          40
+        ],
+        [
+          320,
+          120
+        ],
+        [
+          240,
+          120
+        ]
+      ],
+      "couleur": "#B41E1E",
+      "noms": [
+        "M",
+        "N",
+        "O",
+        "P"
+      ],
+      "pos_noms": [
+        "bas-gauche",
+        "bas-droite",
+        "haut-droite",
+        "haut-gauche"
+      ]
+    },
+    {
+      "type": "texte",
+      "at": [
+        280,
+        22
+      ],
+      "texte": "Carré",
+      "gras": true,
+      "align": "centre"
+    }
+  ]
+}

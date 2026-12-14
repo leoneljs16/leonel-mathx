@@ -1,0 +1,568 @@
+{
+  "id": "ch1-nombres",
+  "ordre": 1,
+  "composante": "I",
+  "titre": "Nombres",
+  "resume": "Fractions, nombres décimaux, conversions, comparaison, critères de divisibilité, PPCM et PGCD.",
+  "objectifs": [
+    "Manipuler les fractions, les nombres décimaux, les fractions impropres, les nombres fractionnaires.",
+    "Effectuer des conversions entre écritures fractionnaire et décimale.",
+    "Comparer et ranger des nombres décimaux.",
+    "Comprendre les critères de divisibilité.",
+    "Calculer le PPCM et le PGCD."
+  ],
+  "prerequis": [
+    "Connaître les nombres entiers naturels et les opérations de base (addition, soustraction, multiplication, division).",
+    "Savoir lire et écrire des nombres entiers."
+  ],
+  "lecons": [
+    {
+      "id": "lecon-fractions",
+      "titre": "Les fractions",
+      "blocs": [
+        {
+          "type": "activite",
+          "titre": "Situation de départ",
+          "corps": [
+            { "type": "paragraphe", "texte": "Une pizza est coupée en 8 parts égales. Tu en manges 3 parts." },
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "Quelle fraction de la pizza as-tu mangée ?",
+                "Si tu manges 5 parts, quelle fraction représente-t-elle ?",
+                "Quelle fraction représente une part entière ?"
+              ]
+            },
+            { "type": "paragraphe", "texte": "**Observation :** La pizza entière correspond à la fraction $\\dfrac{8}{8}$. Chaque part correspond à $\\dfrac{1}{8}$." }
+          ]
+        },
+        {
+          "type": "definition",
+          "titre": "Fraction",
+          "corps": [
+            { "type": "paragraphe", "texte": "Une fraction est l'écriture d'un nombre obtenu en divisant un entier en parts égales." },
+            { "type": "paragraphe", "texte": "Une fraction s'écrit sous la forme $\\dfrac{a}{b}$ où :" },
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "$a$ est le **numérateur** (le nombre de parts prises) ;",
+                "$b$ est le **dénominateur** (le nombre total de parts égales), $b \\neq 0$."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "definition",
+          "titre": "Fraction propre et fraction impropre",
+          "corps": [
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "Une fraction est **propre** si le numérateur est **plus petit** que le dénominateur : $a < b$. Exemple : $\\dfrac{3}{5}$.",
+                "Une fraction est **impropre** si le numérateur est **plus grand** que le dénominateur : $a > b$. Exemple : $\\dfrac{7}{4}$."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "definition",
+          "titre": "Nombre fractionnaire",
+          "corps": [
+            { "type": "paragraphe", "texte": "Un nombre fractionnaire est composé d'un entier suivi d'une fraction." },
+            { "type": "paragraphe", "texte": "Exemple : $3\\dfrac{2}{5}$ se lit « trois et deux cinquièmes »." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecon-conversions-fractions",
+      "titre": "Conversion de nombres fractionnaires en fractions impropres",
+      "blocs": [
+        {
+          "type": "methode",
+          "titre": "Convertir un nombre fractionnaire en fraction impropre",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Méthode 1 — Décomposition :**" },
+            {
+              "type": "liste",
+              "enumere": true,
+              "items": [
+                "On sépare l'entier et la fraction : $3\\dfrac{2}{5} = 3 + \\dfrac{2}{5}$.",
+                "On écrit l'entier sous forme de fraction : $3 = \\dfrac{15}{5}$.",
+                "On additionne : $\\dfrac{15}{5} + \\dfrac{2}{5} = \\dfrac{17}{5}$."
+              ]
+            },
+            { "type": "paragraphe", "texte": "**Méthode 2 — Formule rapide :**" },
+            {
+              "type": "liste",
+              "enumere": true,
+              "items": [
+                "On multiplie le dénominateur par l'entier : $5 \\times 3 = 15$.",
+                "On ajoute le numérateur : $15 + 2 = 17$.",
+                "Le dénominateur ne change pas : $\\dfrac{17}{5}$."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Exemple :** Convertir $4\\dfrac{3}{7}$ en fraction impropre." },
+            { "type": "paragraphe", "texte": "Méthode rapide : $7 \\times 4 + 3 = 28 + 3 = 31$." },
+            { "type": "math", "latex": "4\\dfrac{3}{7} = \\dfrac{31}{7}", "bloc": true }
+          ]
+        },
+        {
+          "type": "methode",
+          "titre": "Convertir une fraction impropre en nombre fractionnaire",
+          "corps": [
+            {
+              "type": "liste",
+              "enumere": true,
+              "items": [
+                "On effectue la division euclidienne du numérateur par le dénominateur.",
+                "Le quotient donne l'entier, le reste donne le numérateur de la fraction.",
+                "Le dénominateur reste le même."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Exemple :** Convertir $\\dfrac{15}{7}$ en nombre fractionnaire." },
+            { "type": "paragraphe", "texte": "$15 \\div 7 = 2$ reste $1$." },
+            { "type": "paragraphe", "texte": "Donc $\\dfrac{15}{7} = 2\\dfrac{1}{7}$ (on lit « deux un septième »)." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecon-nombres-decimaux",
+      "titre": "Les nombres décimaux",
+      "blocs": [
+        {
+          "type": "activite",
+          "titre": "Situation de départ",
+          "corps": [
+            { "type": "paragraphe", "texte": "Un mètre est découpé en 10 parties égales. Chaque partie mesure combien ?" },
+            { "type": "paragraphe", "texte": "Si on découpe chaque partie en 10 parts encore, combien obtient-on au total ?" },
+            { "type": "paragraphe", "texte": "**Réponse :** On obtient des dixièmes, des centièmes, des millièmes." }
+          ]
+        },
+        {
+          "type": "definition",
+          "titre": "Fraction décimale",
+          "corps": [
+            { "type": "paragraphe", "texte": "Une fraction décimale est une fraction dont le dénominateur est 10, 100, 1000, etc." },
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "Si le dénominateur est 10 : on a des **dixièmes** d'unité.",
+                "Si le dénominateur est 100 : on a des **centièmes** d'unité.",
+                "Si le dénominateur est 1000 : on a des **millièmes** d'unité."
+              ]
+            },
+            { "type": "math", "latex": "1 \\text{ unité} = 10 \\text{ dixièmes} = 100 \\text{ centièmes} = 1\\,000 \\text{ millièmes}", "bloc": true }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "$\\dfrac{3}{10}$ se lit « trois dixièmes »." },
+            { "type": "paragraphe", "texte": "$\\dfrac{5}{100}$ se lit « cinq centièmes »." },
+            { "type": "paragraphe", "texte": "$\\dfrac{127}{1\\,000}$ se lit « cent vingt-sept millièmes »." }
+          ]
+        },
+        {
+          "type": "definition",
+          "titre": "Nombre décimal",
+          "corps": [
+            { "type": "paragraphe", "texte": "Un nombre décimal est un nombre qui peut s'écrire sous la forme d'une fraction décimale." },
+            { "type": "paragraphe", "texte": "Tous les nombres entiers sont des nombres décimaux." },
+            { "type": "paragraphe", "texte": "**Exemples :**" },
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "$35{,}961 = \\dfrac{35\\,961}{1\\,000}$",
+                "$550{,}3 = \\dfrac{5\\,503}{10}$",
+                "$27 = \\dfrac{27}{1} = 27{,}00$"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "definition",
+          "titre": "Vocabulaire",
+          "corps": [
+            { "type": "paragraphe", "texte": "Dans le nombre $4732{,}625$ :" },
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "$4732$ est la **partie entière** ;",
+                "$625$ (ou $0{,}625$) est la **partie décimale**."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecon-presentation-fractions-decimales",
+      "titre": "Présentation de fraction décimale et de nombre décimal",
+      "blocs": [
+        {
+          "type": "propriete",
+          "titre": "Représentation sur un carré unité",
+          "corps": [
+            { "type": "paragraphe", "texte": "Quand on découpe une unité en 10 parties égales, on obtient des dixièmes." },
+            { "type": "paragraphe", "texte": "Un dixième se note $\\dfrac{1}{10}$." },
+            { "type": "paragraphe", "texte": "Dans l'unité, il y a 10 dixièmes : $1 = \\dfrac{10}{10}$." }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Exemple :** Quelle fraction de l'aire du rectangle représente l'aire coloriée ?" },
+            { "type": "paragraphe", "texte": "Le rectangle est divisé en 10 parts. Si 8 parts sont coloriées, alors la fraction est $\\dfrac{8}{10} = 0{,}8$." },
+            { "type": "note", "texte": "Correction pédagogique : dans le support, la suite « $1 + \\dfrac{8}{10} = 1{,}8$ » est une erreur de calcul — $\\dfrac{8}{10} = 0{,}8$. Voir docs/analyse-cours-6e.md (n°2)." }
+          ]
+        },
+        {
+          "type": "propriete",
+          "titre": "Les centièmes",
+          "corps": [
+            { "type": "paragraphe", "texte": "Quand on découpe une unité en 100 parties égales, on obtient des centièmes." },
+            { "type": "paragraphe", "texte": "Un centième se note $\\dfrac{1}{100}$." },
+            { "type": "paragraphe", "texte": "Dans l'unité, il y a 100 centièmes : $1 = \\dfrac{100}{100}$." }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Exemple :** Exprimer la fraction de l'aire du carré sous forme de nombre décimal." },
+            { "type": "paragraphe", "texte": "Si le carré est divisé en 100 parties et que 75 parties sont coloriées : $\\dfrac{75}{100} = 0{,}75$." }
+          ]
+        },
+        {
+          "type": "methode",
+          "titre": "Repérage sur une droite numérique",
+          "corps": [
+            { "type": "paragraphe", "texte": "Pour trouver l'abscisse d'un point sur une droite graduée :" },
+            {
+              "type": "liste",
+              "enumere": true,
+              "items": [
+                "Identifier l'unité de graduation (par exemple 0,1 ou 0,01).",
+                "Compter le nombre de divisions entre 0 et le point.",
+                "Écrire le résultat sous forme de fraction ou de nombre décimal."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecon-comparaison-rangement",
+      "titre": "Comparaison et rangement des nombres décimaux",
+      "blocs": [
+        {
+          "type": "definition",
+          "titre": "Comparaison de deux nombres décimaux",
+          "corps": [
+            { "type": "paragraphe", "texte": "On utilise les symboles $<$ (plus petit que) et $>$ (plus grand que)." }
+          ]
+        },
+        {
+          "type": "methode",
+          "titre": "Méthode de comparaison",
+          "corps": [
+            {
+              "type": "liste",
+              "enumere": true,
+              "items": [
+                "On compare les **parties entières**.",
+                "Si les parties entières sont égales, on compare les chiffres des **dixièmes**.",
+                "Si les chiffres des dixièmes sont égaux, on compare les chiffres des **centièmes**.",
+                "Et ainsi de suite jusqu'à trouver deux chiffres différents."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Exemple :** Comparer $81{,}357$ et $81{,}36$." },
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "Parties entières : $81 = 81$ (égales).",
+                "Dixièmes : $3 = 3$ (égaux).",
+                "Centièmes : $5$ et $6$. Comme $5 < 6$, on conclut :"
+              ]
+            },
+            { "type": "math", "latex": "81{,}357 < 81{,}36", "bloc": true }
+          ]
+        },
+        {
+          "type": "methode",
+          "titre": "Rangement des nombres décimaux",
+          "corps": [
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "**Ordre croissant :** ranger du plus petit au plus grand, en utilisant le signe $<$.",
+                "**Ordre décroissant :** ranger du plus grand au plus petit, en utilisant le signe $>$."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Exemple :** Ranger dans l'ordre croissant : $3$ ; $3{,}82$ ; $4$ ; $4{,}9$ ; $1{,}9$ ; $5$ ; $10$ ; $1{,}6$." },
+            { "type": "math", "latex": "1{,}6 < 1{,}9 < 3 < 3{,}82 < 4 < 4{,}9 < 5 < 10", "bloc": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecon-ecritures",
+      "titre": "Écriture fractionnaire et écriture décimale",
+      "blocs": [
+        {
+          "type": "methode",
+          "titre": "Passage de l'écriture fractionnaire à l'écriture décimale",
+          "corps": [
+            {
+              "type": "liste",
+              "enumere": true,
+              "items": [
+                "On considère que la virgule se situe à droite du dernier chiffre du numérateur.",
+                "On déplace la virgule vers la gauche d'autant de rangs qu'il y a de zéros au dénominateur (en ajoutant des zéros si nécessaire)."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemples",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Exemple 1 :** Écriture décimale de $\\dfrac{2\\,653}{1\\,000}$." },
+            { "type": "paragraphe", "texte": "On part du numérateur : $2\\,653\\text{,}$." },
+            { "type": "paragraphe", "texte": "Le dénominateur a 3 zéros, on décale la virgule de 3 rangs à gauche : $\\boxed{2{,}653}$." },
+            { "type": "paragraphe", "texte": "**Exemple 2 :** Écriture décimale de $\\dfrac{53}{1\\,000}$." },
+            { "type": "paragraphe", "texte": "On part du numérateur : $53\\text{,}$." },
+            { "type": "paragraphe", "texte": "Le dénominateur a 3 zéros, on décale de 3 rangs : $\\boxed{0{,}053}$." }
+          ]
+        },
+        {
+          "type": "methode",
+          "titre": "Passage de l'écriture décimale à l'écriture fractionnaire",
+          "corps": [
+            {
+              "type": "liste",
+              "enumere": true,
+              "items": [
+                "On écrit le nombre sans virgule au numérateur.",
+                "On compte le nombre de chiffres après la virgule. Le dénominateur est 10, 100, 1\\,000... selon ce nombre de chiffres."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Exemple :** Écriture fractionnaire de $2{,}653$." },
+            { "type": "paragraphe", "texte": "Nombre sans virgule : $2\\,653$." },
+            { "type": "paragraphe", "texte": "3 chiffres après la virgule, donc dénominateur $= 1\\,000$." },
+            { "type": "math", "latex": "2{,}653 = \\dfrac{2\\,653}{1\\,000}", "bloc": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecon-divisibilite",
+      "titre": "Facteurs, diviseurs et multiples",
+      "blocs": [
+        {
+          "type": "definition",
+          "titre": "Multiples et diviseurs",
+          "corps": [
+            { "type": "paragraphe", "texte": "Après avoir effectué la division euclidienne de $A$ par $B$ :" },
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "Si le reste est nul, alors $A$ est un **multiple** de $B$ et $B$ est un **diviseur** de $A$.",
+                "On dit aussi que $A$ est **divisible** par $B$."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "$3\\,577 \\div 49 = 73$ reste $0$." },
+            { "type": "paragraphe", "texte": "Donc $3\\,577$ est un multiple de $49$ et de $73$." },
+            { "type": "paragraphe", "texte": "On dit aussi : $3\\,577$ est divisible par $49$." }
+          ]
+        },
+        {
+          "type": "propriete",
+          "titre": "Critères de divisibilité",
+          "corps": [
+            {
+              "type": "tableau",
+              "entetes": ["Diviseur", "Critère"],
+              "lignes": [
+                ["2", "Le chiffre des unités est pair (0, 2, 4, 6, 8)"],
+                ["3", "La somme des chiffres est divisible par 3"],
+                ["4", "Le nombre formé par les deux derniers chiffres est divisible par 4"],
+                ["5", "Le chiffre des unités est 0 ou 5"],
+                ["9", "La somme des chiffres est divisible par 9"],
+                ["10", "Le chiffre des unités est 0"]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Exemple :** Le nombre $23\\,928$ est-il divisible par 2, 5, 4, 3 et 9 ?" },
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "**Par 2 :** Le chiffre des unités est 8 (pair). **Oui, il est divisible par 2.**",
+                "**Par 5 :** Le chiffre des unités n'est ni 0 ni 5. **Non, il n'est pas divisible par 5.**",
+                "**Par 4 :** Les deux derniers chiffres forment 28, et $28 \\div 4 = 7$. **Oui, il est divisible par 4.**",
+                "**Par 3 :** Somme des chiffres : $2 + 3 + 9 + 2 + 8 = 24$, et $24 \\div 3 = 8$. **Oui, il est divisible par 3.**",
+                "**Par 9 :** Somme des chiffres : $24$, et $24$ n'est pas divisible par 9. **Non, il n'est pas divisible par 9.**"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecon-ppcm-pgcd",
+      "titre": "PPCM et PGCD",
+      "blocs": [
+        {
+          "type": "definition",
+          "titre": "Plus petit commun multiple (PPCM)",
+          "corps": [
+            { "type": "paragraphe", "texte": "Le PPCM de deux nombres est le plus petit multiple commun à ces deux nombres (hors zéro)." }
+          ]
+        },
+        {
+          "type": "methode",
+          "titre": "Trouver le PPCM de 3 et 7",
+          "corps": [
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "Multiples de 3 : $3, 6, 9, 12, 15, 18, 21, 24, 27, 30, \\ldots$",
+                "Multiples de 7 : $7, 14, 21, 28, 35, 42, \\ldots$"
+              ]
+            },
+            {
+              "type": "liste",
+              "enumere": true,
+              "items": [
+                "On écrit les multiples de chaque nombre (ci-dessus).",
+                "On repère les multiples communs : $21, 42, 63, \\ldots$",
+                "Le plus petit est $\\PPCM(3, 7) = 21$."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "definition",
+          "titre": "Plus grand commun diviseur (PGCD)",
+          "corps": [
+            { "type": "paragraphe", "texte": "Le PGCD de deux nombres est le plus grand diviseur commun à ces deux nombres." }
+          ]
+        },
+        {
+          "type": "methode",
+          "titre": "Trouver le PGCD de 18 et 27",
+          "corps": [
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "Diviseurs de 18 : $1, 2, 3, 6, 9, 18$",
+                "Diviseurs de 27 : $1, 3, 9, 27$"
+              ]
+            },
+            {
+              "type": "liste",
+              "enumere": true,
+              "items": [
+                "On écrit les diviseurs de chaque nombre (ci-dessus).",
+                "On repère les diviseurs communs : $1, 3, 9$.",
+                "Le plus grand est $\\PGCD(18, 27) = 9$."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "retenir",
+          "titre": "À retenir",
+          "corps": [
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "$\\PPCM(a, b)$ est le plus petit nombre positif divisible à la fois par $a$ et par $b$.",
+                "$\\PGCD(a, b)$ est le plus grand nombre qui divise à la fois $a$ et $b$.",
+                "$\\PPCM(a, b) \\times \\PGCD(a, b) = a \\times b$."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "bilan": [
+    {
+      "type": "retenir",
+      "titre": "À retenir absolument — Nombres",
+      "corps": [
+        {
+          "type": "liste",
+          "enumere": false,
+          "items": [
+            "Une fraction s'écrit $\\dfrac{a}{b}$ avec $a$ le numérateur et $b$ le dénominateur.",
+            "Un nombre fractionnaire $a\\dfrac{b}{c}$ se convertit en fraction impropre par $c \\times a + b$ au numérateur.",
+            "Les fractions décimales ont pour dénominateur 10, 100, 1\\,000, etc.",
+            "Pour comparer des nombres décimaux, on compare les parties entières, puis les dixièmes, centièmes, etc.",
+            "$\\PPCM(a,b)$ = plus petit multiple commun ; $\\PGCD(a,b)$ = plus grand diviseur commun."
+          ]
+        }
+      ]
+    }
+  ],
+  "exercice_ids": ["ex-n1-1", "ex-n1-2", "ex-n1-3", "ex-n1-4", "ex-n1-5", "ex-n1-6", "ex-n1-9", "ex-n1-10", "ex-n1-11"]
+}

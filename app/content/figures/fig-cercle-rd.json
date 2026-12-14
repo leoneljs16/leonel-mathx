@@ -1,0 +1,15 @@
+{
+  "id": "fig-cercle-rd",
+  "titre": "Rayon et diamètre d'un cercle",
+  "largeur": 320,
+  "hauteur": 220,
+  "repere": "y-haut",
+  "objets": [
+    { "type": "cercle", "centre": [160, 110], "rayon": 80, "couleur": "#005288" },
+    { "type": "segment", "de": [80, 110], "a": [240, 110], "couleur": "#007850", "fleche": "double", "legende": "d", "pos_legende": "haut" },
+    { "type": "segment", "de": [160, 110], "a": [240, 110], "couleur": "#B41E1E", "fleche": "double", "legende": "r", "pos_legende": "bas" },
+    { "type": "point", "at": [160, 110], "nom": "O", "pos_nom": "bas-gauche", "rayon": 4 },
+    { "type": "point", "at": [240, 110], "nom": "A", "pos_nom": "bas-droite", "rayon": 4, "couleur": "#B41E1E" },
+    { "type": "point", "at": [80, 110], "nom": "B", "pos_nom": "bas-gauche", "rayon": 4, "couleur": "#B41E1E" }
+  ]
+}

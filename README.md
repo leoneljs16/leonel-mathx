@@ -1,10 +1,89 @@
 # Léonel MathX
 
-Plateforme de mathématiques **100 % statique** publiée exclusivement sur **GitHub Pages** :
-cours, exercices corrigés, ressources et quiz interactifs, du collège à la terminale.
+Plateforme de mathématiques **Léonel MathX** — deux projets dans un même dépôt :
+
+1. **MATH‑EduX6e** — application Android de mathématiques de 6e (Python/Kivy, APK compilé dans le cloud par GitHub Actions) — **§ A ci‑dessous** ;
+2. le **site statique GitHub Pages** : cours, exercices corrigés, ressources et quiz interactifs, du collège à la terminale — **§ B ci‑dessous**.
 
 > **Site en ligne : <https://leoneljs16.github.io/leonel-mathx/>**
 > Dépôt : <https://github.com/leoneljs16/leonel-mathx>
+
+---
+
+# A. MATH‑EduX6e — Application Android 6e
+
+> Signature : « Comprendre, raisonner, construire et réussir »
+> **Aucun outil Android n'est installé en local** : développement avec OpenCode,
+> compilation 100 % cloud (GitHub Actions + Buildozer), APK publié sur GitHub Releases.
+
+## A.1. État d'avancement (phases)
+
+| Phase | Contenu | État |
+|---|---|---|
+| 1 | Analyse du support, architecture, schéma de contenus, conversion des 6 chapitres + 23 exercices | ✅ fait |
+| 2 | Identité visuelle, thème, navigation, écran d'accueil | ⬜ à venir |
+| 3 | Espace enseignant | ⬜ |
+| 4 | Espace élève | ⬜ |
+| 5 | Moteur de rendu mathématique (KaTeX hors ligne) | ⬜ |
+| 6 | Atelier de géométrie dynamique | ⬜ |
+| 7 | Quiz et jeux | ⬜ |
+| 8 | Données SQLite et mode hors ligne | ⬜ |
+| 9 | Tests et optimisation | ⬜ |
+| 10 | GitHub Actions debug/release et APK | ⬜ |
+
+Documentation de référence :
+
+- `docs/analyse-cours-6e.md` — analyse intégrale du support `T6/cours_6e.tex`
+  (chapitres, leçons, figures, exercices, **incohérences relevées**).
+- `docs/ARCHITECTURE.md` — architecture technique, moteur KaTeX, moteur
+  géométrique, CI/CD, risques, roadmap.
+- `docs/schema-contenus.md` — schéma JSON des contenus éditables.
+
+## A.2. Contenus pédagogiques (modifiables sans recompiler)
+
+Tout le contenu est en JSON dans `app/content/` :
+
+```
+app/content/
+├── intro.json              ← objectifs et prérequis du cours
+├── chapitres/              ← 6 chapitres (composantes I → VI), 22 leçons
+│   ├── ch1-nombres.json
+│   ├── ch2-operations.json
+│   ├── ch3-algebre.json
+│   ├── ch4-geometrie.json
+│   ├── ch5-mesure.json
+│   └── ch6-donnees.json
+├── exercices.json          ← 23 exercices (3 niveaux) + corrigés détaillés
+└── figures/*.json          ← 7 figures dynamiques (rendues nativement)
+```
+
+- Les formules sont écrites en **LaTeX** (`$…$` inline, blocs `math`) avec les
+  notations exactes du support (`\dfrac`, `\widehat{A}`, `\PPCM`, `81{,}357`…).
+- Les **corrigés** ne figuraient pas dans le support : ils ont été produits par
+  l'équipe pédagogique et sont marqués `origine: "corige-application"`.
+- Validation : `python3 tests/test_content.py` (ou `python3 tests/run_tests.py`).
+
+## A.3. Compiler l'APK (100 % cloud)
+
+Workflow `.github/workflows/build-apk.yml` (déjà fonctionnel et éprouvé) :
+
+1. **Automatique** : tout *push* modifiant `main.py`, `buildozer.spec`,
+   `requirements.txt` ou `tests/` déclenche le build (job `checks` puis `build`).
+2. **Manuel** : onglet *Actions → Build Android APK → Run workflow*.
+3. L'APK (`TestKivy.apk`, renommé à chaque phase) est vérifié (présence,
+   ABIs `arm64-v8a` + `armeabi-v7a`, archive valide) puis téléchargeable en
+   *artifact* de la run.
+
+La publication automatique en **GitHub Release** (mode release, tag `v*`)
+intervient en phase 10.
+
+---
+
+
+# B. Site GitHub Pages (statique)
+
+Plateforme **100 % statique** publiée exclusivement sur **GitHub Pages** :
+cours, exercices corrigés, ressources et quiz interactifs, du collège à la terminale.
 
 - **Front-end uniquement** : HTML5, CSS3, Bootstrap 5, JavaScript.
 - **Aucun back-end** : pas de Django, pas de PHP, pas de Node.js côté serveur, pas de PostgreSQL.
@@ -12,8 +91,6 @@ cours, exercices corrigés, ressources et quiz interactifs, du collège à la te
 - **Formules avec MathJax** (chargé en différé depuis un CDN).
 - **Quiz interactifs en JavaScript** avec correction immédiate, explications et score enregistré dans `localStorage`.
 - **Interface responsive** (Bootstrap 5) et navigation fluide entre les rubriques.
-
----
 
 ## 1. Architecture du projet
 

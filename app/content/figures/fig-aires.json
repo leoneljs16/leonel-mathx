@@ -1,0 +1,25 @@
+{
+  "id": "fig-aires",
+  "titre": "Aires des figures planes",
+  "largeur": 460,
+  "hauteur": 300,
+  "repere": "y-haut",
+  "objets": [
+    { "type": "rectangle", "de": [30, 180], "a": [150, 240], "couleur": "#005288", "remplissage": "#DCEBFA" },
+    { "type": "texte", "at": [90, 164], "texte": "Rectangle", "gras": true, "align": "centre" },
+    { "type": "texte", "at": [90, 204], "texte": "b", "align": "centre" },
+    { "type": "texte", "at": [158, 210], "texte": "h", "align": "gauche" },
+
+    { "type": "polygone", "sommets": [[220, 180], [340, 180], [372, 240], [252, 240]], "couleur": "#007850", "remplissage": "#DDF3E8" },
+    { "type": "segment", "de": [252, 180], "a": [252, 240], "couleur": "#888888", "style": "pointille" },
+    { "type": "texte", "at": [290, 164], "texte": "Parallélogramme", "gras": true, "align": "centre" },
+    { "type": "texte", "at": [280, 204], "texte": "b", "align": "centre" },
+    { "type": "texte", "at": [244, 210], "texte": "h", "align": "droite" },
+
+    { "type": "polygone", "sommets": [[60, 40], [180, 40], [120, 120]], "couleur": "#B41E1E", "remplissage": "#FADDDD" },
+    { "type": "segment", "de": [120, 40], "a": [120, 120], "couleur": "#888888", "style": "pointille" },
+    { "type": "texte", "at": [120, 24], "texte": "Triangle", "gras": true, "align": "centre" },
+    { "type": "texte", "at": [120, 60], "texte": "b", "align": "centre" },
+    { "type": "texte", "at": [112, 84], "texte": "h", "align": "droite" }
+  ]
+}

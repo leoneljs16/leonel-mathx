@@ -1,0 +1,133 @@
+{
+  "id": "ch3-algebre",
+  "ordre": 3,
+  "composante": "III",
+  "titre": "Algèbre",
+  "resume": "Situations de proportionnalité, coefficient de proportionnalité et tableaux.",
+  "objectifs": [
+    "Reconnaître une situation de proportionnalité.",
+    "Déterminer le coefficient de proportionnalité.",
+    "Lire et compléter un tableau de proportionnalité."
+  ],
+  "prerequis": [
+    "Savoir multiplier et diviser des nombres entiers et décimaux."
+  ],
+  "lecons": [
+    {
+      "id": "lecon-proportionnalite",
+      "titre": "Situation de proportionnalité y = ax",
+      "blocs": [
+        {
+          "type": "activite",
+          "titre": "Situation de départ",
+          "corps": [
+            { "type": "paragraphe", "texte": "Au marché, 1 kg de bananes coûte 2\\,400 Ar." },
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "Si j'achète 1 kg, je paie :",
+                "Si j'achète 2 kg, je paie :",
+                "Si j'achète 3 kg, je paie :"
+              ]
+            },
+            { "type": "paragraphe", "texte": "**Observation :** Le prix est toujours obtenu en multipliant le nombre de kilos par 2\\,400." }
+          ]
+        },
+        {
+          "type": "definition",
+          "titre": "Proportionnalité",
+          "corps": [
+            { "type": "paragraphe", "texte": "Deux grandeurs sont dites **proportionnelles** si, pour passer des valeurs de l'une aux valeurs de l'autre, on multiplie **toujours par le même nombre**." },
+            { "type": "paragraphe", "texte": "Ce nombre est appelé **coefficient de proportionnalité** (noté $a$)." }
+          ]
+        },
+        {
+          "type": "definition",
+          "titre": "Coefficient de proportionnalité",
+          "corps": [
+            { "type": "paragraphe", "texte": "Le coefficient de proportionnalité est le nombre non nul par lequel on multiplie les valeurs de la première grandeur pour obtenir les valeurs correspondantes de la seconde grandeur." },
+            { "type": "paragraphe", "texte": "Pour le trouver :" },
+            { "type": "math", "latex": "a = \\dfrac{\\text{valeur de la 2e grandeur}}{\\text{valeur correspondante de la 1re grandeur}}", "bloc": true }
+          ]
+        },
+        {
+          "type": "definition",
+          "titre": "Tableau de proportionnalité",
+          "corps": [
+            { "type": "paragraphe", "texte": "Un tableau de proportionnalité est un tableau dans lequel les nombres d'une ligne sont obtenus en multipliant ceux d'une autre ligne par un même nombre (le coefficient de proportionnalité)." },
+            { "type": "paragraphe", "texte": "La relation s'écrit : $y = ax$ où :" },
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "$y$ : seconde grandeur,",
+                "$x$ : première grandeur,",
+                "$a$ : coefficient de proportionnalité."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Exemple :** Un kilo de bananes coûte 2\\,400 Ar." },
+            {
+              "type": "tableau",
+              "entetes": ["Masse (kg)", "1", "2", "3", "4"],
+              "lignes": [["Prix (Ar)", "2\\,400", "4\\,800", "7\\,200", "9\\,600"]]
+            },
+            { "type": "math", "latex": "a = \\dfrac{2\\,400}{1} = 2\\,400", "bloc": true }
+          ]
+        },
+        {
+          "type": "methode",
+          "titre": "Vérifier si un tableau est un tableau de proportionnalité",
+          "corps": [
+            {
+              "type": "liste",
+              "enumere": true,
+              "items": [
+                "On divise chaque nombre de la deuxième ligne par le nombre correspondant de la première ligne.",
+                "Si on trouve le **même résultat** partout, c'est un tableau de proportionnalité.",
+                "Sinon, ce n'en est pas un."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "propriete",
+          "titre": "Exemples de situations de proportionnalité",
+          "corps": [
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "Dans une recette, la quantité de farine est proportionnelle au nombre de personnes.",
+                "La distance sur une carte est proportionnelle à la distance réelle.",
+                "À vitesse constante, la distance parcourue est proportionnelle à la durée du parcours."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "bilan": [
+    {
+      "type": "retenir",
+      "titre": "À retenir absolument — Algèbre",
+      "corps": [
+        {
+          "type": "liste",
+          "enumere": false,
+          "items": [
+            "Deux grandeurs sont proportionnelles si $y = ax$ avec $a$ le coefficient de proportionnalité."
+          ]
+        }
+      ]
+    }
+  ],
+  "exercice_ids": ["ex-n2-14"]
+}

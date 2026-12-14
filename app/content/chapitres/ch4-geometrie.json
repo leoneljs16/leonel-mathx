@@ -1,0 +1,294 @@
+{
+  "id": "ch4-geometrie",
+  "ordre": 4,
+  "composante": "IV",
+  "titre": "Géométrie",
+  "resume": "Quadrilatères et leurs propriétés, angles, constructions, transformations et plan cartésien.",
+  "objectifs": [
+    "Identifier et classer les quadrilatères et connaître leurs propriétés.",
+    "Calculer des angles dans un triangle et un quadrilatère.",
+    "Construire des figures géométriques.",
+    "Comprendre les transformations géométriques.",
+    "Placer des points dans un plan cartésien."
+  ],
+  "prerequis": [
+    "Connaître les formes géométriques de base : carré, rectangle, triangle, cercle.",
+    "Savoir utiliser une règle et un compas pour tracer des segments."
+  ],
+  "lecons": [
+    {
+      "id": "lecon-quadrilatere-definition",
+      "titre": "Les quadrilatères — Définition",
+      "blocs": [
+        {
+          "type": "definition",
+          "titre": "Quadrilatère",
+          "corps": [
+            { "type": "paragraphe", "texte": "Un quadrilatère est un polygone à **quatre côtés**." },
+            { "type": "paragraphe", "texte": "Il possède :" },
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": ["4 sommets,", "4 côtés,", "2 diagonales."]
+            }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "Dans le quadrilatère $EFGH$ :" },
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "Le sommet opposé au sommet $E$ est le sommet $G$.",
+                "Un côté consécutif au côté $[EF]$ est le côté $[FG]$ ou le côté $[EH]$.",
+                "Les diagonales sont les segments $[EG]$ et $[FH]$."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecon-sortes-quadrilateres",
+      "titre": "Les différentes sortes de quadrilatères",
+      "blocs": [
+        { "type": "figure", "ref": "fig-quadrilateres", "legende": "Parallélogramme, rectangle, losange, carré" },
+        {
+          "type": "paragraphe",
+          "texte": "Quatre sortes de quadrilatères se distinguent : le **parallélogramme**, le **rectangle**, le **losange** et le **carré**. Leur propriétés particulières sont détaillées dans la leçon suivante."
+        }
+      ]
+    },
+    {
+      "id": "lecon-proprietes-quadrilateres",
+      "titre": "Propriétés particulières des quadrilatères",
+      "blocs": [
+        {
+          "type": "propriete",
+          "titre": "Tableau des propriétés",
+          "corps": [
+            {
+              "type": "tableau",
+              "entetes": ["Quadrilatère", "Propriétés particulières"],
+              "lignes": [
+                ["**Parallélogramme**", "Les côtés opposés ont la même longueur : $AB = CD$ et $AD = BC$. — Les diagonales ont le même milieu."],
+                ["**Rectangle**", "Les côtés opposés ont la même longueur : $AB = CD$ et $AD = BC$. — Les diagonales ont le même milieu et la même longueur : $OA = OB = OC = OD$."],
+                ["**Losange**", "Les 4 côtés ont la même longueur : $AB = BC = CD = DA$. — Les diagonales ont le même milieu et sont **perpendiculaires** : $(AC) \\perp (BD)$."],
+                ["**Carré**", "4 angles droits et 4 côtés de même longueur : $AB = BC = CD = DA$. — Les diagonales ont le même milieu, la même longueur et sont perpendiculaires : $OA = OB = OC = OD$ et $(AC) \\perp (BD)$."]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecon-angles",
+      "titre": "Calcul de l'angle manquant dans un triangle et un quadrilatère",
+      "blocs": [
+        {
+          "type": "propriete",
+          "titre": "Dans un triangle",
+          "corps": [
+            { "type": "paragraphe", "texte": "La somme des angles d'un triangle est égale à $180°$." },
+            { "type": "math", "latex": "\\widehat{A} + \\widehat{B} + \\widehat{C} = 180°", "bloc": true }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Exemple :** Dans le triangle $ABC$, on a $\\widehat{A} = 55°$ et $\\widehat{B} = 70°$. Calculer $\\widehat{C}$." },
+            { "type": "math", "latex": "\\widehat{C} = 180° - (55° + 70°) = 180° - 125° = 55°", "bloc": true }
+          ]
+        },
+        {
+          "type": "propriete",
+          "titre": "Dans un quadrilatère",
+          "corps": [
+            { "type": "paragraphe", "texte": "La somme des angles d'un quadrilatère est égale à $360°$." },
+            { "type": "math", "latex": "\\widehat{A} + \\widehat{B} + \\widehat{C} + \\widehat{D} = 360°", "bloc": true }
+          ]
+        },
+        {
+          "type": "exemple",
+          "titre": "Exemple",
+          "corps": [
+            { "type": "paragraphe", "texte": "**Exemple :** Dans le quadrilatère $EFGH$, on a $\\widehat{E} = 100°$, $\\widehat{F} = 85°$ et $\\widehat{G} = 130°$. Calculer $\\widehat{H}$." },
+            { "type": "math", "latex": "\\widehat{H} = 360° - (100° + 85° + 130°) = 360° - 315° = 45°", "bloc": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecon-diagramme-venn",
+      "titre": "Diagramme de Venn et classification des quadrilatères",
+      "blocs": [
+        {
+          "type": "definition",
+          "titre": "Diagramme de Venn",
+          "corps": [
+            { "type": "paragraphe", "texte": "Un diagramme de Venn est un diagramme qui montre toutes les relations logiques possibles entre différents ensembles. Il est utilisé pour classer les quadrilatères en fonction de leurs propriétés." }
+          ]
+        },
+        { "type": "figure", "ref": "fig-venn-quadrilateres", "legende": "Classification des quadrilatères" },
+        {
+          "type": "retenir",
+          "titre": "À retenir",
+          "corps": [
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "Un **carré** est à la fois un rectangle et un losange.",
+                "Un **rectangle** est un parallélogramme avec 4 angles droits.",
+                "Un **losange** est un parallélogramme avec 4 côtés égaux.",
+                "Un **trapèze** n'est pas un parallélogramme (il a au moins 2 côtés parallèles)."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecon-construction-polygones",
+      "titre": "Construction de polygones",
+      "blocs": [
+        {
+          "type": "methode",
+          "titre": "Construire un triangle connaissant trois côtés",
+          "corps": [
+            { "type": "paragraphe", "texte": "Exemple : Construire le triangle $ABC$ avec $AB = 5$ cm, $AC = 4$ cm, $BC = 6$ cm." },
+            {
+              "type": "liste",
+              "enumere": true,
+              "items": [
+                "Tracer le segment $[AB]$ de longueur 5 cm à l'aide d'une règle.",
+                "Avec le compas, tracer un arc de cercle de centre $A$ et de rayon 4 cm.",
+                "Avec le compas, tracer un arc de cercle de centre $B$ et de rayon 6 cm.",
+                "Les deux arcs se coupent au point $C$.",
+                "Tracer les segments $[AC]$ et $[BC]$."
+              ]
+            },
+            { "type": "paragraphe", "texte": "Le triangle $ABC$ est construit." },
+            { "type": "paragraphe", "texte": "**À essayer dans l'atelier de géométrie** de l'application (Espace Élève → Atelier)." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lecon-transformations",
+      "titre": "Transformations géométriques",
+      "blocs": [
+        {
+          "type": "definition",
+          "titre": "Transformation géométrique",
+          "corps": [
+            { "type": "paragraphe", "texte": "Une transformation géométrique consiste à déplacer une figure initiale pour obtenir une figure image." },
+            { "type": "paragraphe", "texte": "**Important :** Pour différencier la figure initiale de la figure image, on utilise une notation différente pour les sommets (par exemple $A, B, C$ pour l'initiale et $A', B', C'$ pour l'image)." }
+          ]
+        },
+        {
+          "type": "definition",
+          "titre": "Isométrie",
+          "corps": [
+            { "type": "paragraphe", "texte": "Une transformation géométrique est dite **isométrique** si la figure image conserve les mesures des angles et des côtés de la figure initiale." }
+          ]
+        },
+        {
+          "type": "propriete",
+          "titre": "La translation",
+          "corps": [
+            { "type": "paragraphe", "texte": "Lors d'une translation, on **glisse** une figure sur une certaine distance dans une certaine direction." },
+            { "type": "paragraphe", "texte": "La figure image conserve les mêmes caractéristiques que la figure initiale (côtés et angles identiques)." }
+          ]
+        },
+        {
+          "type": "propriete",
+          "titre": "La réflexion",
+          "corps": [
+            { "type": "paragraphe", "texte": "Une réflexion est une transformation géométrique qui donne une image **miroir** de la figure initiale." },
+            { "type": "paragraphe", "texte": "La figure image est **inversée** par rapport à la figure initiale." }
+          ]
+        },
+        {
+          "type": "propriete",
+          "titre": "La rotation",
+          "corps": [
+            { "type": "paragraphe", "texte": "Une rotation est une transformation géométrique qui consiste à faire **tourner** une figure autour d'un point ou d'un axe." }
+          ]
+        },
+        { "type": "figure", "ref": "fig-transformations", "legende": "Translation, réflexion et rotation" }
+      ]
+    },
+    {
+      "id": "lecon-plan-cartesien",
+      "titre": "Le plan cartésien",
+      "blocs": [
+        {
+          "type": "definition",
+          "titre": "Plan cartésien",
+          "corps": [
+            { "type": "paragraphe", "texte": "Le plan cartésien est une surface définie par l'intersection de deux droites **perpendiculaires** appelées axes." }
+          ]
+        },
+        { "type": "figure", "ref": "fig-plan-cartesien", "legende": "Repérage du point A(3 ; 2)" },
+        {
+          "type": "definition",
+          "titre": "Vocabulaire du plan cartésien",
+          "corps": [
+            {
+              "type": "liste",
+              "enumere": false,
+              "items": [
+                "**Axe des abscisses (axe des $x$)** : axe horizontal, orienté vers la droite. On y lit la valeur de la variable indépendante.",
+                "**Axe des ordonnées (axe des $y$)** : axe vertical, orienté vers le haut. On y lit la valeur de la variable dépendante.",
+                "**Origine** : point de croisement des deux axes, noté $O(0\\,;\\,0)$.",
+                "**Quadrants** : les 4 régions délimitées par les axes, numérotées dans le sens anti-horaire.",
+                "**Abscisse** : valeur $x$ d'un point (position horizontale).",
+                "**Ordonnée** : valeur $y$ d'un point (position verticale)."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "propriete",
+          "titre": "Signes des coordonnées selon le quadrant",
+          "corps": [
+            {
+              "type": "tableau",
+              "entetes": ["Quadrant", "Abscisse ($x$)", "Ordonnée ($y$)"],
+              "lignes": [
+                ["I", "$+$", "$+$"],
+                ["II", "$-$", "$+$"],
+                ["III", "$-$", "$-$"],
+                ["IV", "$+$", "$-$"]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "bilan": [
+    {
+      "type": "retenir",
+      "titre": "À retenir absolument — Géométrie",
+      "corps": [
+        {
+          "type": "liste",
+          "enumere": false,
+          "items": [
+            "Somme des angles d'un triangle $= 180°$.",
+            "Somme des angles d'un quadrilatère $= 360°$.",
+            "$d = 2r$ (diamètre $= 2 \\times$ rayon).",
+            "Transformations : translation (glissement), réflexion (miroir), rotation (tour)."
+          ]
+        }
+      ]
+    }
+  ],
+  "exercice_ids": ["ex-n2-12", "ex-n2-13", "ex-n3-23"]
+}

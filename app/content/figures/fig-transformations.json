@@ -1,0 +1,32 @@
+{
+  "id": "fig-transformations",
+  "titre": "Translation, réflexion et rotation",
+  "largeur": 470,
+  "hauteur": 300,
+  "repere": "y-haut",
+  "objets": [
+    { "type": "texte", "at": [90, 258], "texte": "Translation", "gras": true, "couleur": "#005288", "align": "centre" },
+    { "type": "polygone", "sommets": [[20, 190], [68, 190], [68, 230], [20, 230]], "couleur": "#005288", "remplissage": "#DCEBFA" },
+    { "type": "segment", "de": [76, 210], "a": [116, 210], "couleur": "#005288", "style": "pointille", "fleche": "fin" },
+    { "type": "texte", "at": [96, 216], "texte": "translation", "align": "centre", "petit": true },
+    { "type": "polygone", "sommets": [[140, 190], [188, 190], [188, 230], [140, 230]], "couleur": "#007850", "remplissage": "#DDF3E8" },
+    { "type": "texte", "at": [44, 176], "texte": "Initiale", "align": "centre", "petit": true },
+    { "type": "texte", "at": [164, 176], "texte": "Image", "align": "centre", "petit": true },
+
+    { "type": "texte", "at": [80, 140], "texte": "Réflexion", "gras": true, "couleur": "#005288", "align": "centre" },
+    { "type": "polygone", "sommets": [[20, 60], [68, 60], [52, 100]], "couleur": "#005288", "remplissage": "#DCEBFA" },
+    { "type": "segment", "de": [80, 52], "a": [80, 112], "couleur": "#888888", "style": "pointille" },
+    { "type": "polygone", "sommets": [[80, 60], [128, 60], [96, 100]], "couleur": "#B41E1E", "remplissage": "#FADDDD" },
+    { "type": "texte", "at": [44, 46], "texte": "Initiale", "align": "centre", "petit": true },
+    { "type": "texte", "at": [104, 46], "texte": "Image", "align": "centre", "petit": true },
+    { "type": "texte", "at": [80, 120], "texte": "réflexion", "align": "centre", "petit": true },
+
+    { "type": "texte", "at": [340, 258], "texte": "Rotation", "gras": true, "couleur": "#005288", "align": "centre" },
+    { "type": "polygone", "sommets": [[260, 170], [320, 170], [320, 202], [260, 202]], "couleur": "#005288", "remplissage": "#DCEBFA" },
+    { "type": "point", "at": [290, 186], "nom": "", "rayon": 3 },
+    { "type": "texte", "at": [290, 156], "texte": "Initiale", "align": "centre", "petit": true },
+    { "type": "polygone", "sommets": [[290, 186], [274, 242], [322, 242], [306, 186]], "couleur": "#64288C", "remplissage": "#EFE3F7" },
+    { "type": "texte", "at": [298, 250], "texte": "Image", "align": "centre", "petit": true },
+    { "type": "texte", "at": [290, 214], "texte": "rotation", "align": "centre", "petit": true }
+  ]
+}

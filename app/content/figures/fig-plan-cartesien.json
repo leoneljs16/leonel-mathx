@@ -1,0 +1,38 @@
+{
+  "id": "fig-plan-cartesien",
+  "titre": "Le plan cartésien",
+  "largeur": 340,
+  "hauteur": 280,
+  "repere": "y-haut",
+  "objets": [
+    { "type": "grille", "de": [40, 40], "a": [320, 240], "pas_x": 28, "pas_y": 28, "couleur": "#E8F5FF" },
+    { "type": "axe", "de": [40, 152], "a": [320, 152], "fleche": true, "legende": "x", "pos_legende": "droite" },
+    { "type": "axe", "de": [180, 40], "a": [180, 252], "fleche": true, "legende": "y", "pos_legende": "haut" },
+
+    { "type": "texte", "at": [68, 140], "texte": "-4", "petit": true, "align": "centre" },
+    { "type": "texte", "at": [96, 140], "texte": "-3", "petit": true, "align": "centre" },
+    { "type": "texte", "at": [124, 140], "texte": "-2", "petit": true, "align": "centre" },
+    { "type": "texte", "at": [152, 140], "texte": "-1", "petit": true, "align": "centre" },
+    { "type": "texte", "at": [208, 140], "texte": "1", "petit": true, "align": "centre" },
+    { "type": "texte", "at": [236, 140], "texte": "2", "petit": true, "align": "centre" },
+    { "type": "texte", "at": [264, 140], "texte": "3", "petit": true, "align": "centre" },
+    { "type": "texte", "at": [292, 140], "texte": "4", "petit": true, "align": "centre" },
+
+    { "type": "texte", "at": [170, 68], "texte": "-3", "petit": true, "align": "droite" },
+    { "type": "texte", "at": [170, 96], "texte": "-2", "petit": true, "align": "droite" },
+    { "type": "texte", "at": [170, 124], "texte": "-1", "petit": true, "align": "droite" },
+    { "type": "texte", "at": [170, 180], "texte": "1", "petit": true, "align": "droite" },
+    { "type": "texte", "at": [170, 208], "texte": "2", "petit": true, "align": "droite" },
+    { "type": "texte", "at": [170, 236], "texte": "3", "petit": true, "align": "droite" },
+
+    { "type": "texte", "at": [174, 140], "texte": "O", "petit": true, "gras": true, "align": "droite" },
+
+    { "type": "texte", "at": [244, 228], "texte": "Quadrant I", "petit": true, "couleur": "#4A90D9", "align": "centre" },
+    { "type": "texte", "at": [110, 228], "texte": "Quadrant II", "petit": true, "couleur": "#4A90D9", "align": "centre" },
+    { "type": "texte", "at": [110, 84], "texte": "Quadrant III", "petit": true, "couleur": "#4A90D9", "align": "centre" },
+    { "type": "texte", "at": [244, 84], "texte": "Quadrant IV", "petit": true, "couleur": "#4A90D9", "align": "centre" },
+
+    { "type": "point", "at": [264, 208], "rayon": 4, "couleur": "#B41E1E" },
+    { "type": "texte", "at": [272, 212], "texte": "A(3 ; 2)", "petit": true, "couleur": "#B41E1E", "align": "gauche" }
+  ]
+}

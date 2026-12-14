@@ -1,0 +1,228 @@
+# Architecture technique — MATH‑EduX6e (Léonel MathX)
+
+Application Android de mathématiques 6e, marque **Léonel MathX**,
+signature « Comprendre, raisonner, construire et réussir ».
+
+Contrainte fondamentale : **aucun outil Android installé en local**.
+Développement avec OpenCode, stockage GitHub, compilation 100 % cloud
+(GitHub Actions + Buildozer), livraison via GitHub Releases.
+
+---
+
+## 1. Pile technologique
+
+| Couche | Choix | Justification |
+|---|---|---|
+| Langage | Python 3.11+ | Écosystème du projet, tests faciles |
+| UI | Kivy 2.3.1 | Déjà compilé avec succès dans ce dépôt (workflow `build-apk.yml`) |
+| Packaging Android | Buildozer 1.6.0 + python‑for‑android | Standard Kivy, éprouvé par le CI existant |
+| Rendu math | **KaTeX embarqué** (assets locaux) + `android.webkit.WebView` | Rendu hors ligne, rapide, qualité typographique |
+| Données locales | `sqlite3` (stdlib) | Progression, quiz, constructions, signets |
+| Contenus pédagogiques | **JSON éditables** dans `app/content/` | Modifier un cours = modifier un JSON, sans toucher au code |
+| CI/CD | GitHub Actions (ubuntu‑24.04) | Compilation cloud, artifacts + Releases |
+
+Dépendances Python limitées à `kivy` (+ `pyjnius` fourni par p4a pour le WebView) :
+l'app doit rester fluide sur smartphones d'entrée/gamme.
+
+---
+
+## 2. Arborescence cible
+
+```
+.
+├── main.py                     ← point d'entrée (import de app)
+├── buildozer.spec              ← config Android (title = MATH-EduX6e)
+├── requirements.txt
+├── app/
+│   ├── __init__.py
+│   ├── core/                   ← thème, constantes, navigation, utilitaires
+│   │   ├── theme.py            (bleu nuit #0D1B2A, bleu électrique #1B6DE0, orange #FF8C1A, blanc)
+│   │   ├── router.py           (gestion des écrans / piles de navigation)
+│   │   └── config.py           (versions, clés SQLite, chemins)
+│   ├── screens/                ← un écran = un fichier KV + classe
+│   │   ├── accueil.py          (logo, Espace Enseignant / Élève, progression, chapitres, activités récentes)
+│   │   ├── espace_enseignant.py / espace_eleve.py
+│   │   ├── chapitres.py  lecon.py  exercices.py  quiz.py  jeux.py
+│   │   ├── progression.py  atelier_geo.py  outils.py
+│   ├── components/             ← briques réutilisables
+│   │   ├── math_label.py       (formule inline/bloc → WebView KaTeX)
+│   │   ├── figure_view.py      (rendu des figures JSON)
+│   │   ├── carte.py, en_tete.py, barre_niveau.py, modale.py…
+│   ├── models/                 ← dataclasses : Chapitre, Lecon, Exercice, Quiz…
+│   ├── services/               ← logique métier
+│   │   ├── content_service.py  (chargement/validité des JSON)
+│   │   ├── progression_service.py, quiz_service.py, export_service.py (PDF)
+│   ├── database/               ← SQLite : schéma, migrations, accès
+│   ├── geometry/               ← moteur géométrique vectoriel
+│   │   ├── model.py            (points, segments, cercles, contraintes)
+│   │   ├── contraintes.py      (perpendiculaire, parallèle, médiatrice, milieu…)
+│   │   ├── constructions.py    (bissectrice, médiatrice, triangle 3 côtés…)
+│   │   └── outils.py           (règle, compas, rapporteur — interactions)
+│   ├── math_renderer/          ← conversion LaTeX → HTML KaTeX + gestion delimiters
+│   └── content/                ← CONTENUS ÉDITABLES (sans recompiler l'app)
+│       ├── chapitres/*.json
+│       ├── exercices.json
+│       ├── quiz/*.json
+│       ├── jeux/*.json
+│       └── figures/*.json
+├── assets/
+│   ├── www/                    ← katex.min.js, katex.min.css, polices (hors ligne)
+│   ├── fonts/ icons/ images/ themes/
+├── .github/workflows/
+│   ├── tests.yml               ← tests à chaque push/PR
+│   └── build-android.yml       ← build APK debug + release, publication Releases
+├── tests/                      ← tests unitaires (pytest-like maison, déjà en place)
+├── docs/                       ← analyse, architecture, schémas, guides
+└── README.md
+```
+
+Le dossier `site/` (GitHub Pages existant) est conservé : monorepo, workflows séparés.
+
+---
+
+## 3. Moteur mathématique (exigence prioritaire)
+
+### 3.1 Choix : KaTeX hors ligne dans un WebView
+
+- `assets/www/` embarque `katex.min.js`, `katex.min.css` et les polices
+  (woff2) → **aucun CDN, fonctionne 100 % hors ligne**.
+- Composant `MathLabel` (Kivy) :
+  1. détecte les délimiteurs `$…$` (inline) et `$$…$$` / blocs dédiés ;
+  2. génère un fragment HTML autonome (`katex.renderToString`) ;
+  3. sur Android, affiche via `android.webkit.WebView` (fond transparent,
+     taille calculée) ; sur desktop/tests, repli sur un libellé texte
+     « lisible » (LaTeX dépouillé) pour que les tests tournent sans Android ;
+  4. hauteur mesurée puis intégrée au `ScrollView` Kivy.
+- Le **contenu d'une leçon** est rendu bloc par bloc : les paragraphes avec
+  formules inline passent par `MathLabel`, les formules de bloc par un
+  `MathLabel` en mode display.
+- Zoom natif du WebView (`setSupportZoom`) pour les petites formules.
+
+### 3.2 Cas d'usage couverts (tests de non‑régression)
+
+`\dfrac{3}{4}+\dfrac{5}{6}`, `A=\{1,2,3,4,5\}`, `x^2+3x-4=0`, `AB=AC`,
+`3\dfrac{2}{5}`, `81{,}357`, `35\,961`, `\PPCM(a,b)\times\PGCD(a,b)=a\times b`,
+`\widehat{A}=55°`, `d=2r`, `C=2\pi r`, `y=ax`, `(AC)\perp(BD)`, `A(3\,;\,2)`.
+
+### 3.3 Risques et parades
+
+| Risque | Parade |
+|---|---|
+| WebView indisponible / plantage | Repli texte lisible + journalisation ; jamais de code LaTeX brut « tel quel » affiché comme s'il était rendu |
+| Formule inline au milieu d'un paragraphe | découpage du texte en segments texte/formule, disposition verticale alignée |
+| Hauteur WebView mal calculée | rendu puis mesure `evaluateJavascript` → `document.body.scrollHeight`, avec marge |
+| Polices lourdes | seules les polices KaTeX nécessaires (Main, Math-Italic, Size1‑2) embarquées (~150 Ko) |
+| Performance sur appareil modeste | cache des fragments HTML, WebView unique réutilisé par écran si nécessaire |
+
+---
+
+## 4. Géométrie dynamique
+
+Moteur **vectoriel maison** dans `app/geometry/` (pas de dépendance externe) :
+
+- **Modèle** : `Point` (x, y, étiquette), `Figure` = liste d'objets
+  (segment, demi‑droite, droite, cercle, arc, angle, polygone) + liste de
+  **contraintes**.
+- **Contraintes** : distance fixe, milieu, perpendiculaire, parallèle,
+  point sur segment/cercle, médiatrice, bissectrice. Résolution par
+  itérations de projection (assez pour les constructions de 6e, stable et
+  rapide).
+- **Rendu** : canvas Kivy (traits, arcs, cotations, angles), grille
+  activable, zoom/déplacement (gestes), sélection/drag des points libres.
+- **Instruments** : règle graduée (affichage de la longueur pendant le
+  tracé), compas (cercle de centre/rayon donnés), rapporteur (mesure
+  d'angle), crayon, gomme.
+- **Constructions** : parallèle, perpendiculaire, médiatrice, bissectrice,
+  triangle à 3 côtés (étapes guidées façon méthode du cours §4.6),
+  cercle (O, r), mesures dynamiques.
+- **Historique** : pile annuler/rétablir (snapshot JSON du modèle),
+  export PNG (`Widget.export_to_png`) et sauvegarde SQLite.
+
+Les constructions sont **géométriquement cohérentes** : déplacer un point
+libre recalcule les objets contraints, on ne « redessine pas » à la main.
+
+---
+
+## 5. Données et mode hors ligne
+
+- Tout est embarqué dans l'APK : cours, exercices, quiz, jeux, KaTeX.
+- SQLite (`mathedux6e.db`) pour : progression, résultats de quiz,
+  historique, points/badges, constructions sauvegardées, préférences
+  (thème, rôle).
+- Aucune fonctionnalité essentielle n'exige Internet. La synchro (futures
+  mises à jour de contenus) sera l'unique usage réseau.
+- Rôles : **Élève** (par défaut) et **Enseignant** (séparés) ;
+  authentification enseignant locale (code PIN configuré au premier
+  usage, hashé dans SQLite) — pas de compte externe, cohérent avec le
+  100 % hors ligne. (Point à valider : voir §8.)
+
+---
+
+## 6. GitHub Actions
+
+### 6.1 `tests.yml`
+Push/PR → syntaxe Python, tests unitaires (navigation, contenu JSON,
+moteur math, base SQLite, moteur géométrique), validation des JSON de
+contenu et des workflows.
+
+### 6.2 `build-android.yml` (évolution du `build-apk.yml` existant)
+Le workflow actuel est **éprouvé** (patchs buildozer/p4a, cache SDK/NDK,
+vérification des ABIs) : on le généralise plutôt que de le réécrire.
+
+- Déclencheurs : `push` (fichiers de l'app), `workflow_dispatch`
+  (**mode debug**), `release published` / tag `v*` (**mode release**).
+- Étapes : checks → Java 17 → Python 3.11 → deps système → Buildozer →
+  patchs connus → cache SDK/NDK → `buildozer android debug` ou `release`
+  → vérification présence/ABIs/validité de l'APK → **artifact**.
+- Mode release : signature `zipalign`/`apksigner` avec keystore généré
+  depuis un secret GitHub (`ANDROID_KEYSTORE_B64`) si présent, sinon APK
+  non signé documenté comme tel ; création automatique de la **GitHub
+  Release** avec l'APK en pièce jointe.
+- Jamais de « build réussi » sans vérification réelle de l'APK produit.
+
+### 6.3 Déclenchement documenté (README)
+- Manuel : *Actions → Build Android APK → Run workflow* (choix debug/release).
+- Automatique : tag `git tag v0.2.0 && git push --tags` → Release + APK.
+
+---
+
+## 7. Risques majeurs (synthèse)
+
+| # | Risque | Sévérité | Atténuation |
+|---|---|---|---|
+| 1 | Rendu KaTeX dans WebView Kivy (hauteur, intégration scroll) | **Haute** | Prototype dès la Phase 5, tests sur APK réel, repli texte |
+| 2 | Compilation Android longue/fragile en CI | Haute | Réutiliser le workflow déjà vert ; cache ; patchs versionnés |
+| 3 | Géométrie dynamique sous‑estimée | Haute | Moteur minimal d'abord (tracer/mesurer/drag), contraintes ensuite |
+| 4 | Poids de l'APK (KaTeX + polices + contenus) | Moyenne | Polices minimales, JSON compressés, pas d'images lourdes |
+| 5 | Perf sur appareil modeste | Moyenne | Pas de 3D, canvas simples, cache, tests de chargement |
+| 6 | Dérive du contenu par rapport au support | Moyenne | JSON validés en CI + `docs/analyse-cours-6e.md` comme référence |
+| 7 | Corrigés d'exercices non fournis par le support | Basse | Corrigés rédiger par l'équipe, marqués `origine: corige-application` |
+
+---
+
+## 8. Décisions à valider (par défaut retenus)
+
+1. **Auth enseignant** : code PIN local (hors ligne) — *défaut*.
+2. **Nom de paquete Android** : `org.leonelmathx.mathedux6e` — *défaut*.
+3. **Monorepo** : l'app vit dans le même dépôt que le site GitHub Pages — *défaut*.
+4. **Quiz et jeux** : extensions pédagogiques identifiées comme telles (le support n'en contient pas).
+
+---
+
+## 9. Roadmap (phases de développement)
+
+| Phase | Contenu | Critère de fin |
+|---|---|---|
+| **1** Analyse & architecture | Ce document, `analyse-cours-6e.md`, schéma de contenu, squelette du dépôt, conversion du chapitre 1 | Docs commités, JSON chapitre 1 validé |
+| **2** Identité visuelle & interface principale | Thème, router, écran d'accueil, navigation rôles | Accueil + navigation réels, tests verts |
+| **3** Espace enseignant | Cours, banque d'exercices, préparation de séance, export PDF, outils (calculatrice…) | Séance générée + PDF exporté |
+| **4** Espace élève | Leçons, exercices avec correction pédagogique, progression | Exercice complet corrigé de bout en bout |
+| **5** Moteur mathématique | KaTeX hors ligne, `MathLabel`, tests de formules | Toutes les formules du support rendues |
+| **6** Géométrie dynamique | Atelier : instruments, contraintes, constructions, export | Médiatrice/bissectrice/parallèle fonctionnelles |
+| **7** Jeux & quiz | Quiz chronométrés, 4+ jeux interactifs, scores | Quiz + 4 jeux jouables |
+| **8** Données & hors ligne | SQLite complet, badges, sauvegardes, offline check | Test hors ligne concluant |
+| **9** Tests & optimisation | Suite de tests élargie, perf, polices, tailles d'écran | `tests.yml` vert, APK testé |
+| **10** CI & APK | `build-android.yml` debug/release, Releases, documentation | APK téléchargeable depuis une Release |
+
+Chaque phase se termine par : code fonctionnel, tests, mise à jour du README,
+commit clair. **Aucun bouton fictif, aucune page vide.**
