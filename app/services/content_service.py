@@ -81,6 +81,20 @@ def quiz_par_id(quiz_id):
     raise KeyError(f"quiz inconnu : {quiz_id}")
 
 
+def jeux():
+    """Jeux interactifs (un fichier JSON par jeu dans content/jeux)."""
+    dossier = os.path.join(_CONTENT_DIR, "jeux")
+    fichiers = sorted(f for f in os.listdir(dossier) if f.endswith(".json"))
+    return [_lire(os.path.join("jeux", f)) for f in fichiers]
+
+
+def jeu(jeu_id):
+    for j in jeux():
+        if j["id"] == jeu_id:
+            return j
+    raise KeyError(f"jeu inconnu : {jeu_id}")
+
+
 def figure(figure_id):
     return _lire(os.path.join("figures", figure_id + ".json"))
 

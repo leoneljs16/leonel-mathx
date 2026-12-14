@@ -1,0 +1,13 @@
+{
+  "id": "calcul_mental",
+  "titre": "Défi de calcul mental",
+  "icone": "⚡",
+  "description": "Additions, multiplications et divisions rapides.",
+  "manches": 10,
+  "chrono": 15,
+  "gen": {
+    "operateurs": ["+", "-", "×", "÷"],
+    "min": 2,
+    "max": 20
+  }
+}

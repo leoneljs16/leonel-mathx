@@ -128,6 +128,7 @@ Le composant `FigureView` gère le zoom et le mode sombre.
       "titre": "Quiz — Chapitre 1 : Nombres",
       "chapitre": "ch1-nombres",           // doit exister dans chapitres/
       "description": "Entiers relatifs, puissances…",
+      "chrono": 30,                        // secondes par question (absent = illimité)
       "questions": [
         {
           "q": "Calculer $(-7) + (+12)$.",   // énoncé (math $…$)
@@ -141,22 +142,56 @@ Le composant `FigureView` gère le zoom et le mode sombre.
 }
 ```
 
-> 6 quiz (un par chapitre) × 5 questions — **extensions pédagogiques**
-> (le support n'en contient pas) : elles s'appuient uniquement sur les
-> définitions et propriétés du cours. Même schéma que
-> `site/data/quiz.json` (monorepo) : la notation se fait sur 20, le record
-> et les points sont gérés par `services/quiz_service.py`.
+> 6 quiz (un par chapitre) × 5 questions, **30 s par question** —
+> **extensions pédagogiques** (le support n'en contient pas) : elles
+> s'appuient uniquement sur les définitions et propriétés du cours.
+> À 0 s, la question est auto-validée : la bonne réponse s'affiche avec
+> l'explication, sans note. Même schéma que `site/data/quiz.json`
+> (monorepo) : la notation se fait sur 20, le record et les points sont
+> gérés par `services/quiz_service.py`.
 
 ---
 
 ## 7. Jeux — `content/jeux/*.json`
 
-Paramètres et niveaux des jeux (défi de calcul mental, course aux fractions,
-puzzle géométrique, bataille des nombres, jeu de symétrie, défi logique,
-chasse aux erreurs, défis chronométrés) : difficulté, durées, seuils de
-réussite, messages d'encouragement. La logique de jeu est dans
-`screens/` + `services/` ; seuls les **paramètres et banques de questions**
-sont éditables ici.
+Les **4 jeux** de la Phase 7. La logique (génération, chrono, scores,
+records) est dans `screens/jeux.py` + `services/jeux_service.py` ; seuls
+les **paramètres et banques** sont éditables ici.
+
+Schéma commun :
+
+```jsonc
+{
+  "id": "calcul_mental",      // unique (clé de la table jeux_scores)
+  "titre": "Défi de calcul mental",
+  "icone": "⚡",
+  "description": "…",         // affiché sous le titre sur la carte
+  "manches": 10,              // nombre de questions par partie
+  "chrono": 15                // secondes par manche (absent = illimité)
+}
+```
+
+Jeux **générés** (pas de banque, paramètres `gen`) :
+
+- `calcul_mental.json` — `gen.operateurs` (`["+", "-", "×", "÷"]`),
+  `gen.min` / `gen.max` ; les divisions sont toujours exactes ;
+  4 propositions (1 juste + 3 distracteurs).
+- `bataille.json` — `gen.min`, `gen.max`, `gen.decimales` ; 2 nombres
+  proposés, il faut toucher le plus grand.
+
+Jeux à **banque** (tirage sans répétition dans la partie, remise à zéro
+en fin de banque) :
+
+- `fractions.json` — `banque[] : {"a", "b", "explication"}` en `n/d`
+  (`a ≠ b`) ; affiché en `$\dfrac{…}{…}$`, côtés proposés tirés au sort.
+- `suites.json` — `banque[] : {"suite", "options" (4 valeurs uniques),
+  "reponse" (index), "explication"}` ; les propositions sont mélangées
+  à l'affichage.
+
+> Les jeux n'accordent **aucun point de progression** : les 64 points du
+> barème restent réservés aux exercices et quiz. Seul le **record**
+> (meilleur score) et le nombre de parties sont conservés (table
+> `jeux_scores`).
 
 ---
 

@@ -189,8 +189,8 @@ des figures (Phase 8).
 
 - Tout est embarqué dans l'APK : cours, exercices, quiz, jeux, KaTeX.
 - SQLite (`mathedux6e.db`) pour : progression, résultats de quiz,
-  historique, points/badges, constructions sauvegardées, préférences
-  (thème, rôle).
+  scores de jeux, historique, points/badges, constructions sauvegardées,
+  préférences (thème, rôle).
 - Aucune fonctionnalité essentielle n'exige Internet. La synchro (futures
   mises à jour de contenus) sera l'unique usage réseau.
 - Rôles : **Élève** (par défaut) et **Enseignant** (séparés) ;
@@ -268,3 +268,47 @@ vérification des ABIs) : on le généralise plutôt que de le réécrire.
 
 Chaque phase se termine par : code fonctionnel, tests, mise à jour du README,
 commit clair. **Aucun bouton fictif, aucune page vide.**
+
+---
+
+## 10. Jeux et quiz chronométrés (Phase 7)
+
+**Implémenté** :
+
+- **Quiz chronométrés** — `content/quiz.json` porte un champ `chrono`
+  (secondes, 30 s sur les 6 quiz) exposé par `quiz_service.chrono()`.
+  `QuizJeuScreen` affiche l'horloge, la décrémente chaque seconde et
+  **auto-valide à 0 s** : choix forcé à `-1` (la bonne réponse s'affiche
+  avec l'explication, aucune note sur la question expirée, message
+  « Temps écoulé ! »). L'horloge se désinscrit toute seule si l'on
+  quitte l'écran (garde `manager.current`).
+
+- **4 jeux jouables** — carte « 🎲 Jeux » dans le menu élève (7 accès) :
+  - `calcul_mental` — généré (opérateurs `+ − × ÷`, distracteurs
+    plausibles, 4 propositions, 15 s) ;
+  - `bataille` — deux nombres à comparer, 12 s, format français ;
+  - `fractions` — banque JSON, deux `$\dfrac{…}{…}$` à comparer,
+    côtés tirés au sort ;
+  - `suites` — banque JSON, 4 propositions mélangées, explication.
+  Chaque partie : N manches, entête `manche · score · chrono`,
+  correction avec explication, écran de fin (score, record, Recommencer /
+  Retour aux jeux).
+
+- `app/services/jeux_service.py` — génération des questions (tirage sans
+  répétition dans la partie grâce à `exclusion`, reset en fin de
+  banque), formatage français (virgule décimale), `enregistrer_score`
+  → table `jeux_scores` + activité journalisée. **Aucun point de
+  progression** : les 64 points du barème restent réservés aux
+  exercices et quiz.
+
+- `content_service.jeux()/jeu()` — lecture de `content/jeux/*.json`
+  (un fichier par jeu, même cache que les autres contenus).
+
+- `app/screens/jeux.py` — `JeuxListScreen` (4 cartes avec record) et
+  `JeuScreen` ; `OptionJeu` gère les états bon/mauvais/neutre et
+  affiche soit un texte nu, soit une formule KaTeX centrée en enfant.
+
+- Tests : `tests/test_phase7.py` (18 tests) — critère **quiz + 4 jeux
+  jouables** : contenus, générations, chronos (décroissance, expiration,
+  désinscription), parties complètes des 4 jeux, records/activités,
+  navigation (menu élève, retour).

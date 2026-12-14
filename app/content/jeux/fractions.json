@@ -1,0 +1,23 @@
+{
+  "id": "fractions",
+  "titre": "Course aux fractions",
+  "icone": "½",
+  "description": "Quelle fraction est la plus grande ?",
+  "manches": 8,
+  "banque": [
+    {"a": "1/2", "b": "3/4", "explication": "On ramène au dénominateur 4 : 2/4 < 3/4, donc 3/4 est plus grand."},
+    {"a": "1/3", "b": "1/5", "explication": "Même numérateur : plus le dénominateur est petit, plus la fraction est grande → 1/3 est plus grand."},
+    {"a": "2/5", "b": "3/5", "explication": "Même dénominateur : 3 > 2, donc 3/5 est plus grand."},
+    {"a": "3/8", "b": "5/8", "explication": "Même dénominateur : 5 > 3, donc 5/8 est plus grand."},
+    {"a": "2/3", "b": "3/4", "explication": "On ramène au dénominateur 12 : 8/12 < 9/12, donc 3/4 est plus grand."},
+    {"a": "5/6", "b": "7/8", "explication": "On ramène au dénominateur 24 : 20/24 < 21/24, donc 7/8 est plus grand."},
+    {"a": "1/4", "b": "1/2", "explication": "Même numérateur : 1/2 est plus grand (dénominateur plus petit)."},
+    {"a": "7/10", "b": "3/4", "explication": "On ramène au dénominateur 20 : 14/20 < 15/20, donc 3/4 est plus grand."},
+    {"a": "4/5", "b": "7/8", "explication": "On ramène au dénominateur 40 : 32/40 < 35/40, donc 7/8 est plus grand."},
+    {"a": "2/7", "b": "2/5", "explication": "Même numérateur : 2/5 est plus grand (dénominateur plus petit)."},
+    {"a": "9/10", "b": "4/5", "explication": "4/5 = 8/10 : 9/10 est plus grand."},
+    {"a": "3/7", "b": "5/9", "explication": "On ramène au dénominateur 63 : 27/63 < 35/63, donc 5/9 est plus grand."},
+    {"a": "1/6", "b": "2/3", "explication": "2/3 = 4/6 : 2/3 est plus grand."},
+    {"a": "11/12", "b": "5/6", "explication": "5/6 = 10/12 : 11/12 est plus grand."}
+  ]
+}

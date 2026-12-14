@@ -22,6 +22,11 @@ def questions(quiz_id):
     return content_service.quiz_par_id(quiz_id)["questions"]
 
 
+def chrono(quiz_id):
+    """Duree par question en secondes (None si le quiz n'est pas chrono)."""
+    return content_service.quiz_par_id(quiz_id).get("chrono")
+
+
 def meilleur_score(quiz_id):
     lignes = db.requeter(
         "SELECT MAX(score) AS m FROM quiz_resultats WHERE quiz_id = ?",

@@ -2,6 +2,7 @@
   "quiz": [
     {
       "id": "quiz-ch1",
+      "chrono": 30,
       "titre": "Quiz — Chapitre 1 : Nombres",
       "chapitre": "ch1-nombres",
       "description": "Entiers relatifs, puissances, décimaux, fractions et conversions.",
@@ -40,6 +41,7 @@
     },
     {
       "id": "quiz-ch2",
+      "chrono": 30,
       "titre": "Quiz — Chapitre 2 : Opérations",
       "chapitre": "ch2-operations",
       "description": "Priorités de calcul, signes, puissances et proportionnalité.",
@@ -78,6 +80,7 @@
     },
     {
       "id": "quiz-ch3",
+      "chrono": 30,
       "titre": "Quiz — Chapitre 3 : Algèbre",
       "chapitre": "ch3-algebre",
       "description": "Expressions littérales, équations simples et calcul avec une inconnue.",
@@ -116,6 +119,7 @@
     },
     {
       "id": "quiz-ch4",
+      "chrono": 30,
       "titre": "Quiz — Chapitre 4 : Géométrie",
       "chapitre": "ch4-geometrie",
       "description": "Triangles, quadrilatères, cercle et symétrie.",
@@ -159,6 +163,7 @@
     },
     {
       "id": "quiz-ch5",
+      "chrono": 30,
       "titre": "Quiz — Chapitre 5 : Mesure",
       "chapitre": "ch5-mesure",
       "description": "Périmètres, aires, volumes et proportionnalité.",
@@ -197,6 +202,7 @@
     },
     {
       "id": "quiz-ch6",
+      "chrono": 30,
       "titre": "Quiz — Chapitre 6 : Données",
       "chapitre": "ch6-donnees",
       "description": "Moyenne, médiane, pourcentages et probabilités.",

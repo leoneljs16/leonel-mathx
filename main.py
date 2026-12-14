@@ -49,6 +49,7 @@ class MathEduX6eApp(App):
             EspaceEleveScreen,
             EspaceEnseignantScreen,
         )
+        from app.screens.jeux import JeuScreen, JeuxListScreen
         from app.screens.objectifs import ObjectifsScreen
         from app.screens.pratique import (
             PratiqueExerciceScreen,
@@ -78,6 +79,8 @@ class MathEduX6eApp(App):
             ("pratique_exercice", PratiqueExerciceScreen),
             ("quiz", QuizListScreen),
             ("quiz_jeu", QuizJeuScreen),
+            ("jeux", JeuxListScreen),
+            ("jeu", JeuScreen),
         ):
             routeur.enregistrer_fabrique(nom, classe)
 

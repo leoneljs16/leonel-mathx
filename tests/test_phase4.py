@@ -273,16 +273,17 @@ def test_ecran_quiz_jeu_deroule_et_score():
     )
 
 
-def test_menu_eleve_six_acces():
+def test_menu_eleve_sept_acces():
     app = _app()
     routeur = app.build()
     app.naviguer("espace_eleve")
     ecran = routeur.get_screen("espace_eleve")
     titres = [c.titre for c in _cartes(ecran)]
-    assert len(titres) == 6, titres
+    assert len(titres) == 7, titres
     assert "M'exercer" in titres
     assert "Quiz notés" in titres
     assert "Atelier géométrie" in titres
+    assert "Jeux" in titres
 
 
 def _run_all():

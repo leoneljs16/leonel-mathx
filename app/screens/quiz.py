@@ -1,5 +1,6 @@
 """Quiz notes : liste, deroule question par question, score sur 20."""
 
+from kivy.clock import Clock
 from kivy.lang import Builder
 from kivy.metrics import dp
 from kivy.properties import StringProperty
@@ -89,6 +90,10 @@ class QuizJeuScreen(EcranBase):
     def __init__(self, **kwargs):
         super().__init__(titre="Quiz", **kwargs)
         self.quiz_id = None
+        self._horloge = None
+        self._chrono_reste = 0
+        self._label_chrono = None
+        self._chrono = None
 
     def entrer(self, quiz_id=None, **_):
         if quiz_id:
@@ -105,6 +110,7 @@ class QuizJeuScreen(EcranBase):
         self._afficher_question()
 
     def _afficher_question(self):
+        self._arreter_chrono()
         self.vider()
         question = self.questions[self.index]
         total = len(self.questions)
@@ -118,6 +124,13 @@ class QuizJeuScreen(EcranBase):
                 taille=13,
             )
         )
+        self._label_chrono = TextePedago("", taille=13, aligne="center")
+        self.ajouter(self._label_chrono)
+        self._chrono = quiz_service.chrono(self.quiz_id)
+        self._chrono_reste = int(self._chrono or 0)
+        self._maj_chrono()
+        if self._chrono:
+            self._horloge = Clock.schedule_interval(self._tiquer, 1)
         self.ajouter(etiquette(question["q"], taille=16))
 
         self._options = []
@@ -132,10 +145,39 @@ class QuizJeuScreen(EcranBase):
             self.ajouter(bouton)
         self._repondu = False
 
+    def _maj_chrono(self):
+        if self._label_chrono is None:
+            return
+        if self._chrono:
+            self._label_chrono.text = f"⏱ **{self._chrono_reste} s**"
+        else:
+            self._label_chrono.text = ""
+
+    def _tiquer(self, _dt):
+        if not self._chrono:
+            self._arreter_chrono()
+            return False
+        # l'horloge s'arrete toute seule si l'on quitte le quiz
+        if self.manager is not None and self.manager.current != self.name:
+            self._arreter_chrono()
+            return False
+        self._chrono_reste -= 1
+        self._maj_chrono()
+        if self._chrono_reste <= 0:
+            self._repondre(-1)  # temps ecoule : explication sans score
+            return False
+        return True
+
+    def _arreter_chrono(self):
+        if self._horloge is not None:
+            self._horloge.cancel()
+            self._horloge = None
+
     def _repondre(self, choix):
         if self._repondu:
             return
         self._repondu = True
+        self._arreter_chrono()
         question = self.questions[self.index]
         bonne = question["reponse"]
         if choix == bonne:
@@ -147,6 +189,16 @@ class QuizJeuScreen(EcranBase):
                 bouton.etat = "mauvais"
             else:
                 bouton.etat = "neutre"
+
+        if choix == -1:
+            self.ajouter(
+                TextePedago(
+                    "**Temps écoulé !**",
+                    taille=13,
+                    aligne="center",
+                    couleur_speciale=(0.9, 0.22, 0.27, 1),
+                )
+            )
 
         self.ajouter(
             etiquette(

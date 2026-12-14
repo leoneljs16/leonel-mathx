@@ -26,7 +26,7 @@ Plateforme de mathématiques **Léonel MathX** — deux projets dans un même d�
 | 4 | Espace élève complet : exercices auto-évalués, quiz notés sur 20, points et badges | ✅ fait |
 | 5 | Moteur de rendu mathématique (KaTeX hors ligne) | ✅ fait |
 | 6 | Atelier de géométrie dynamique | ✅ fait |
-| 7 | Quiz et jeux | ⬜ |
+| 7 | Quiz chronométrés et 4 jeux interactifs | ✅ fait |
 | 8 | Données SQLite et mode hors ligne | ⬜ |
 | 9 | Tests et optimisation | ⬜ |
 | 10 | GitHub Actions debug/release et APK | ⬜ |
@@ -54,6 +54,11 @@ app/content/
 │   ├── ch5-mesure.json
 │   └── ch6-donnees.json
 ├── exercices.json          ← 23 exercices (3 niveaux) + corrigés détaillés
+├── quiz.json               ← 6 quiz notés sur 20, 30 s par question
+├── jeux/                   ← banques des jeux (calcul mental et bataille
+│                             sont générés par l'application)
+│   ├── fractions.json      ← 14 paires de fractions à comparer
+│   └── suites.json         ← 14 suites à compléter
 └── figures/*.json          ← 7 figures dynamiques (rendues nativement)
 ```
 
@@ -63,7 +68,7 @@ app/content/
   l'équipe pédagogique et sont marqués `origine: "corige-application"`.
 - Validation : `python3 tests/test_content.py` (ou `python3 tests/run_tests.py`).
 
-## A.3. Interface et navigation (Phases 2 à 6)
+## A.3. Interface et navigation (Phases 2 à 7)
 
 ```
 main.py                     ← MathEduX6eApp : routeur + thème + préférences
@@ -88,13 +93,17 @@ app/
 │                             objectifs, espaces (login local),
 │                             banque + détail d'exercice, préparation de
 │                             séance, calculatrice, m'exercer (auto-
-│                             évaluation), quiz notés, atelier géométrie
+│                             évaluation), quiz notés, atelier géométrie,
+│                             menu et partie de jeux
 ├── services/               ← contenu JSON, progression (badges), auth,
 │                             séances (SQLite), export PDF (pur Python),
-│                             calculatrice (priorités), quiz (records)
-├── database/               ← SQLite (progression, séances, activités, préf.)
+│                             calculatrice (priorités), quiz (records,
+│                             chrono), jeux (génération, records)
+├── database/               ← SQLite (progression, séances, scores de jeu,
+│                             activités, préf.)
 └── content/                ← contenus pédagogiques éditables (JSON) :
-                              6 chapitres, 23 exercices, 7 figures, 6 quiz
+                              6 chapitres, 23 exercices, 7 figures, 6 quiz,
+                              banques de 2 jeux
 ```
 
 - **Thème** bleu nuit / blanc : bouton `◐` sur l'accueil, mémorisé en base.
@@ -112,7 +121,14 @@ app/
   filtres ; l'auto-evaluation « J'ai réussi / Pas encore » alimente la
   progression — points du barème à la **première réussite uniquement**.
 - **Quiz notés** : 6 quiz × 5 questions (un par chapitre), correction
-  immédiate avec explication, note sur 20, record et points en base.
+  immédiate avec explication, note sur 20, record et points en base ;
+  **30 s par question** affichées en chrono, auto-validation à 0 s
+  (aucune note sur la question expirée).
+- **Jeux** : 4 jeux jouables depuis la carte « Jeux » du menu élève —
+  défi de calcul mental (généré, 15 s), bataille des nombres (12 s),
+  course aux fractions et suites logiques (banques JSON) ; N manches,
+  correction avec explication, **records en base** (aucun point de
+  progression : les 64 points restent réservés aux exercices et quiz).
 - **Atelier géométrie** : plan dynamique (grille à pas adaptatif, zoom au
   pince, déplacement de la vue) avec instruments — règle (segment/droite/
   demi-droite + mesure), compas (cercle), rapporteur (angle coté),
@@ -129,7 +145,7 @@ app/
   le convertisseur natif de repli reste testé par
   `tests/test_math_native.py`.
 - **Tests** : `python3 tests/run_tests.py` (contenus, spec, convertisseur,
-  interface, Phases 3 à 6 — 97 tests, sans appareil Android).
+  interface, Phases 3 à 7 — 115 tests, sans appareil Android).
 
 ## A.4. Compiler l'APK (100 % cloud)
 

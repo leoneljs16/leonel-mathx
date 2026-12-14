@@ -1,0 +1,13 @@
+{
+  "id": "bataille",
+  "titre": "Bataille des nombres",
+  "icone": "⚔",
+  "description": "Touche le plus grand nombre avant la fin du chrono.",
+  "manches": 10,
+  "chrono": 12,
+  "gen": {
+    "min": -20,
+    "max": 100,
+    "decimales": true
+  }
+}

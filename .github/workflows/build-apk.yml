@@ -7,19 +7,17 @@ on:
   push:
     paths:
       - main.py
+      - app/**
       - buildozer.spec
       - requirements.txt
-      - tests/run_tests.py
-      - tests/test_app.py
-      - tests/test_spec.py
+      - tests/**
   pull_request:
     paths:
       - main.py
+      - app/**
       - buildozer.spec
       - requirements.txt
-      - tests/run_tests.py
-      - tests/test_app.py
-      - tests/test_spec.py
+      - tests/**
   workflow_dispatch:
 
 concurrency:
