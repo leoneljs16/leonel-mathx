@@ -25,7 +25,7 @@ Plateforme de mathématiques **Léonel MathX** — deux projets dans un même d�
 | 3 | Espace enseignant : banque d'exercices filtrable, préparation de séance + export PDF, calculatrice | ✅ fait |
 | 4 | Espace élève complet : exercices auto-évalués, quiz notés sur 20, points et badges | ✅ fait |
 | 5 | Moteur de rendu mathématique (KaTeX hors ligne) | ✅ fait |
-| 6 | Atelier de géométrie dynamique | ⬜ |
+| 6 | Atelier de géométrie dynamique | ✅ fait |
 | 7 | Quiz et jeux | ⬜ |
 | 8 | Données SQLite et mode hors ligne | ⬜ |
 | 9 | Tests et optimisation | ⬜ |
@@ -63,7 +63,7 @@ app/content/
   l'équipe pédagogique et sont marqués `origine: "corige-application"`.
 - Validation : `python3 tests/test_content.py` (ou `python3 tests/run_tests.py`).
 
-## A.3. Interface et navigation (Phases 2 à 5)
+## A.3. Interface et navigation (Phases 2 à 6)
 
 ```
 main.py                     ← MathEduX6eApp : routeur + thème + préférences
@@ -75,14 +75,20 @@ app/
 │   ├── texte.py            ← markdown **gras** + math $…$ → markup Kivy
 │   ├── math_label.py       ← formule $…$ → WebView KaTeX (repli lisible)
 │   ├── bloc_view.py        ← paragraphes, listes, tableaux, boîtes colorées
-│   └── figure_view.py      ← rendu canvas des 7 figures JSON
+│   ├── figure_view.py      ← rendu canvas des 7 figures JSON
+│   └── geometrie_vue.py    ← plan de l'atelier : grille, gestes, export
+├── geometry/               ← moteur géométrique : modèle + contraintes
+│   ├── model.py            ← points, objets, contraintes, sérialisation
+│   ├── contraintes.py      ← résolution par projections, lieux, mesures
+│   ├── constructions.py    ← règle, compas, rapporteur, médiatrice…
+│   └── outils.py           ← métadonnées de la barre d'outils, mesures
 ├── math_renderer/          ← moteur math : convertisseur natif (repli),
 │                             génération HTML KaTeX, hôte WebView Android
 ├── screens/                ← accueil, chapitres/leçons, progression,
 │                             objectifs, espaces (login local),
 │                             banque + détail d'exercice, préparation de
 │                             séance, calculatrice, m'exercer (auto-
-│                             évaluation), quiz notés
+│                             évaluation), quiz notés, atelier géométrie
 ├── services/               ← contenu JSON, progression (badges), auth,
 │                             séances (SQLite), export PDF (pur Python),
 │                             calculatrice (priorités), quiz (records)
@@ -94,7 +100,7 @@ app/
 - **Thème** bleu nuit / blanc : bouton `◐` sur l'accueil, mémorisé en base.
 - **Navigation** : routeur avec historique (bouton `←`), écrans créés à la demande.
 - **Espace enseignant** : mot de passe défini localement à la première
-  utilisation (empreinte SHA-256, 100 % hors ligne) → menu à 6 outils.
+  utilisation (empreinte SHA-256, 100 % hors ligne) → menu à 7 outils.
 - **Banque d'exercices** : 23 exercices filtrables par chapitre et niveau,
   consultation avec énoncé et corrigé affichable.
 - **Préparation de séance** : sélection de leçons/exercices du chapitre,
@@ -107,6 +113,13 @@ app/
   progression — points du barème à la **première réussite uniquement**.
 - **Quiz notés** : 6 quiz × 5 questions (un par chapitre), correction
   immédiate avec explication, note sur 20, record et points en base.
+- **Atelier géométrie** : plan dynamique (grille à pas adaptatif, zoom au
+  pince, déplacement de la vue) avec instruments — règle (segment/droite/
+  demi-droite + mesure), compas (cercle), rapporteur (angle coté),
+  milieu, **médiatrice, bissectrice, parallèle, perpendiculaire** (elles
+  suivent les points après déplacement), gomme, annuler/rétablir par
+  snapshots et export PNG. Cartes d'accès dans les menus élève et
+  enseignant.
 - **Points & badges** : 34 points de barèmes + 30 points de quiz = 64
   points, 5 paliers de badges tous atteignables.
 - **Rendu des formules** : **KaTeX embarqué hors ligne** (`assets/www/` :
@@ -116,7 +129,7 @@ app/
   le convertisseur natif de repli reste testé par
   `tests/test_math_native.py`.
 - **Tests** : `python3 tests/run_tests.py` (contenus, spec, convertisseur,
-  interface, Phases 3, 4 et 5 — 77 tests, sans appareil Android).
+  interface, Phases 3 à 6 — 97 tests, sans appareil Android).
 
 ## A.4. Compiler l'APK (100 % cloud)
 

@@ -347,7 +347,7 @@ def test_ecran_calculatrice_boutons():
 
 
 # --- menu enseignant ----------------------------------------------------
-def test_menu_enseignant_six_outils():
+def test_menu_enseignant_sept_outils():
     app = _app()
     routeur = app.build()
     auth_service = __import__(
@@ -358,10 +358,11 @@ def test_menu_enseignant_six_outils():
     app.naviguer("enseignant_menu")
     menu = routeur.get_screen("enseignant_menu")
     titres = [c.titre for c in _cartes(menu)]
-    assert len(titres) == 6, titres
+    assert len(titres) == 7, titres
     assert "Banque d'exercices" in titres
     assert "Préparer une séance" in titres
     assert "Calculatrice" in titres
+    assert "Atelier géométrie" in titres
     auth_service.reinitialiser()
 
 

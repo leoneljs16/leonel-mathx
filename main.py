@@ -33,6 +33,7 @@ class MathEduX6eApp(App):
         )
 
         from app.screens.accueil import AccueilScreen
+        from app.screens.atelier_geo import AtelierGeoScreen
         from app.screens.banque import (
             BanqueExercicesScreen,
             ExerciceDetailScreen,
@@ -72,6 +73,7 @@ class MathEduX6eApp(App):
             ("exercice", ExerciceDetailScreen),
             ("seance", SeanceScreen),
             ("calculatrice", CalculatriceScreen),
+            ("atelier_geo", AtelierGeoScreen),
             ("pratique", PratiqueScreen),
             ("pratique_exercice", PratiqueExerciceScreen),
             ("quiz", QuizListScreen),

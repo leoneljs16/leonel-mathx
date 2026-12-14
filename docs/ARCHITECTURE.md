@@ -153,6 +153,36 @@ Moteur **vectoriel maison** dans `app/geometry/` (pas de dépendance externe) :
 Les constructions sont **géométriquement cohérentes** : déplacer un point
 libre recalcule les objets contraints, on ne « redessine pas » à la main.
 
+**Implémenté (Phase 6)** :
+
+- `app/geometry/model.py` — `Point`, objets (`Segment`, `Droite`,
+  `DemiDroite`, `Cercle`, `Angle`, `Polygone`, `LigneConstruite`),
+  contraintes (`milieu`, `sur_droite`, `sur_cercle`, `equidistant`),
+  sérialisation JSON (`to_dict`/`from_dict`) pour l'historique.
+- `app/geometry/contraintes.py` — résolution par projections itératives
+  (40 passes), lieux et mesures (`elements_ligne`, `mesure_angle`).
+- `app/geometry/constructions.py` — règle (segment/droite/demi-droite),
+  compas (cercle), rapporteur (angle), milieu contraint, médiatrice,
+  bissectrice, parallèle, perpendiculaire — toutes **dynamiques**.
+- `app/geometry/outils.py` — métadonnées de la barre (libellés, guides,
+  points requis), dispatch de construction, mesures vivantes pendant
+  l'apercu (virgule décimale française).
+- `app/components/geometrie_vue.py` — canvas (grille à pas adaptatif +
+  axes, objets, points libres/dépendants, arc du rapporteur coté,
+  aperçu pointillé), repère monde ↔ écran, hit-testing (points/objets),
+  gestes : drag de point, pan, pinceau (zoom), tout le texte rendu dans
+  le canvas (`CoreLabel`) pour un export PNG complet.
+- `app/screens/atelier_geo.py` — barre de 20 boutons réels (13 outils +
+  Grille/Zoom/Annuler/Rétablir/Effacer/Export PNG), machine à états des
+  taps (2 ou 3 points, points auxiliaires créés au besoin), historique
+  par snapshots (60 max), statut-guide et mesures en direct.
+- Tests : `tests/test_phase6.py` (20 tests) — critère **médiatrice /
+  bissectrice / parallèle fonctionnelles** vérifié après déplacement.
+
+Reportés : crayon, triangle à 3 côtés à étapes guidées, cotation sur le
+canvas (les mesures sont affichées dans le statut), sauvegarde SQLite
+des figures (Phase 8).
+
 ---
 
 ## 5. Données et mode hors ligne

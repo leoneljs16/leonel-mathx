@@ -196,7 +196,7 @@ def test_espaces_et_login():
     routeur = app.build()
     app.naviguer("espace_eleve")
     ecran = routeur.get_screen("espace_eleve")
-    assert len(_cartes(ecran)) == 5, [c.titre for c in _cartes(ecran)]
+    assert len(_cartes(ecran)) == 6, [c.titre for c in _cartes(ecran)]
 
     auth_service.reinitialiser()
     app.naviguer("espace_enseignant")
@@ -216,7 +216,7 @@ def test_espaces_et_login():
     login._definir(champs[0], champs[1], TextePedago(""))
     assert routeur.current == "enseignant_menu"
     menu = routeur.get_screen("enseignant_menu")
-    assert len(_cartes(menu)) == 6, [c.titre for c in _cartes(menu)]
+    assert len(_cartes(menu)) == 7, [c.titre for c in _cartes(menu)]
     # L'ecran de login ne reste pas dans l'historique
     assert "espace_enseignant" not in routeur._historique
     auth_service.reinitialiser()

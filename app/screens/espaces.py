@@ -48,6 +48,8 @@ class EspaceEleveScreen(EcranBase):
                  "pratique"),
                 ("?", "Quiz notés", "Questions à choix, note sur 20",
                  "quiz"),
+                ("△", "Atelier géométrie", "Règle, compas, médiatrice…",
+                 "atelier_geo"),
                 ("★", "Ma progression", "Points, badges et statistiques",
                  "progression"),
             ))
@@ -154,6 +156,8 @@ class EspaceEnseignantScreen(EcranBase):
                  "seance"),
                 ("±", "Calculatrice", "Priorités et opérations",
                  "calculatrice"),
+                ("△", "Atelier géométrie", "Médiatrice, bissectrice, parallèle",
+                 "atelier_geo"),
                 ("◎", "Objectifs & prérequis", "Programme de la classe",
                  "objectifs"),
                 ("★", "Progression", "Statistiques de travail",
