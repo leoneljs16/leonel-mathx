@@ -1,110 +1,83 @@
-from kivy.app import App
-from kivy.core.window import Window
-from kivy.lang import Builder
-from kivy.properties import NumericProperty
-from kivy.uix.boxlayout import BoxLayout
-from kivy.utils import get_color_from_hex
+"""MATH-EduX6e — application de mathématiques 6e (Léonel MathX).
 
-if Window is not None:
-    Window.clearcolor = get_color_from_hex("#0D1B2A")
-
-KV = """
-<TestKivyRoot>:
-    orientation: "vertical"
-    padding: dp(28)
-    spacing: dp(20)
-
-    Widget:
-        size_hint_y: 0.12
-
-    Label:
-        text: "Mon premier APK"
-        font_size: "32sp"
-        bold: True
-        color: 1, 1, 1, 1
-        size_hint_y: None
-        height: dp(48)
-        text_size: self.width, None
-        halign: "center"
-        valign: "middle"
-
-    Label:
-        text: "Développé avec Python et Kivy"
-        font_size: "16sp"
-        color: 0.62, 0.71, 0.80, 1
-        size_hint_y: None
-        height: dp(36)
-        text_size: self.width, None
-        halign: "center"
-        valign: "middle"
-
-    Widget:
-        size_hint_y: 0.10
-
-    Label:
-        text: str(root.counter)
-        font_size: "72sp"
-        bold: True
-        color: 1, 0.84, 0.25, 1
-        size_hint_y: None
-        height: dp(96)
-        text_size: self.width, None
-        halign: "center"
-        valign: "middle"
-
-    Label:
-        text: "Clics enregistrés"
-        font_size: "14sp"
-        color: 0.62, 0.71, 0.80, 1
-        size_hint_y: None
-        height: dp(28)
-        text_size: self.width, None
-        halign: "center"
-        valign: "middle"
-
-    Widget:
-        size_hint_y: 0.14
-
-    Button:
-        text: "Cliquer ici"
-        font_size: "20sp"
-        size_hint_y: None
-        height: dp(56)
-        background_normal: ""
-        background_color: 0.16, 0.45, 0.85, 1
-        on_release: root.increment()
-
-    Button:
-        text: "Réinitialiser"
-        font_size: "18sp"
-        size_hint_y: None
-        height: dp(52)
-        background_normal: ""
-        background_color: 0.35, 0.39, 0.45, 1
-        on_release: root.reset()
-
-    Widget:
-        size_hint_y: 0.08
+Point d'entree : construit le routeur, enregistre les ecrans et
+ restaure les preferences (theme) avant d'afficher l'accueil.
 """
 
+import os
 
-class TestKivyRoot(BoxLayout):
-    counter = NumericProperty(0)
+os.environ.setdefault("KIVY_NO_ARGS", "1")
 
-    def increment(self):
-        self.counter += 1
+from kivy.app import App
+from kivy.core.window import Window
 
-    def reset(self):
-        self.counter = 0
+from app.core.config import APP_TITRE, VERSION
+from app.core.router import Routeur
+from app.core.theme import THEME
+from app.database import db
 
 
-class TestKivyApp(App):
-    title = "Test Kivy"
+class MathEduX6eApp(App):
+    """Application racine : routeur de navigation + theme global."""
+
+    theme = THEME
+    title = APP_TITRE
 
     def build(self):
-        Builder.load_string(KV)
-        return TestKivyRoot()
+        mode = db.pref("theme")
+        if mode in ("clair", "sombre"):
+            THEME.set_mode(mode)
+        Window.clearcolor = THEME.fond
+        THEME.bind(
+            fond=lambda *_: setattr(Window, "clearcolor", THEME.fond)
+        )
+
+        from app.screens.accueil import AccueilScreen
+        from app.screens.chapitres import (
+            ChapitreScreen,
+            ChapitresScreen,
+            LeconScreen,
+        )
+        from app.screens.espaces import (
+            EnseignantLoginScreen,
+            EspaceEleveScreen,
+            EspaceEnseignantScreen,
+        )
+        from app.screens.objectifs import ObjectifsScreen
+        from app.screens.progression import ProgressionScreen
+
+        routeur = Routeur()
+        for nom, classe in (
+            ("accueil", AccueilScreen),
+            ("chapitres", ChapitresScreen),
+            ("chapitre", ChapitreScreen),
+            ("lecon", LeconScreen),
+            ("espace_eleve", EspaceEleveScreen),
+            ("espace_enseignant", EnseignantLoginScreen),
+            ("enseignant_menu", EspaceEnseignantScreen),
+            ("progression", ProgressionScreen),
+            ("objectifs", ObjectifsScreen),
+        ):
+            routeur.enregistrer_fabrique(nom, classe)
+
+        self.routeur = routeur
+        self.version = VERSION
+        routeur.naviguer("accueil")
+        return routeur
+
+    def naviguer(self, nom, **kwargs):
+        """Navigue vers un ecran enregistre (voir Routeur)."""
+        return self.routeur.naviguer(nom, **kwargs)
+
+    def retour(self):
+        """Retour a l'ecran precedent (bouton ← des barres)."""
+        return self.routeur.revenir()
+
+    def basculer_theme(self):
+        """Bascule clair/sombre et memorise le choix."""
+        THEME.basculer()
+        db.set_pref("theme", THEME.mode)
 
 
 if __name__ == "__main__":
-    TestKivyApp().run()
+    MathEduX6eApp().run()

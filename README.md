@@ -21,9 +21,9 @@ Plateforme de mathématiques **Léonel MathX** — deux projets dans un même d�
 | Phase | Contenu | État |
 |---|---|---|
 | 1 | Analyse du support, architecture, schéma de contenus, conversion des 6 chapitres + 23 exercices | ✅ fait |
-| 2 | Identité visuelle, thème, navigation, écran d'accueil | ⬜ à venir |
-| 3 | Espace enseignant | ⬜ |
-| 4 | Espace élève | ⬜ |
+| 2 | Identité visuelle, thème clair/sombre, navigation, accueil, chapitres/leçons, progression, objectifs, espaces + login enseignant | ✅ fait |
+| 3 | Espace enseignant (suivi, gestion des contenus) | ⬜ à venir |
+| 4 | Espace élève complet (exercices interactifs, quiz notés) | ⬜ à venir |
 | 5 | Moteur de rendu mathématique (KaTeX hors ligne) | ⬜ |
 | 6 | Atelier de géométrie dynamique | ⬜ |
 | 7 | Quiz et jeux | ⬜ |
@@ -63,14 +63,41 @@ app/content/
   l'équipe pédagogique et sont marqués `origine: "corige-application"`.
 - Validation : `python3 tests/test_content.py` (ou `python3 tests/run_tests.py`).
 
-## A.3. Compiler l'APK (100 % cloud)
+## A.3. Interface et navigation (Phase 2)
+
+```
+main.py                     ← MathEduX6eApp : routeur + thème + préférences
+app/
+├── core/                   ← config, thème clair/sombre, routeur (historique)
+├── components/             ← barre, cartes, logo, blocs pédagogiques, figures
+│   ├── texte.py            ← markdown **gras** + math $…$ → markup Kivy
+│   ├── bloc_view.py        ← paragraphes, listes, tableaux, boîtes colorées
+│   └── figure_view.py      ← rendu canvas des 7 figures JSON
+├── screens/                ← accueil, chapitres/leçons, progression,
+│                             objectifs, espaces élève/enseignant (login local)
+├── services/               ← contenu JSON, progression, authentification
+├── database/               ← SQLite (progression, activités, préférences)
+└── content/                ← contenus pédagogiques éditables (JSON)
+```
+
+- **Thème** bleu nuit / blanc : bouton `◐` sur l'accueil, mémorisé en base.
+- **Navigation** : routeur avec historique (bouton `←`), écrans créés à la demande.
+- **Espace enseignant** : mot de passe défini localement à la première
+  utilisation (empreinte SHA-256, 100 % hors ligne).
+- **Rendu des formules** : convertisseur LaTeX → unicode natif (repli de KaTeX,
+  Phase 5), testé par `tests/test_math_native.py`.
+- **Tests** : `python3 tests/run_tests.py` (contenus, spec, convertisseur,
+  interface — 35 tests, sans appareil Android).
+
+## A.4. Compiler l'APK (100 % cloud)
 
 Workflow `.github/workflows/build-apk.yml` (déjà fonctionnel et éprouvé) :
 
 1. **Automatique** : tout *push* modifiant `main.py`, `buildozer.spec`,
    `requirements.txt` ou `tests/` déclenche le build (job `checks` puis `build`).
 2. **Manuel** : onglet *Actions → Build Android APK → Run workflow*.
-3. L'APK (`TestKivy.apk`, renommé à chaque phase) est vérifié (présence,
+3. L'APK (`bin/*.apk` copié en `TestKivy.apk` dans la run, nom d'artefact
+   à généraliser en phase 10) est vérifié (présence,
    ABIs `arm64-v8a` + `armeabi-v7a`, archive valide) puis téléchargeable en
    *artifact* de la run.
 
