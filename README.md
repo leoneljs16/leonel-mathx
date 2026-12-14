@@ -27,7 +27,7 @@ Plateforme de mathématiques **Léonel MathX** — deux projets dans un même d�
 | 5 | Moteur de rendu mathématique (KaTeX hors ligne) | ✅ fait |
 | 6 | Atelier de géométrie dynamique | ✅ fait |
 | 7 | Quiz chronométrés et 4 jeux interactifs | ✅ fait |
-| 8 | Données SQLite et mode hors ligne | ⬜ |
+| 8 | Données SQLite et mode hors ligne | ✅ fait |
 | 9 | Tests et optimisation | ⬜ |
 | 10 | GitHub Actions debug/release et APK | ⬜ |
 
@@ -68,7 +68,7 @@ app/content/
   l'équipe pédagogique et sont marqués `origine: "corige-application"`.
 - Validation : `python3 tests/test_content.py` (ou `python3 tests/run_tests.py`).
 
-## A.3. Interface et navigation (Phases 2 à 7)
+## A.3. Interface et navigation (Phases 2 à 8)
 
 ```
 main.py                     ← MathEduX6eApp : routeur + thème + préférences
@@ -94,13 +94,14 @@ app/
 │                             banque + détail d'exercice, préparation de
 │                             séance, calculatrice, m'exercer (auto-
 │                             évaluation), quiz notés, atelier géométrie,
-│                             menu et partie de jeux
+│                             mes figures, menu et partie de jeux
 ├── services/               ← contenu JSON, progression (badges), auth,
 │                             séances (SQLite), export PDF (pur Python),
 │                             calculatrice (priorités), quiz (records,
-│                             chrono), jeux (génération, records)
-├── database/               ← SQLite (progression, séances, scores de jeu,
-│                             activités, préf.)
+│                             chrono), jeux (génération, records),
+│                             figures (sauvegardes SQLite)
+├── database/               ← SQLite (progression, séances, figures,
+│                             scores de jeu, activités, préf.)
 └── content/                ← contenus pédagogiques éditables (JSON) :
                               6 chapitres, 23 exercices, 7 figures, 6 quiz,
                               banques de 2 jeux
@@ -134,8 +135,17 @@ app/
   demi-droite + mesure), compas (cercle), rapporteur (angle coté),
   milieu, **médiatrice, bissectrice, parallèle, perpendiculaire** (elles
   suivent les points après déplacement), gomme, annuler/rétablir par
-  snapshots et export PNG. Cartes d'accès dans les menus élève et
-  enseignant.
+  snapshots, **enregistrement des figures** (« Enregistrer » →
+  « Mes figures » pour rouvrir ou supprimer) et export PNG. Cartes
+  d'accès dans les menus élève et enseignant.
+- **Figures sauvegardées** : chaque figure de l'atelier est stockée en
+  SQLite (nom auto « Figure N », mise à jour par nom, compteur de
+  points/objets et date sur la carte) — 100 % locale, aucune synchro.
+- **Mode hors ligne** : aucune permission réseau, aucune URL externe ni
+  import `socket`/`requests` dans le code (test automatisé), KaTeX et
+  tous les contenus embarqués — un **parcours complet sous sockets
+  bloqués** (leçons, exercices, quiz, jeux, atelier, figures) prouve le
+  fonctionnement hors ligne.
 - **Points & badges** : 34 points de barèmes + 30 points de quiz = 64
   points, 5 paliers de badges tous atteignables.
 - **Rendu des formules** : **KaTeX embarqué hors ligne** (`assets/www/` :
@@ -145,7 +155,7 @@ app/
   le convertisseur natif de repli reste testé par
   `tests/test_math_native.py`.
 - **Tests** : `python3 tests/run_tests.py` (contenus, spec, convertisseur,
-  interface, Phases 3 à 7 — 115 tests, sans appareil Android).
+  interface, Phases 3 à 8 — 122 tests, sans appareil Android).
 
 ## A.4. Compiler l'APK (100 % cloud)
 

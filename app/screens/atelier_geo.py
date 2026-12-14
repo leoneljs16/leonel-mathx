@@ -3,7 +3,8 @@
 Un plan a deplacer (Main), une barre d'outils reellement fonctionnels :
 points, segment, droite, demi-droite, cercle, angle, milieu, mediatrice,
 bissectrice, parallele, perpendiculaire, gomme, grille, zoom,
-annuler/retablir, effacer, export PNG.
+annuler/retablir, effacer, enregistrement SQLite des figures (Phase 8),
+export PNG.
 
 Les constructions restent dynamiques : bouger un point reprojecte les
 points dependants (milieu...) et les lignes construites suivent.
@@ -22,6 +23,7 @@ from app.components.texte import TextePedago
 from app.geometry import outils as outils_geo
 from app.geometry.model import Figure
 from app.screens.base import BoutonSelection, EcranBase
+from app.services import figures_service
 
 # noms feminins : participe accorde (« Médiatrice créée »)
 _FEMININ = {"droite", "demi_droite", "mediatrice", "bissectrice"}
@@ -33,6 +35,8 @@ _ACTIONS = (
     ("Annuler", "annuler"),
     ("Rétablir", "retablir"),
     ("Effacer", "effacer"),
+    ("Enregistrer", "enregistrer"),
+    ("Figures", "ouvrir_figures"),
     ("Export PNG", "export"),
 )
 
@@ -43,6 +47,7 @@ class AtelierGeoScreen(EcranBase):
     def __init__(self, **kwargs):
         super().__init__(titre="Atelier géométrie", **kwargs)
         self.figure = Figure()
+        self.figure_nom = None  # sauvegarde courante (None = non enregistree)
         self.outil = "main"
         self.selection = []
         self.dossier_export = None  # surchargeable (tests)
@@ -76,6 +81,25 @@ class AtelierGeoScreen(EcranBase):
     # ------------------------------------------------------------------
     # interface
     # ------------------------------------------------------------------
+    def entrer(self, figure_nom=None, **_):
+        """Charge une figure sauvegardee (navigation depuis « Figures »)."""
+        if not figure_nom:
+            return
+        try:
+            donnees = figures_service.charger(figure_nom)
+        except KeyError:
+            self.statut.text = "Cette figure n'existe plus."
+            return
+        self.figure = Figure.from_dict(donnees)
+        self.figure_nom = figure_nom
+        self.selection = []
+        self.vue.figure = self.figure
+        self.vue.selection = []
+        self.vue.apercu = {}
+        self._passe = [self.figure.to_dict()]
+        self._idx = 0
+        self.statut.text = f"Figure « {figure_nom} » chargée."
+
     def _construire_barre(self):
         interne = BoxLayout(
             orientation="horizontal", size_hint_x=None,
@@ -159,12 +183,34 @@ class AtelierGeoScreen(EcranBase):
 
     def effacer(self):
         self.figure = Figure()
+        self.figure_nom = None
         self.selection = []
         self.vue.figure = self.figure
         self.vue.selection = []
         self.vue.apercu = {}
         self._pousser()
         self.statut.text = "Figure effacée."
+
+    def enregistrer(self):
+        """Sauvegarde la figure en SQLite (nom auto « Figure N »)."""
+        if not self.figure.points:
+            self.statut.text = "D'abord, place au moins un point."
+            return
+        if self.figure_nom is None:
+            self.figure_nom = figures_service.nom_suivant()
+        try:
+            figures_service.enregistrer(
+                self.figure_nom, self.figure.to_dict()
+            )
+        except ValueError:
+            self.statut.text = "D'abord, place au moins un point."
+            return
+        self.statut.text = f"Figure « {self.figure_nom} » enregistrée."
+
+    def ouvrir_figures(self):
+        app = App.get_running_app()
+        if app is not None:
+            app.naviguer("figures")
 
     def export(self):
         dossier = self.dossier_export

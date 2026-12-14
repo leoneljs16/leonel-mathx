@@ -172,16 +172,17 @@ libre recalcule les objets contraints, on ne « redessine pas » à la main.
   aperçu pointillé), repère monde ↔ écran, hit-testing (points/objets),
   gestes : drag de point, pan, pinceau (zoom), tout le texte rendu dans
   le canvas (`CoreLabel`) pour un export PNG complet.
-- `app/screens/atelier_geo.py` — barre de 20 boutons réels (13 outils +
-  Grille/Zoom/Annuler/Rétablir/Effacer/Export PNG), machine à états des
+- `app/screens/atelier_geo.py` — barre de 22 boutons réels (13 outils +
+  Grille/Zoom/Annuler/Rétablir/Effacer/Enregistrer/Figures/Export PNG),
+  machine à états des
   taps (2 ou 3 points, points auxiliaires créés au besoin), historique
   par snapshots (60 max), statut-guide et mesures en direct.
 - Tests : `tests/test_phase6.py` (20 tests) — critère **médiatrice /
   bissectrice / parallèle fonctionnelles** vérifié après déplacement.
 
 Reportés : crayon, triangle à 3 côtés à étapes guidées, cotation sur le
-canvas (les mesures sont affichées dans le statut), sauvegarde SQLite
-des figures (Phase 8).
+canvas (les mesures sont affichées dans le statut). La sauvegarde
+SQLite des figures est livrée en Phase 8 (§11).
 
 ---
 
@@ -189,10 +190,12 @@ des figures (Phase 8).
 
 - Tout est embarqué dans l'APK : cours, exercices, quiz, jeux, KaTeX.
 - SQLite (`mathedux6e.db`) pour : progression, résultats de quiz,
-  scores de jeux, historique, points/badges, constructions sauvegardées,
-  préférences (thème, rôle).
-- Aucune fonctionnalité essentielle n'exige Internet. La synchro (futures
-  mises à jour de contenus) sera l'unique usage réseau.
+  scores de jeux, figures de l'atelier, séances, historique,
+  points/badges, préférences (thème, rôle).
+- Aucune fonctionnalité essentielle n'exige Internet : aucune permission
+  réseau dans `buildozer.spec`, aucune URL externe ni import réseau dans
+  le code (vérifié par test, §11). La synchro (futures mises à jour de
+  contenus) sera l'unique usage réseau.
 - Rôles : **Élève** (par défaut) et **Enseignant** (séparés) ;
   authentification enseignant locale (code PIN configuré au premier
   usage, hashé dans SQLite) — pas de compte externe, cohérent avec le
@@ -312,3 +315,47 @@ commit clair. **Aucun bouton fictif, aucune page vide.**
   jouables** : contenus, générations, chronos (décroissance, expiration,
   désinscription), parties complètes des 4 jeux, records/activités,
   navigation (menu élève, retour).
+
+---
+
+## 11. Données SQLite et mode hors ligne (Phase 8)
+
+**Implémenté** :
+
+- **Sauvegardes des figures** (report Phase 6) —
+  `app/services/figures_service.py` sur la table `constructions`
+  (nom, JSON du `Figure.to_dict()`, timestamp) : `enregistrer` en
+  **upsert par nom** (une entrée par figure, mise à jour), `nom_suivant`
+  (« Figure 1 », « Figure 2 »… le numéro libéré est repris),
+  `lister`/`charger`/`supprimer`, `compte`, refus des figures vides ;
+  chaque opération est journalisée en `activites`.
+
+- **Barre d'atelier** — deux boutons réels en plus (22 au total) :
+  « Enregistrer » (nom auto, re-enregistre la figure courante) et
+  « Figures » → `FiguresScreen`. `effacer` repart d'une figure neuve
+  (plus de nom de sauvegarde courant).
+
+- **`app/screens/figures.py`** — liste des sauvegardes (carte : nom,
+  compteur points/objets, date `date_fr`) ; toucher une carte rouvre la
+  figure dans l'atelier (`entrer(figure_nom=…)` restaure le modèle et
+  remet l'historique à zéro), bouton « Supprimer » par rangée, état vide
+  explicite (« Aucune figure enregistrée… »).
+
+- **Mode hors ligne prouvé** — `tests/test_phase8.py` (7 tests) :
+  - `test_code_sans_dependance_reseau` : AST de tous les `.py` de
+    `app/` — aucun import `socket`/`requests`/`urllib.request`/…
+    et aucune URL `http(s)://` ;
+  - `test_ressources_katex_sans_reseau` : KaTeX local (js/css/polices)
+    génère ses documents sous sockets bloqués, sans CDN ;
+  - `test_parcours_complet_hors_ligne` : **parcours complet avec
+    `socket.connect`/`create_connection`/`getaddrinfo` neutralisés** —
+    menus, leçon, exercice auto-évalué, quiz complet, jeu complet,
+    atelier (construction + export PNG + enregistrement), figures,
+    banque, séance, calculatrice, progression ;
+  - `test_persistance_locale_sous_blocage` : écritures SQLite (préférence,
+    figure, activité) relues après réouverture de la connexion, toujours
+    sous sockets bloqués.
+
+- Tests : `tests/test_phase8.py` (7 tests) — critère **test hors ligne
+  concluant** + cycle complet des sauvegardes (insert, mise à jour,
+  chargement, suppression, état vide de l'écran).

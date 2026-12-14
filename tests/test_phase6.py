@@ -550,7 +550,7 @@ def test_navigation_et_barre_outils():
     boutons = [
         b for b in descendre(ecran.contenu) if isinstance(b, BoutonSelection)
     ]
-    assert len(boutons) == 20, [b.text for b in boutons]
+    assert len(boutons) == 22, [b.text for b in boutons]
     assert len(ecran._boutons_outils) == 13
     libelles = [b.text for b in boutons]
     for attendu in (
