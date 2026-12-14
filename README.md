@@ -23,7 +23,7 @@ Plateforme de mathématiques **Léonel MathX** — deux projets dans un même d�
 | 1 | Analyse du support, architecture, schéma de contenus, conversion des 6 chapitres + 23 exercices | ✅ fait |
 | 2 | Identité visuelle, thème clair/sombre, navigation, accueil, chapitres/leçons, progression, objectifs, espaces + login enseignant | ✅ fait |
 | 3 | Espace enseignant : banque d'exercices filtrable, préparation de séance + export PDF, calculatrice | ✅ fait |
-| 4 | Espace élève complet (exercices interactifs, quiz notés) | ⬜ à venir |
+| 4 | Espace élève complet : exercices auto-évalués, quiz notés sur 20, points et badges | ✅ fait |
 | 5 | Moteur de rendu mathématique (KaTeX hors ligne) | ⬜ |
 | 6 | Atelier de géométrie dynamique | ⬜ |
 | 7 | Quiz et jeux | ⬜ |
@@ -76,12 +76,14 @@ app/
 ├── screens/                ← accueil, chapitres/leçons, progression,
 │                             objectifs, espaces (login local),
 │                             banque + détail d'exercice, préparation de
-│                             séance, calculatrice
-├── services/               ← contenu JSON, progression, authentification,
+│                             séance, calculatrice, m'exercer (auto-
+│                             évaluation), quiz notés
+├── services/               ← contenu JSON, progression (badges), auth,
 │                             séances (SQLite), export PDF (pur Python),
-│                             calculatrice (priorités)
+│                             calculatrice (priorités), quiz (records)
 ├── database/               ← SQLite (progression, séances, activités, préf.)
-└── content/                ← contenus pédagogiques éditables (JSON)
+└── content/                ← contenus pédagogiques éditables (JSON) :
+                              6 chapitres, 23 exercices, 7 figures, 6 quiz
 ```
 
 - **Thème** bleu nuit / blanc : bouton `◐` sur l'accueil, mémorisé en base.
@@ -95,10 +97,17 @@ app/
   (générateur pur Python Helvetica/WinAnsi — aucune dépendance ajoutée).
 - **Calculatrice** : priorités (× et ÷ avant + et −), unaires (x², √, 1/x,
   %, ±), `Ans`, gestion d'erreur (division par 0, racine négative).
+- **M'exercer** : les 23 exercices avec état (nouveau / tenté / réussi) et
+  filtres ; l'auto-evaluation « J'ai réussi / Pas encore » alimente la
+  progression — points du barème à la **première réussite uniquement**.
+- **Quiz notés** : 6 quiz × 5 questions (un par chapitre), correction
+  immédiate avec explication, note sur 20, record et points en base.
+- **Points & badges** : 34 points de barèmes + 30 points de quiz = 64
+  points, 5 paliers de badges tous atteignables.
 - **Rendu des formules** : convertisseur LaTeX → unicode natif (repli de KaTeX,
   Phase 5), testé par `tests/test_math_native.py`.
 - **Tests** : `python3 tests/run_tests.py` (contenus, spec, convertisseur,
-  interface, Phase 3 — 51 tests, sans appareil Android).
+  interface, Phases 3 et 4 — 63 tests, sans appareil Android).
 
 ## A.4. Compiler l'APK (100 % cloud)
 

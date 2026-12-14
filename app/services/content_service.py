@@ -69,6 +69,18 @@ def exercices_de_chapitre(chapitre_id):
     return [e for e in exercices() if chapitre_id in e["chapitres"]]
 
 
+def quiz():
+    """Liste des quiz (une liste de questions par chapitre)."""
+    return _lire("quiz.json")["quiz"]
+
+
+def quiz_par_id(quiz_id):
+    for z in quiz():
+        if z["id"] == quiz_id:
+            return z
+    raise KeyError(f"quiz inconnu : {quiz_id}")
+
+
 def figure(figure_id):
     return _lire(os.path.join("figures", figure_id + ".json"))
 

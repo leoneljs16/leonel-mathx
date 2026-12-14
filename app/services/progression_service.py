@@ -5,12 +5,13 @@ import time
 from app.database import db
 
 # Paliers de badges : (points requis, nom, description)
+# Tous atteignables : 34 pts de baremes + 30 pts de quiz = 64 points.
 BADGES = [
-    (10, "Premier pas", "Terminer son premier exercice"),
-    (50, "Apprenti", "Gagner 50 points"),
-    (120, "Régulier", "Gagner 120 points"),
-    (250, "Sérieux", "Gagner 250 points"),
-    (500, "Mathématicien", "Gagner 500 points"),
+    (5, "Premier pas", "Terminer son premier exercice"),
+    (15, "Apprenti", "Gagner 15 points"),
+    (30, "Régulier", "Gagner 30 points"),
+    (45, "Sérieux", "Gagner 45 points"),
+    (60, "Mathématicien", "Gagner 60 points"),
 ]
 
 
@@ -21,6 +22,55 @@ def enregistrer_exercice(exercice_id, reussi, points=0):
         "Exercice terminé" if reussi else "Exercice tenté",
         exercice_id,
     )
+
+
+def deja_reussi(exercice_id):
+    """True si l'exercice a deja ete reussi au moins une fois."""
+    lignes = db.requeter(
+        "SELECT 1 FROM progression WHERE exercice_id = ? AND reussi = 1 "
+        "LIMIT 1",
+        (exercice_id,),
+    )
+    return bool(lignes)
+
+
+def etats_exercices():
+    """Statut par exercice : {id: 'reussi' | 'tente'} (absent = nouveau)."""
+    etats = {}
+    for ligne in db.requeter(
+        "SELECT exercice_id, reussi FROM progression ORDER BY ts"
+    ):
+        exercice_id = ligne["exercice_id"]
+        if ligne["reussi"]:
+            etats[exercice_id] = "reussi"
+        else:
+            etats.setdefault(exercice_id, "tente")
+    return etats
+
+
+def badge_gagne(avant, apres):
+    """Badge franchi entre deux totaux de points (ou None)."""
+    for requis, nom, description in BADGES:
+        if avant < requis <= apres:
+            return {"nom": nom, "description": description, "points": requis}
+    return None
+
+
+def evaluer_exercice(exercice_id, reussi, points):
+    """Auto-evaluation de l'eleve.
+
+    Les points ne sont accordes qu'a la **premiere reussite** de
+    l'exercice (aucun farm de points). Retourne points, badge et total.
+    """
+    points = int(points) if (reussi and not deja_reussi(exercice_id)) else 0
+    avant = points_total()
+    enregistrer_exercice(exercice_id, reussi, points)
+    apres = points_total()
+    return {
+        "points": points,
+        "badge": badge_gagne(avant, apres),
+        "total": apres,
+    }
 
 
 def total_exercices():
@@ -42,9 +92,20 @@ def taux_reussite():
     return round(100.0 * total_reussis() / total, 1)
 
 
+def points_quiz():
+    """Points des records de quiz (meilleur score de chaque quiz)."""
+    lignes = db.requeter(
+        "SELECT quiz_id, MAX(score) AS meilleur FROM quiz_resultats "
+        "GROUP BY quiz_id"
+    )
+    return sum(ligne["meilleur"] for ligne in lignes)
+
+
 def points_total():
-    lignes = db.requeter("SELECT COALESCE(SUM(points), 0) AS p FROM progression")
-    return lignes[0]["p"]
+    lignes = db.requeter(
+        "SELECT COALESCE(SUM(points), 0) AS p FROM progression"
+    )
+    return lignes[0]["p"] + points_quiz()
 
 
 def chapitres_maitrises():

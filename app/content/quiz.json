@@ -1,0 +1,237 @@
+{
+  "quiz": [
+    {
+      "id": "quiz-ch1",
+      "titre": "Quiz — Chapitre 1 : Nombres",
+      "chapitre": "ch1-nombres",
+      "description": "Entiers relatifs, puissances, décimaux, fractions et conversions.",
+      "questions": [
+        {
+          "q": "Calculer $(-7) + (+12)$.",
+          "options": ["$-19$", "$+5$", "$-5$", "$+19$"],
+          "reponse": 1,
+          "explication": "Signes différents : on soustrait $12 - 7 = 5$ et on garde le signe du plus grand, soit $+5$."
+        },
+        {
+          "q": "Que vaut $2^5$ ?",
+          "options": ["$10$", "$16$", "$32$", "$64$"],
+          "reponse": 2,
+          "explication": "$2^5 = 2 \\times 2 \\times 2 \\times 2 \\times 2 = 32$."
+        },
+        {
+          "q": "Que vaut $3{,}7 \\times 10$ ?",
+          "options": ["$0{,}37$", "$37$", "$370$", "$3700$"],
+          "reponse": 1,
+          "explication": "Multiplier par $10$ décale la virgule d'un rang vers la droite : $3{,}7 \\times 10 = 37$."
+        },
+        {
+          "q": "Calculer $\\dfrac{1}{2} + \\dfrac{1}{4}$.",
+          "options": ["$\\dfrac{2}{6}$", "$\\dfrac{1}{6}$", "$\\dfrac{3}{4}$", "$\\dfrac{2}{4}$"],
+          "reponse": 2,
+          "explication": "On met au même dénominateur : $\\dfrac{1}{2} = \\dfrac{2}{4}$, donc $\\dfrac{2}{4} + \\dfrac{1}{4} = \\dfrac{3}{4}$."
+        },
+        {
+          "q": "Convertir $2{,}5\\ \\text{km}$ en mètres :",
+          "options": ["$25\\ \\text{m}$", "$250\\ \\text{m}$", "$2500\\ \\text{m}$", "$25\\,000\\ \\text{m}$"],
+          "reponse": 2,
+          "explication": "$1\\ \\text{km} = 1000\\ \\text{m}$ donc $2{,}5 \\times 1000 = 2500\\ \\text{m}$."
+        }
+      ]
+    },
+    {
+      "id": "quiz-ch2",
+      "titre": "Quiz — Chapitre 2 : Opérations",
+      "chapitre": "ch2-operations",
+      "description": "Priorités de calcul, signes, puissances et proportionnalité.",
+      "questions": [
+        {
+          "q": "Calculer $8 + 4 \\times 3$.",
+          "options": ["$36$", "$20$", "$24$", "$14$"],
+          "reponse": 1,
+          "explication": "La multiplication passe avant l'addition : $4 \\times 3 = 12$, puis $8 + 12 = 20$."
+        },
+        {
+          "q": "Calculer $(8 + 4) \\times 3$.",
+          "options": ["$20$", "$24$", "$36$", "$12$"],
+          "reponse": 2,
+          "explication": "Les parenthèses passent en premier : $8 + 4 = 12$, puis $12 \\times 3 = 36$."
+        },
+        {
+          "q": "Calculer $48 \\div 6 \\times 2$.",
+          "options": ["$4$", "$8$", "$16$", "$48$"],
+          "reponse": 2,
+          "explication": "Diviser et multiplier ont la même priorité : on calcule de gauche à droite, $48 \\div 6 = 8$, puis $8 \\times 2 = 16$."
+        },
+        {
+          "q": "Calculer $100 - 36 \\div 4$.",
+          "options": ["$16$", "$16{,}5$", "$91$", "$64$"],
+          "reponse": 2,
+          "explication": "La division passe en premier : $36 \\div 4 = 9$, puis $100 - 9 = 91$."
+        },
+        {
+          "q": "Que vaut $(-3) \\times (-4)$ ?",
+          "options": ["$-12$", "$-7$", "$+7$", "$+12$"],
+          "reponse": 3,
+          "explication": "Deux facteurs négatifs donnent un produit positif : $3 \\times 4 = 12$, soit $+12$."
+        }
+      ]
+    },
+    {
+      "id": "quiz-ch3",
+      "titre": "Quiz — Chapitre 3 : Algèbre",
+      "chapitre": "ch3-algebre",
+      "description": "Expressions littérales, équations simples et calcul avec une inconnue.",
+      "questions": [
+        {
+          "q": "Résoudre $x + 7 = 12$.",
+          "options": ["$x = 5$", "$x = 19$", "$x = 7$", "$x = 4$"],
+          "reponse": 0,
+          "explication": "On soustrait $7$ des deux côtés : $x = 12 - 7 = 5$."
+        },
+        {
+          "q": "Résoudre $3x = 18$.",
+          "options": ["$x = 6$", "$x = 15$", "$x = 21$", "$x = 54$"],
+          "reponse": 0,
+          "explication": "On divise les deux côtés par $3$ : $x = 18 \\div 3 = 6$."
+        },
+        {
+          "q": "Simplifier $2x + 3x$.",
+          "options": ["$5x$", "$6x$", "$5$", "$x$"],
+          "reponse": 0,
+          "explication": "On regroupe les termes semblables : $(2 + 3)x = 5x$."
+        },
+        {
+          "q": "Que vaut $3x - 5$ pour $x = 4$ ?",
+          "options": ["$17$", "$7$", "$12$", "$-1$"],
+          "reponse": 1,
+          "explication": "On remplace $x$ par $4$ : $3 \\times 4 - 5 = 12 - 5 = 7$."
+        },
+        {
+          "q": "Que vaut $x^2 + 3$ pour $x = -2$ ?",
+          "options": ["$1$", "$7$", "$-1$", "$5$"],
+          "reponse": 1,
+          "explication": "$(-2)^2 = 4$ (le carré d'un négatif est positif), puis $4 + 3 = 7$."
+        }
+      ]
+    },
+    {
+      "id": "quiz-ch4",
+      "titre": "Quiz — Chapitre 4 : Géométrie",
+      "chapitre": "ch4-geometrie",
+      "description": "Triangles, quadrilatères, cercle et symétrie.",
+      "questions": [
+        {
+          "q": "La somme des angles d'un triangle vaut :",
+          "options": ["$90°$", "$180°$", "$270°$", "$360°$"],
+          "reponse": 1,
+          "explication": "Tout triangle a la somme de ses trois angles égale à $180°$."
+        },
+        {
+          "q": "Chaque angle d'un triangle équilatéral vaut :",
+          "options": ["$30°$", "$60°$", "$90°$", "$120°$"],
+          "reponse": 1,
+          "explication": "$180° \\div 3 = 60°$ : les trois angles sont égaux."
+        },
+        {
+          "q": "Aire d'un disque de rayon $7\\ \\text{cm}$ (avec $\\pi \\approx 3{,}14$) :",
+          "options": ["$43{,}96\\ \\text{cm}^2$", "$153{,}86\\ \\text{cm}^2$", "$21{,}98\\ \\text{cm}^2$", "$109{,}9\\ \\text{cm}^2$"],
+          "reponse": 1,
+          "explication": "$A = \\pi r^2 = 3{,}14 \\times 49 \\approx 153{,}9\\ \\text{cm}^2$."
+        },
+        {
+          "q": "Dans un parallélogramme, les côtés opposés :",
+          "options": ["sont perpendiculaires", "sont de longueurs différentes", "ont la même longueur", "se coupent à 45°"],
+          "reponse": 2,
+          "explication": "Propriété du parallélogramme : les côtés opposés ont la même longueur et sont parallèles."
+        },
+        {
+          "q": "L'image d'un point par une droite :",
+          "options": [
+            "est toujours sur la droite",
+            "est à la même distance de la droite que le point de départ",
+            "est deux fois plus loin",
+            "n'existe pas si le point est extérieur"
+          ],
+          "reponse": 1,
+          "explication": "La droite d'axe est la médiatrice du segment [MM'] : $MM'$ est perpendiculaire à l'axe et les deux distances sont égales."
+        }
+      ]
+    },
+    {
+      "id": "quiz-ch5",
+      "titre": "Quiz — Chapitre 5 : Mesure",
+      "chapitre": "ch5-mesure",
+      "description": "Périmètres, aires, volumes et proportionnalité.",
+      "questions": [
+        {
+          "q": "Périmètre d'un rectangle $8\\ \\text{cm} \\times 5\\ \\text{cm}$ :",
+          "options": ["$13\\ \\text{cm}$", "$26\\ \\text{cm}$", "$40\\ \\text{cm}$", "$48\\ \\text{cm}$"],
+          "reponse": 1,
+          "explication": "$P = 2 \\times (8 + 5) = 26\\ \\text{cm}$ (l'aire, elle, vaut $40\\ \\text{cm}^2$)."
+        },
+        {
+          "q": "Aire d'un rectangle $8\\ \\text{cm} \\times 5\\ \\text{cm}$ :",
+          "options": ["$26\\ \\text{cm}^2$", "$13\\ \\text{cm}^2$", "$40\\ \\text{cm}^2$", "$48\\ \\text{cm}^2$"],
+          "reponse": 2,
+          "explication": "$A = 8 \\times 5 = 40\\ \\text{cm}^2$."
+        },
+        {
+          "q": "Volume d'un cube de côté $3\\ \\text{cm}$ :",
+          "options": ["$9\\ \\text{cm}^3$", "$18\\ \\text{cm}^3$", "$27\\ \\text{cm}^3$", "$81\\ \\text{cm}^3$"],
+          "reponse": 2,
+          "explication": "$V = c^3 = 3 \\times 3 \\times 3 = 27\\ \\text{cm}^3$."
+        },
+        {
+          "q": "Convertir $2500\\ \\text{m}$ en kilomètres :",
+          "options": ["$2{,}5\\ \\text{km}$", "$25\\ \\text{km}$", "$0{,}25\\ \\text{km}$", "$250\\ \\text{km}$"],
+          "reponse": 0,
+          "explication": "$1\\ \\text{km} = 1000\\ \\text{m}$, donc $2500 \\div 1000 = 2{,}5\\ \\text{km}$."
+        },
+        {
+          "q": "Si $3\\ \\text{kg}$ coûtent $12\\ €$, combien coûtent $5\\ \\text{kg}$ ?",
+          "options": ["$15\\ €$", "$17\\ €$", "$20\\ €$", "$24\\ €$"],
+          "reponse": 2,
+          "explication": "Unité : $12 \\div 3 = 4\\ €$ le kilo, puis $5 \\times 4 = 20\\ €$."
+        }
+      ]
+    },
+    {
+      "id": "quiz-ch6",
+      "titre": "Quiz — Chapitre 6 : Données",
+      "chapitre": "ch6-donnees",
+      "description": "Moyenne, médiane, pourcentages et probabilités.",
+      "questions": [
+        {
+          "q": "Moyenne des notes $4$, $6$, $8$, $10$ :",
+          "options": ["$6$", "$7$", "$8$", "$7{,}5$"],
+          "reponse": 1,
+          "explication": "$(4 + 6 + 8 + 10) \\div 4 = 28 \\div 4 = 7$."
+        },
+        {
+          "q": "Que vaut $20\\ \\%$ de $150$ ?",
+          "options": ["$15$", "$20$", "$30$", "$45$"],
+          "reponse": 2,
+          "explication": "$20\\ \\% = \\dfrac{20}{100} = \\dfrac{1}{5}$, et $150 \\div 5 = 30$."
+        },
+        {
+          "q": "On lance un dé équilibré : probabilité d'obtenir un nombre pair :",
+          "options": ["$\\dfrac{1}{6}$", "$\\dfrac{1}{3}$", "$\\dfrac{1}{2}$", "$\\dfrac{2}{3}$"],
+          "reponse": 2,
+          "explication": "3 pairs sur 6 résultats possibles : $\\dfrac{3}{6} = \\dfrac{1}{2}$."
+        },
+        {
+          "q": "Dans une classe de $20$ élèves, $8$ lisent chaque jour. Quelle fraction d'élèves ?",
+          "options": ["$\\dfrac{8}{20}$", "$\\dfrac{12}{20}$", "$\\dfrac{8}{10}$", "$\\dfrac{20}{8}$"],
+          "reponse": 0,
+          "explication": "La fraction est $\\dfrac{8}{20}$ (elle se simplifie en $\\dfrac{2}{5}$, soit $40\\ \\%$)."
+        },
+        {
+          "q": "Médiane de $2$, $4$, $6$, $8$, $10$ :",
+          "options": ["$4$", "$5$", "$6$", "$8$"],
+          "reponse": 2,
+          "explication": "Les valeurs sont déjà rangées et il y en a $5$ : la médiane est la valeur centrale, $6$."
+        }
+      ]
+    }
+  ]
+}

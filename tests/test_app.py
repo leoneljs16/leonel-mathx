@@ -196,7 +196,7 @@ def test_espaces_et_login():
     routeur = app.build()
     app.naviguer("espace_eleve")
     ecran = routeur.get_screen("espace_eleve")
-    assert len(_cartes(ecran)) == 3
+    assert len(_cartes(ecran)) == 5, [c.titre for c in _cartes(ecran)]
 
     auth_service.reinitialiser()
     app.naviguer("espace_enseignant")

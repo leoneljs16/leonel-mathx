@@ -44,6 +44,10 @@ class EspaceEleveScreen(EcranBase):
                  "objectifs"),
                 ("∑", "Mes cours", "Les 6 chapitres du programme",
                  "chapitres"),
+                ("✎", "M'exercer", "Exercices corrigés, auto-évaluation",
+                 "pratique"),
+                ("?", "Quiz notés", "Questions à choix, note sur 20",
+                 "quiz"),
                 ("★", "Ma progression", "Points, badges et statistiques",
                  "progression"),
             ))

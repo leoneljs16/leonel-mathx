@@ -118,28 +118,34 @@ Le composant `FigureView` gère le zoom et le mode sombre.
 
 ---
 
-## 6. Quiz — `content/quiz/*.json`
+## 6. Quiz — `content/quiz.json`
 
 ```jsonc
 {
-  "id": "quiz-ch1",
-  "titre": "Quiz — Nombres",
-  "chapitre": "ch1-nombres",
-  "temps_secondes": 300,               // null = non chronométré
-  "questions": [
+  "quiz": [
     {
-      "type": "qcm",                   // qcm | vrai_faux | saisi | associer
-      "enonce": "Quel est le PPCM de 4 et 6 ?",
-      "options": ["6", "12", "24", "18"],
-      "reponse": 1,
-      "explication": "Multiples communs : 12, 24…"
+      "id": "quiz-ch1",                    // unique, lié au chapitre
+      "titre": "Quiz — Chapitre 1 : Nombres",
+      "chapitre": "ch1-nombres",           // doit exister dans chapitres/
+      "description": "Entiers relatifs, puissances…",
+      "questions": [
+        {
+          "q": "Calculer $(-7) + (+12)$.",   // énoncé (math $…$)
+          "options": ["$-19$", "$+5$", "$-5$", "$+19$"],
+          "reponse": 1,                       // index de la bonne option
+          "explication": "Signes différents…"
+        }
+      ]
     }
   ]
 }
 ```
 
-> Les quiz sont des **extensions pédagogiques** (le support n'en contient pas) :
-> ils s'appuient uniquement sur les définitions et propriétés du cours.
+> 6 quiz (un par chapitre) × 5 questions — **extensions pédagogiques**
+> (le support n'en contient pas) : elles s'appuient uniquement sur les
+> définitions et propriétés du cours. Même schéma que
+> `site/data/quiz.json` (monorepo) : la notation se fait sur 20, le record
+> et les points sont gérés par `services/quiz_service.py`.
 
 ---
 
