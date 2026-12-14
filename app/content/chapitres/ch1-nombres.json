@@ -380,7 +380,7 @@
               "enumere": true,
               "items": [
                 "On écrit le nombre sans virgule au numérateur.",
-                "On compte le nombre de chiffres après la virgule. Le dénominateur est 10, 100, 1\\,000... selon ce nombre de chiffres."
+                "On compte le nombre de chiffres après la virgule. Le dénominateur est 10, 100, $1\\,000$... selon ce nombre de chiffres."
               ]
             }
           ]

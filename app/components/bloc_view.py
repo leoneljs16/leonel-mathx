@@ -17,9 +17,9 @@ from kivy.uix.scrollview import ScrollView
 from kivy.utils import get_color_from_hex
 
 from app.components.figure_view import FigureView
-from app.components.texte import TextePedago, para
+from app.components.math_label import MathLabel, etiquette
+from app.components.texte import TextePedago
 from app.core.theme import BOX_COULEURS, BOX_TITRES
-from app.math_renderer.native import convertir
 
 BOITES = {
     "definition", "propriete", "methode", "exemple",
@@ -38,13 +38,14 @@ def construire(blocs):
     for bloc in blocs:
         type_ = bloc.get("type")
         if type_ == "paragraphe":
-            widgets.append(para(bloc.get("texte", "")))
+            widgets.append(etiquette(bloc.get("texte", "")))
         elif type_ == "liste":
             widgets.append(_liste(bloc))
         elif type_ == "math":
             widgets.append(
-                TextePedago(
-                    convertir(bloc.get("latex", "")),
+                MathLabel(
+                    bloc.get("latex", ""),
+                    display=True,
                     aligne="center",
                     taille=17,
                 )
@@ -56,12 +57,12 @@ def construire(blocs):
             widgets.append(_figure(bloc))
         elif type_ == "note":
             widgets.append(
-                TextePedago(bloc.get("texte", ""), italique=True, taille=13)
+                etiquette(bloc.get("texte", ""), italique=True, taille=13)
             )
         elif type_ in BOITES:
             widgets.append(_boite(bloc))
         elif "texte" in bloc:
-            widgets.append(para(bloc["texte"]))
+            widgets.append(etiquette(bloc["texte"]))
     return widgets
 
 
@@ -85,7 +86,7 @@ def _liste(bloc):
     for i, item in enumerate(bloc.get("items", []), start=1):
         texte = item.get("texte", "") if isinstance(item, dict) else str(item)
         prefixe = f"{i}. " if enumere else "• "
-        boite.add_widget(para(prefixe + texte))
+        boite.add_widget(etiquette(prefixe + texte))
     return boite
 
 
@@ -150,9 +151,11 @@ def _figure(bloc):
     boite.add_widget(FigureView(donnees))
     if bloc.get("legende"):
         boite.add_widget(
-            TextePedago(
+            etiquette(
                 "Fig. — " + bloc["legende"],
-                taille=12, italique=True, aligne="center",
+                taille=12,
+                italique=True,
+                aligne="center",
             )
         )
     return boite
@@ -228,11 +231,11 @@ def _ligne(valeurs, premiere=False, fond=(1, 1, 1, 1)):
     rang.bind(children=_maj_hauteur)
 
     for valeur in valeurs:
-        cellule = TextePedago(
+        cellule = etiquette(
             str(valeur),
             taille=12.5,
             gras=premiere,
-            couleur_speciale=_BLANC if premiere else _PAPIER,
+            couleur=_BLANC if premiere else _PAPIER,
         )
         cellule.bind(height=_maj_hauteur)
         rang.add_widget(cellule)

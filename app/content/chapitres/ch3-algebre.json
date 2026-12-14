@@ -21,7 +21,7 @@
           "type": "activite",
           "titre": "Situation de départ",
           "corps": [
-            { "type": "paragraphe", "texte": "Au marché, 1 kg de bananes coûte 2\\,400 Ar." },
+            { "type": "paragraphe", "texte": "Au marché, 1 kg de bananes coûte $2\\,400$ Ar." },
             {
               "type": "liste",
               "enumere": false,
@@ -31,7 +31,7 @@
                 "Si j'achète 3 kg, je paie :"
               ]
             },
-            { "type": "paragraphe", "texte": "**Observation :** Le prix est toujours obtenu en multipliant le nombre de kilos par 2\\,400." }
+            { "type": "paragraphe", "texte": "**Observation :** Le prix est toujours obtenu en multipliant le nombre de kilos par $2\\,400$." }
           ]
         },
         {
@@ -72,11 +72,11 @@
           "type": "exemple",
           "titre": "Exemple",
           "corps": [
-            { "type": "paragraphe", "texte": "**Exemple :** Un kilo de bananes coûte 2\\,400 Ar." },
+            { "type": "paragraphe", "texte": "**Exemple :** Un kilo de bananes coûte $2\\,400$ Ar." },
             {
               "type": "tableau",
               "entetes": ["Masse (kg)", "1", "2", "3", "4"],
-              "lignes": [["Prix (Ar)", "2\\,400", "4\\,800", "7\\,200", "9\\,600"]]
+              "lignes": [["Prix (Ar)", "$2\\,400$", "$4\\,800$", "$7\\,200$", "$9\\,600$"]]
             },
             { "type": "math", "latex": "a = \\dfrac{2\\,400}{1} = 2\\,400", "bloc": true }
           ]

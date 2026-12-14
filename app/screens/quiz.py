@@ -7,6 +7,7 @@ from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
 
 from app.components.carte import Carte
+from app.components.math_label import etiquette
 from app.components.texte import TextePedago, mise_en_forme
 from app.screens.base import BoutonLarge, EcranBase
 from app.services import quiz_service
@@ -117,7 +118,7 @@ class QuizJeuScreen(EcranBase):
                 taille=13,
             )
         )
-        self.ajouter(TextePedago(question["q"], taille=16))
+        self.ajouter(etiquette(question["q"], taille=16))
 
         self._options = []
         for choix, texte in enumerate(question["options"]):
@@ -148,7 +149,7 @@ class QuizJeuScreen(EcranBase):
                 bouton.etat = "neutre"
 
         self.ajouter(
-            TextePedago(
+            etiquette(
                 question["explication"], taille=13, italique=True
             )
         )

@@ -58,7 +58,7 @@
           "type": "propriete",
           "titre": "Nombres décimaux",
           "corps": [
-            { "type": "paragraphe", "texte": "Multiplier un nombre décimal par 10, 100 ou 1\\,000 revient à **déplacer la virgule** respectivement de 1, 2 ou 3 rangs vers la **droite**. On complète par des zéros si nécessaire." }
+            { "type": "paragraphe", "texte": "Multiplier un nombre décimal par 10, 100 ou $1\\,000$ revient à **déplacer la virgule** respectivement de 1, 2 ou 3 rangs vers la **droite**. On complète par des zéros si nécessaire." }
           ]
         },
         {
@@ -81,7 +81,7 @@
           "type": "propriete",
           "titre": "Nombres entiers",
           "corps": [
-            { "type": "paragraphe", "texte": "Multiplier un nombre entier par 10, 100 ou 1\\,000 revient à ajouter respectivement 1, 2 ou 3 zéros à droite." }
+            { "type": "paragraphe", "texte": "Multiplier un nombre entier par 10, 100 ou $1\\,000$ revient à ajouter respectivement 1, 2 ou 3 zéros à droite." }
           ]
         },
         {
@@ -109,7 +109,7 @@
           "type": "propriete",
           "titre": "Déplacement de la virgule",
           "corps": [
-            { "type": "paragraphe", "texte": "Diviser un nombre par 10, 100 ou 1\\,000 revient à **déplacer la virgule** respectivement de 1, 2 ou 3 rangs vers la **gauche**. On complète par des zéros si nécessaire." }
+            { "type": "paragraphe", "texte": "Diviser un nombre par 10, 100 ou $1\\,000$ revient à **déplacer la virgule** respectivement de 1, 2 ou 3 rangs vers la **gauche**. On complète par des zéros si nécessaire." }
           ]
         },
         {

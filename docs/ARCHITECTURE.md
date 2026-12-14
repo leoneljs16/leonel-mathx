@@ -96,7 +96,19 @@ Le dossier `site/` (GitHub Pages existant) est conservé : monorepo, workflows s
 - Le **contenu d'une leçon** est rendu bloc par bloc : les paragraphes avec
   formules inline passent par `MathLabel`, les formules de bloc par un
   `MathLabel` en mode display.
-- Zoom natif du WebView (`setSupportZoom`) pour les petites formules.
+- Zoom : la fenêtre WebView est ajoutée avec `FLAG_NOT_TOUCHABLE` (les
+  touches traversent jusqu'au `ScrollView` Kivy) ; le zoom tactile est donc
+  désactivé, les formules étant dimensionnées en CSS px proportionnels à la
+  largeur du widget (viewport recalé à chaque largeur).
+
+**Implémenté (Phase 5)** : `app/math_renderer/katex_html.py` (segments,
+échappement, documents autonomes + cache), `app/math_renderer/webview_android.py`
+(hôte `WindowManager`/`evaluateJavascript`, repli par exceptions),
+`app/components/math_label.py` (`MathLabel` + `etiquette`). Branchement :
+`bloc_view` (paragraphes, listes, cellules, blocs `math`) et écran quiz.
+Validations : les **420 formules uniques du support** sont rendues par le
+vrai KaTeX (`node`) sans erreur, chaque formule génère son document HTML,
+et aucun repli n'affiche de LaTeX brut — `tests/test_phase5.py`.
 
 ### 3.2 Cas d'usage couverts (tests de non‑régression)
 
@@ -111,7 +123,7 @@ Le dossier `site/` (GitHub Pages existant) est conservé : monorepo, workflows s
 | WebView indisponible / plantage | Repli texte lisible + journalisation ; jamais de code LaTeX brut « tel quel » affiché comme s'il était rendu |
 | Formule inline au milieu d'un paragraphe | découpage du texte en segments texte/formule, disposition verticale alignée |
 | Hauteur WebView mal calculée | rendu puis mesure `evaluateJavascript` → `document.body.scrollHeight`, avec marge |
-| Polices lourdes | seules les polices KaTeX nécessaires (Main, Math-Italic, Size1‑2) embarquées (~150 Ko) |
+| Polices lourdes | polices KaTeX woff2 seules (20 fichiers, ≈ 300 Ko — woff/ttf exclus) embarquées |
 | Performance sur appareil modeste | cache des fragments HTML, WebView unique réutilisé par écran si nécessaire |
 
 ---

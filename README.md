@@ -24,7 +24,7 @@ Plateforme de mathématiques **Léonel MathX** — deux projets dans un même d�
 | 2 | Identité visuelle, thème clair/sombre, navigation, accueil, chapitres/leçons, progression, objectifs, espaces + login enseignant | ✅ fait |
 | 3 | Espace enseignant : banque d'exercices filtrable, préparation de séance + export PDF, calculatrice | ✅ fait |
 | 4 | Espace élève complet : exercices auto-évalués, quiz notés sur 20, points et badges | ✅ fait |
-| 5 | Moteur de rendu mathématique (KaTeX hors ligne) | ⬜ |
+| 5 | Moteur de rendu mathématique (KaTeX hors ligne) | ✅ fait |
 | 6 | Atelier de géométrie dynamique | ⬜ |
 | 7 | Quiz et jeux | ⬜ |
 | 8 | Données SQLite et mode hors ligne | ⬜ |
@@ -63,16 +63,21 @@ app/content/
   l'équipe pédagogique et sont marqués `origine: "corige-application"`.
 - Validation : `python3 tests/test_content.py` (ou `python3 tests/run_tests.py`).
 
-## A.3. Interface et navigation (Phases 2 et 3)
+## A.3. Interface et navigation (Phases 2 à 5)
 
 ```
 main.py                     ← MathEduX6eApp : routeur + thème + préférences
+assets/
+└── www/                    ← KaTeX hors ligne : katex.min.js/.css + polices
 app/
 ├── core/                   ← config, thème clair/sombre, routeur (historique)
 ├── components/             ← barre, cartes, logo, blocs pédagogiques, figures
 │   ├── texte.py            ← markdown **gras** + math $…$ → markup Kivy
+│   ├── math_label.py       ← formule $…$ → WebView KaTeX (repli lisible)
 │   ├── bloc_view.py        ← paragraphes, listes, tableaux, boîtes colorées
 │   └── figure_view.py      ← rendu canvas des 7 figures JSON
+├── math_renderer/          ← moteur math : convertisseur natif (repli),
+│                             génération HTML KaTeX, hôte WebView Android
 ├── screens/                ← accueil, chapitres/leçons, progression,
 │                             objectifs, espaces (login local),
 │                             banque + détail d'exercice, préparation de
@@ -104,10 +109,14 @@ app/
   immédiate avec explication, note sur 20, record et points en base.
 - **Points & badges** : 34 points de barèmes + 30 points de quiz = 64
   points, 5 paliers de badges tous atteignables.
-- **Rendu des formules** : convertisseur LaTeX → unicode natif (repli de KaTeX,
-  Phase 5), testé par `tests/test_math_native.py`.
+- **Rendu des formules** : **KaTeX embarqué hors ligne** (`assets/www/` :
+  js + css + polices woff2, aucun CDN) via `MathLabel` — WebView sur
+  Android, repli texte lisible ailleurs. Les **420 formules du support**
+  sont validées par le rendu réel KaTeX (`node`) et la génération HTML ;
+  le convertisseur natif de repli reste testé par
+  `tests/test_math_native.py`.
 - **Tests** : `python3 tests/run_tests.py` (contenus, spec, convertisseur,
-  interface, Phases 3 et 4 — 63 tests, sans appareil Android).
+  interface, Phases 3, 4 et 5 — 77 tests, sans appareil Android).
 
 ## A.4. Compiler l'APK (100 % cloud)
 
