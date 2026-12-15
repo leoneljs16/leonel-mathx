@@ -210,6 +210,15 @@ Push/PR → syntaxe Python, tests unitaires (navigation, contenu JSON,
 moteur math, base SQLite, moteur géométrique), validation des JSON de
 contenu et des workflows.
 
+**Implémenté (Phase 9)** : `.github/workflows/tests.yml`, déclencheurs
+`push`/`pull_request` (chemins `main.py`, `app/**`, `tests/**`,
+`buildozer.spec`, `requirements.txt`, le workflow) + `workflow_dispatch`,
+`concurrency` annulant les runs obsolètes. Étapes : `compileall` sur
+`main.py app tests`, validation des 20 JSON de contenu et de tous les
+workflows YAML (`yaml.safe_load`, `jobs` non vides), puis
+`xvfb-run -a python tests/run_tests.py` (job `checks` de `build-apk.yml`
+reste le gate du build long).
+
 ### 6.2 `build-android.yml` (évolution du `build-apk.yml` existant)
 Le workflow actuel est **éprouvé** (patchs buildozer/p4a, cache SDK/NDK,
 vérification des ABIs) : on le généralise plutôt que de le réécrire.
@@ -359,3 +368,44 @@ commit clair. **Aucun bouton fictif, aucune page vide.**
 - Tests : `tests/test_phase8.py` (7 tests) — critère **test hors ligne
   concluant** + cycle complet des sauvegardes (insert, mise à jour,
   chargement, suppression, état vide de l'écran).
+
+---
+
+## 12. Tests élargis et optimisation (Phase 9)
+
+**Implémenté** :
+
+- **`tests.yml` vert** (critère de phase) — voir §6.1 : CI légère
+  dédiée, sans build Android, sur les chemins applicatifs.
+
+- **Suite élargie** — `tests/test_phase9.py` (7 tests, **129 au total**) :
+  - `test_sources_compilent` : `compile()` sur tous les `.py` de
+    `main.py`, `app/` et `tests/` (syntaxe globale, hors CI) ;
+  - `test_json_contenu_valides` : les **20 JSON** de `app/content/`
+    se chargent et leurs décomptes tiennent (6 chapitres, 6 quiz,
+    4 jeux, 7 figures, banque et intro non vides) ;
+  - `test_workflows_yaml_valides` : tous les `.github/workflows/*.yml`
+    se parsent, ont des `jobs` non vides, des noms uniques, et
+    **`tests.yml` existe** ;
+  - `test_petites_et_grandes_fenetres` : les **18 écrans** sont
+    construits et `do_layout` + `ScrollView.update_from_scroll`
+    calculés en **320×568** puis **1280×800** — aucune taille NaN ou
+    négative, boutons/cartes avec dimensions finies, ScrollView
+    principal exploitable, atelier avec vue ≥ `dp(300)` et barre
+    d'outils horizontale à `dp(50)`, chronos arrêtés en fin de parcours ;
+  - `test_perf_constructions_et_jeux` : budgets de non-régression
+    (< 5 s) pour 200 médiatrices avec déplacement/solveur et
+    100 générations de jeux ;
+  - `test_perf_repli_toutes_formules` : toutes les formules `$…$`
+    des contenus (≥ 300) passées par le repli natif en < 5 s ;
+  - `test_polices_katex_coherentes` : les **20 références** du CSS
+    KaTeX et les **20 fichiers woff2** de `assets/www/fonts/` coïncident
+    exactement (ni fichier orphelin, ni référence cassée) et aucune
+    police externe n'est référencée par le code.
+
+- **Budgets larges volontaires** : ces mesures détectent les
+  régressions (boucle exponentielle, refonte coûteuse), pas un bench
+  de performance fine.
+
+- Tests : `python3 tests/run_tests.py` → **129 tests** ; smoke local
+  `timeout 15 python3 main.py` (exit 124, sans traceback).

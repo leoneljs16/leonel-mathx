@@ -28,7 +28,7 @@ Plateforme de mathématiques **Léonel MathX** — deux projets dans un même d�
 | 6 | Atelier de géométrie dynamique | ✅ fait |
 | 7 | Quiz chronométrés et 4 jeux interactifs | ✅ fait |
 | 8 | Données SQLite et mode hors ligne | ✅ fait |
-| 9 | Tests et optimisation | ⬜ |
+| 9 | Tests et optimisation (CI `tests.yml`, tailles d'écran, perf, polices) | ✅ fait |
 | 10 | GitHub Actions debug/release et APK | ⬜ |
 
 Documentation de référence :
@@ -155,11 +155,21 @@ app/
   le convertisseur natif de repli reste testé par
   `tests/test_math_native.py`.
 - **Tests** : `python3 tests/run_tests.py` (contenus, spec, convertisseur,
-  interface, Phases 3 à 8 — 122 tests, sans appareil Android).
+  interface, Phases 3 à 9 — 129 tests, sans appareil Android).
 
-## A.4. Compiler l'APK (100 % cloud)
+## A.4. CI et compilation de l'APK (100 % cloud)
 
-Workflow `.github/workflows/build-apk.yml` (déjà fonctionnel et éprouvé) :
+Deux workflows, tous déclenchés sans outil Android local :
+
+**`.github/workflows/tests.yml`** (CI légère, Phase 9) — critère
+**`tests.yml` vert** : à chaque *push*/*PR* touchant `main.py`, `app/`,
+`tests/`, `buildozer.spec`, `requirements.txt` ou le workflow lui-même :
+
+1. syntaxe Python de `main.py`, `app/` et `tests/` (`compileall`) ;
+2. validation des **20 JSON de contenu** et des **workflows YAML** ;
+3. suite complète sous `xvfb-run` (129 tests).
+
+**`.github/workflows/build-apk.yml`** (déjà fonctionnel et éprouvé) :
 
 1. **Automatique** : tout *push* modifiant `main.py`, `buildozer.spec`,
    `requirements.txt` ou `tests/` déclenche le build (job `checks` puis `build`).
@@ -194,6 +204,7 @@ cours, exercices corrigés, ressources et quiz interactifs, du collège à la te
 ├── README.md                 ← ce fichier
 ├── .github/
 │   └── workflows/
+│       ├── tests.yml         ← CI légère : syntaxe, JSON, workflows, suite de 129 tests (Phase 9)
 │       ├── deploy-pages.yml  ← publie le site sur GitHub Pages à chaque push sur main
 │       └── build-apk.yml     ← (optionnel) build Android de l'application associée
 ├── site/                     ← LE SITE GITHUB PAGES (racine publiée)

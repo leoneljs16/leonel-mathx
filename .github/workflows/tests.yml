@@ -1,0 +1,91 @@
+name: Tests
+
+# CI legere (Phase 9) : syntaxe Python, validation des JSON de contenu
+# et des workflows, puis suite complete de tests — sans build Android.
+# Le job « checks » de build-apk.yml reste le gate precedent du build long.
+on:
+  push:
+    paths:
+      - main.py
+      - app/**
+      - tests/**
+      - requirements.txt
+      - buildozer.spec
+      - .github/workflows/tests.yml
+  pull_request:
+    paths:
+      - main.py
+      - app/**
+      - tests/**
+      - requirements.txt
+      - buildozer.spec
+      - .github/workflows/tests.yml
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Syntaxe, contenus et suite complete
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dependances systeme
+        run: |
+          set -e
+          sudo apt-get update
+          sudo apt-get install -y \
+            xvfb xauth libgl1 libglx-mesa0 libgl1-mesa-dri libgles2 libglu1-mesa
+
+      - name: Installer les dependances Python
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install pyyaml
+
+      - name: Verifier la syntaxe Python (main + app + tests)
+        run: python -m compileall -q main.py app tests
+
+      - name: Valider les JSON de contenu
+        run: |
+          python - <<'PY'
+          import glob
+          import json
+
+          fichiers = sorted(glob.glob("app/content/**/*.json", recursive=True))
+          assert len(fichiers) == 20, fichiers
+          for chemin in fichiers:
+              with open(chemin, encoding="utf-8") as flux:
+                  json.load(flux)
+              print("OK", chemin)
+          PY
+
+      - name: Valider les workflows YAML
+        run: |
+          python - <<'PY'
+          import glob
+
+          import yaml
+
+          fichiers = sorted(glob.glob(".github/workflows/*.yml"))
+          assert fichiers, "aucun workflow trouve"
+          for chemin in fichiers:
+              with open(chemin, encoding="utf-8") as flux:
+                  donnees = yaml.safe_load(flux)
+              assert isinstance(donnees, dict), chemin
+              assert "jobs" in donnees and donnees["jobs"], chemin
+              print("OK", chemin, "—", list(donnees["jobs"]))
+          PY
+
+      - name: Executer la suite complete de tests
+        run: xvfb-run -a python tests/run_tests.py
