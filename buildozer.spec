@@ -6,7 +6,7 @@ package.domain = org.leonelmathx
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,ttf,json,js,css,woff2
 source.exclude_dirs = .git,.github,apk,docs,site,T6,tests,__pycache__
-source.exclude_files = TestKivy.apk,requirements.txt
+source.exclude_files = TestKivy.apk,mathedux-debug.apk,mathedux-release.apk,release.keystore,requirements.txt
 
 version = 0.2.0
 version.code = 2

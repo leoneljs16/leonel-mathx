@@ -1,8 +1,10 @@
 name: Build Android APK
 
-# Declenchement restreint : seuls les fichiers de l'application Android
-# (et non le site GitHub Pages) lancent ce build long.
-# Pour tester une modification du workflow lui-même : workflow_dispatch.
+# Phase 10 : debug (push/PR sur les fichiers de l'app), release a la
+# demande (workflow_dispatch, choix mode) ou automatique quand une
+# Release GitHub est publiee (tag v*). L'APK est toujours verifie
+# (presence, ABIs, archive, signature en mode release) avant artefact
+# / attachement a la Release : jamais de "build reussi" sans APK reel.
 on:
   push:
     paths:
@@ -19,13 +21,27 @@ on:
       - requirements.txt
       - tests/**
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Type d'APK a produire"
+        type: choice
+        options:
+          - debug
+          - release
+        default: debug
+  release:
+    types: [published]
 
 concurrency:
-  group: build-apk-${{ github.ref }}
+  group: build-android-${{ github.ref }}
   cancel-in-progress: true
+
+permissions:
+  contents: write
 
 env:
   PYTHONFORANDROID_PREREQUISITES_INSTALL_INTERACTIVE: "0"
+  MODE: ${{ github.event_name == 'release' && 'release' || github.event.inputs.mode || 'debug' }}
 
 jobs:
   checks:
@@ -108,7 +124,7 @@ jobs:
         run: xvfb-run -a python tests/run_tests.py
 
   build:
-    name: Build TestKivy.apk
+    name: Build APK (${{ github.event_name == 'release' && 'release' || github.event.inputs.mode || 'debug' }})
     needs: checks
     runs-on: ubuntu-24.04
     timeout-minutes: 180
@@ -270,8 +286,42 @@ jobs:
           restore-keys: |
             android-sdk-ndk-${{ runner.os }}-
 
-      - name: Compiler l'APK debug (Buildozer + python-for-android)
-        run: buildozer -v android debug
+      - name: Preparer la signature (mode release)
+        if: env.MODE == 'release'
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -n "${ANDROID_KEYSTORE_B64:-}" ]; then
+            printf '%s' "$ANDROID_KEYSTORE_B64" | base64 -d > release.keystore
+            echo "keystore fourni par le secret ANDROID_KEYSTORE_B64"
+          else
+            keytool -genkeypair -keystore release.keystore -alias mathedux \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass mathedux -keypass mathedux \
+              -dname "CN=MATH-EduX6e, O=leonel-mathx, C=FR"
+            echo "AVERTISSEMENT : secret absent — keystore de test genere"
+            echo "(Release de demonstration, pas une release de production)"
+          fi
+          python3 - <<'PY'
+          import pathlib
+
+          chemin = pathlib.Path("buildozer.spec")
+          source = chemin.read_text()
+          cles = (
+              "android.keystore = release.keystore\n"
+              "android.keystore_alias = mathedux\n"
+              "android.keystore_pass = mathedux\n"
+          )
+          if "android.keystore" not in source:
+              source = source.replace("[app]\n", "[app]\n" + cles, 1)
+          source = source.replace("android.debug = 1", "android.debug = 0")
+          chemin.write_text(source)
+          print("spec configure pour le release signe")
+          PY
+
+      - name: Compiler l'APK (Buildozer + python-for-android)
+        run: buildozer -v android "$MODE"
 
       - name: Renommer et verifier l'APK
         run: |
@@ -285,28 +335,53 @@ jobs:
             exit 1
           fi
 
-          cp "$APK" TestKivy.apk
+          cp "$APK" "mathedux-${MODE}.apk"
           echo "== APK genere =="
-          ls -la TestKivy.apk
-          file TestKivy.apk
-          unzip -t TestKivy.apk > /dev/null && echo "Archive APK valide (unzip -t OK)"
+          ls -la "mathedux-${MODE}.apk"
+          file "mathedux-${MODE}.apk"
+          unzip -t "mathedux-${MODE}.apk" > /dev/null && echo "Archive APK valide (unzip -t OK)"
 
           echo "== ABIs presents dans l'APK =="
-          unzip -l TestKivy.apk | awk '{print $4}' | grep -E '^lib/' | cut -d/ -f2 | sort -u
+          unzip -l "mathedux-${MODE}.apk" | awk '{print $4}' | grep -E '^lib/' | cut -d/ -f2 | sort -u
 
-          grep -q 'lib/arm64-v8a/' <(unzip -l TestKivy.apk) \
+          grep -q 'lib/arm64-v8a/' <(unzip -l "mathedux-${MODE}.apk") \
             && echo "OK: arm64-v8a present" \
             || { echo "ERREUR: arm64-v8a absent"; exit 1; }
-          grep -q 'lib/armeabi-v7a/' <(unzip -l TestKivy.apk) \
+          grep -q 'lib/armeabi-v7a/' <(unzip -l "mathedux-${MODE}.apk") \
             && echo "OK: armeabi-v7a present" \
             || { echo "ERREUR: armeabi-v7a absent"; exit 1; }
+
+      - name: Verifier la signature (mode release)
+        if: env.MODE == 'release'
+        run: |
+          set -euo pipefail
+          APK="mathedux-release.apk"
+          APKSIGNER="$(find ~/.buildozer/android/platform/android-sdk \
+            -name apksigner -type f 2>/dev/null | head -n 1 || true)"
+          if [ -n "$APKSIGNER" ]; then
+            echo "Verification avec apksigner :"
+            "$APKSIGNER" verify --print-certs "$APK"
+          else
+            echo "Verification avec jarsigner :"
+            jarsigner -verify "$APK" | tee /tmp/jarsigner-verif.txt
+            grep -q "jar verified" /tmp/jarsigner-verif.txt
+          fi
+          echo "APK signe et verifie"
 
       - name: Telecharger l'APK (artifact)
         uses: actions/upload-artifact@v4
         with:
-          name: TestKivy
-          path: |
-            TestKivy.apk
-            bin/*.apk
+          name: mathedux-${{ env.MODE }}
+          path: mathedux-*.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Attacher l'APK a la GitHub Release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload "${{ github.event.release.tag_name }}" \
+            "mathedux-release.apk" --clobber
+          echo "APK attache a la Release ${{ github.event.release.tag_name }}"

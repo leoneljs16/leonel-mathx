@@ -14,7 +14,7 @@ Développement avec OpenCode, stockage GitHub, compilation 100 % cloud
 | Couche | Choix | Justification |
 |---|---|---|
 | Langage | Python 3.11+ | Écosystème du projet, tests faciles |
-| UI | Kivy 2.3.1 | Déjà compilé avec succès dans ce dépôt (workflow `build-apk.yml`) |
+| UI | Kivy 2.3.1 | Déjà compilé avec succès dans ce dépôt (workflow `build-android.yml`) |
 | Packaging Android | Buildozer 1.6.0 + python‑for‑android | Standard Kivy, éprouvé par le CI existant |
 | Rendu math | **KaTeX embarqué** (assets locaux) + `android.webkit.WebView` | Rendu hors ligne, rapide, qualité typographique |
 | Données locales | `sqlite3` (stdlib) | Progression, quiz, constructions, signets |
@@ -216,7 +216,7 @@ contenu et des workflows.
 `concurrency` annulant les runs obsolètes. Étapes : `compileall` sur
 `main.py app tests`, validation des 20 JSON de contenu et de tous les
 workflows YAML (`yaml.safe_load`, `jobs` non vides), puis
-`xvfb-run -a python tests/run_tests.py` (job `checks` de `build-apk.yml`
+`xvfb-run -a python tests/run_tests.py` (job `checks` de `build-android.yml`
 reste le gate du build long).
 
 ### 6.2 `build-android.yml` (évolution du `build-apk.yml` existant)
@@ -234,9 +234,40 @@ vérification des ABIs) : on le généralise plutôt que de le réécrire.
   Release** avec l'APK en pièce jointe.
 - Jamais de « build réussi » sans vérification réelle de l'APK produit.
 
+**Implémenté (Phase 10)** : `.github/workflows/build-android.yml`
+(renommé depuis `build-apk.yml`, pipeline de build éprouvé inchangé) :
+
+- **Déclencheurs** : `push`/`pull_request` (chemins applicatifs) →
+  mode **debug** ; `workflow_dispatch` avec `inputs.mode`
+  (choice `debug`/`release`, défaut `debug`) ; `release: types:
+  [published]` → mode **release** (un push de tag `v*` seul ne
+  déclenche pas un build de 3 h : la Release publiée est le
+  déclencheur, cf. §6.3).
+- `env.MODE` : expression GitHub `release → release`, sinon
+  `inputs.mode`, sinon `debug`. Permissions `contents: write` pour
+  `gh release upload`.
+- **Signature** (release seulement) : keystore fourni par le secret
+  `ANDROID_KEYSTORE_B64` (base64) ; sinon `keytool -genkeypair` de
+  test sur la machine (Release de démonstration, avertie dans les
+  logs) ; patch du spec à la volée (`android.keystore*`,
+  `android.debug = 0`).
+- **Vérifications avant publication** : présence de l'APK, `unzip -t`,
+  ABIs `arm64-v8a` + `armeabi-v7a`, puis `apksigner verify` (repli
+  `jarsigner`) en release — artefact `mathedux-$MODE` (l'ancien nom
+  `TestKivy.apk` a été généralisé), et sur `release: published`,
+  `gh release upload <tag> mathedux-release.apk --clobber`.
+- `source.exclude_files` du spec interdit l'embarquement des APK et
+  du keystore dans le package.
+
 ### 6.3 Déclenchement documenté (README)
 - Manuel : *Actions → Build Android APK → Run workflow* (choix debug/release).
-- Automatique : tag `git tag v0.2.0 && git push --tags` → Release + APK.
+- Automatique : tag `git tag v0.2.0 && git push --tags` → publication de
+  la Release (`gh release create v0.2.0 --target main` ou l'onglet
+  *Releases* de GitHub) → le workflow `release: published` build le
+  release et **attache l'APK à la Release**.
+
+**Implémenté (Phase 10)** : procédure réelle dans le README §A.4
+(artefact debug, Release + APK attaché, secret de signature).
 
 ---
 
@@ -408,4 +439,47 @@ commit clair. **Aucun bouton fictif, aucune page vide.**
   de performance fine.
 
 - Tests : `python3 tests/run_tests.py` → **129 tests** ; smoke local
+  `timeout 15 python3 main.py` (exit 124, sans traceback).
+
+---
+
+## 13. CI debug/release et APK en Release (Phase 10)
+
+**Implémenté** :
+
+- **`build-android.yml`** (renommé `build-apk.yml`) — voir §6.2 :
+  debug au push/PR, `workflow_dispatch` avec choix `debug`/`release`,
+  release à la publication d'une GitHub Release, signature via secret
+  `ANDROID_KEYSTORE_B64` (ou keystore de test averti), vérifications
+  archive + ABIs + signature, artefact `mathedux-$MODE`, APK attaché
+  à la Release par `gh release upload`.
+
+- **Noms d'artefact généralisés** : `mathedux-debug.apk` /
+  `mathedux-release.apk` (l'ancien `TestKivy.apk` n'existe plus ; le
+  spec les exclut du package, avec `release.keystore`).
+
+- **Tests** : `tests/test_phase10.py` (5 tests, **134 au total**) :
+  - `test_workflow_build_android_declencheurs` : les 4 déclencheurs,
+    chemins applicatifs, `inputs.mode` (choice, défaut `debug`),
+    permissions `contents: write`, expression `MODE` ;
+  - `test_workflow_build_android_etapes_cles` : `needs: checks`,
+    Java 17, buildozer 1.6.0, les deux patchs upstream, cache SDK/NDK,
+    étapes de signature (secret ou `keytool`), build `android "$MODE"`,
+    vérifications (`unzip -t`, ABIs, `apksigner`/`jarsigner`),
+    artefact paramétré et upload conditionné à l'événement `release` ;
+  - `test_documentation_release_et_workflow` : README et
+    ARCHITECTURE documentent workflow, secret et Release ;
+  - `test_spec_exclut_artefacts_et_keystore` : le spec exclut les APK
+    et le keystore du package ;
+  - `test_versions_stables_pour_release` : `version`/`version.code`
+    valides et version documentée dans le README (bump manuel avant un
+    tag `v*`).
+
+- **Procédure de Release** (README §A.4) :
+  `git tag v0.2.0 && git push --tags` puis `gh release create v0.2.0
+  --target main` (ou l'onglet *Releases*) → le workflow build le
+  release et attache l'APK ; l'utilisateur le télécharge depuis la
+  Release.
+
+- Tests : `python3 tests/run_tests.py` → **134 tests** ; smoke local
   `timeout 15 python3 main.py` (exit 124, sans traceback).

@@ -29,7 +29,7 @@ Plateforme de mathématiques **Léonel MathX** — deux projets dans un même d�
 | 7 | Quiz chronométrés et 4 jeux interactifs | ✅ fait |
 | 8 | Données SQLite et mode hors ligne | ✅ fait |
 | 9 | Tests et optimisation (CI `tests.yml`, tailles d'écran, perf, polices) | ✅ fait |
-| 10 | GitHub Actions debug/release et APK | ⬜ |
+| 10 | GitHub Actions debug/release et APK publié en Release | ✅ fait |
 
 Documentation de référence :
 
@@ -155,7 +155,7 @@ app/
   le convertisseur natif de repli reste testé par
   `tests/test_math_native.py`.
 - **Tests** : `python3 tests/run_tests.py` (contenus, spec, convertisseur,
-  interface, Phases 3 à 9 — 129 tests, sans appareil Android).
+  interface, Phases 3 à 10 — 134 tests, sans appareil Android).
 
 ## A.4. CI et compilation de l'APK (100 % cloud)
 
@@ -169,18 +169,32 @@ Deux workflows, tous déclenchés sans outil Android local :
 2. validation des **20 JSON de contenu** et des **workflows YAML** ;
 3. suite complète sous `xvfb-run` (129 tests).
 
-**`.github/workflows/build-apk.yml`** (déjà fonctionnel et éprouvé) :
+**`.github/workflows/build-android.yml`** (Phase 10, évolution du
+*workflow éprouvé* `build-apk.yml`) — **jamais de « build réussi » sans
+vérification réelle de l'APK** (présence, ABIs `arm64-v8a` +
+`armeabi-v7a`, archive `unzip -t`, **signature** en mode release) :
 
-1. **Automatique** : tout *push* modifiant `main.py`, `buildozer.spec`,
-   `requirements.txt` ou `tests/` déclenche le build (job `checks` puis `build`).
-2. **Manuel** : onglet *Actions → Build Android APK → Run workflow*.
-3. L'APK (`bin/*.apk` copié en `TestKivy.apk` dans la run, nom d'artefact
-   à généraliser en phase 10) est vérifié (présence,
-   ABIs `arm64-v8a` + `armeabi-v7a`, archive valide) puis téléchargeable en
-   *artifact* de la run.
+1. **Debug automatique** : tout *push*/*PR* modifiant `main.py`, `app/`,
+   `buildozer.spec`, `requirements.txt` ou `tests/` → job `checks`
+   (syntaxe, spec, suite de tests) puis build **debug** → artefact
+   `mathedux-debug` (30 jours).
+2. **Release à la demande** : *Actions → Build Android APK → Run
+   workflow* → choix `debug` / `release`.
+3. **Release automatique** : publier une **GitHub Release** sur un tag
+   `v*` → build **release** → l'APK `mathedux-release.apk` est **attaché
+   à la Release** :
 
-La publication automatique en **GitHub Release** (mode release, tag `v*`)
-intervient en phase 10.
+```bash
+git tag v0.2.0 && git push --tags
+gh release create v0.2.0 --target main --title "MATH-EduX6e v0.2.0"
+# puis : Actions → Build Android APK (le job release s'y accroche)
+# ou, sans gh : Releases → Draft a new release → tag v0.2.0 → Publish
+```
+
+**Signature release** : secret `ANDROID_KEYSTORE_B64` (keystore encodé
+en base64) — *optionnel* : sans secret, un keystore de test est généré
+sur la machine (Release de démonstration). L'APK n'est jamais publié
+sans vérification (archive + ABIs + signature).
 
 ---
 
@@ -204,9 +218,9 @@ cours, exercices corrigés, ressources et quiz interactifs, du collège à la te
 ├── README.md                 ← ce fichier
 ├── .github/
 │   └── workflows/
-│       ├── tests.yml         ← CI légère : syntaxe, JSON, workflows, suite de 129 tests (Phase 9)
+│       ├── tests.yml         ← CI légère : syntaxe, JSON, workflows, suite de tests (Phase 9)
 │       ├── deploy-pages.yml  ← publie le site sur GitHub Pages à chaque push sur main
-│       └── build-apk.yml     ← (optionnel) build Android de l'application associée
+│       └── build-android.yml ← build APK debug/release + attachement aux Releases (Phase 10)
 ├── site/                     ← LE SITE GITHUB PAGES (racine publiée)
 │   ├── .nojekyll             ← désactive le traitement Jekyll de GitHub Pages
 │   ├── index.html            ← accueil

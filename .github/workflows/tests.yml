@@ -2,7 +2,7 @@ name: Tests
 
 # CI legere (Phase 9) : syntaxe Python, validation des JSON de contenu
 # et des workflows, puis suite complete de tests — sans build Android.
-# Le job « checks » de build-apk.yml reste le gate precedent du build long.
+# Le job « checks » de build-android.yml reste le gate precedent du build long.
 on:
   push:
     paths:
