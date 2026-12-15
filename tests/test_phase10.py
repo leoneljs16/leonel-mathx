@@ -174,3 +174,23 @@ def test_versions_stables_pour_release():
     with open(os.path.join(RACINE, "README.md"), encoding="utf-8") as flux:
         readme = flux.read()
     assert f"v{version}" in readme or version in readme, version
+
+
+def test_dependances_de_tests_installables():
+    """Les modules importes par la suite (yaml) doivent figurer dans
+    requirements.txt — sinon le job « checks » de build-android casse
+    la ou tests.yml (pip install explicite) reussit (bug Phase 10)."""
+    with open(os.path.join(RACINE, "requirements.txt"), encoding="utf-8") as flux:
+        requis = [
+            ligne.strip().split("==")[0].split(">=")[0].split("[")[0]
+            for ligne in flux
+            if ligne.strip() and not ligne.startswith("#")
+        ]
+    for module in ("kivy", "pyyaml"):
+        assert module in requis, (module, requis)
+    # coherence : les tests qui l'importent existent bien
+    for testeur in ("test_phase9.py", "test_phase10.py"):
+        with open(
+            os.path.join(RACINE, "tests", testeur), encoding="utf-8"
+        ) as flux:
+            assert "import yaml" in flux.read(), testeur
