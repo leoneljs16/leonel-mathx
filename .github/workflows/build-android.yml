@@ -121,10 +121,28 @@ jobs:
           PY
 
       - name: Executer les tests
-        run: xvfb-run -a python tests/run_tests.py
+        run: |
+          set +e
+          xvfb-run -a python tests/run_tests.py 2>&1 | tee /tmp/tests.log
+          code=${PIPESTATUS[0]}
+          set -e
+          if [ "$code" -ne 0 ]; then
+            echo "== Echecs detectes =="
+            if grep -q "^FAIL " /tmp/tests.log; then
+              grep "^FAIL " /tmp/tests.log | head -40 | while IFS= read -r ligne; do
+                echo "::error title=Test echoue::${ligne}"
+              done
+            else
+              tail -40 /tmp/tests.log | while IFS= read -r ligne; do
+                echo "::error title=Crash des tests::${ligne}"
+              done
+            fi
+            exit 1
+          fi
+          tail -3 /tmp/tests.log
 
   build:
-    name: Build APK (${{ github.event_name == 'release' && 'release' || github.event.inputs.mode || 'debug' }})
+    name: Build APK Android
     needs: checks
     runs-on: ubuntu-24.04
     timeout-minutes: 180
