@@ -335,6 +335,8 @@ jobs:
             ~/.buildozer/android/platform/android-sdk
             ~/.buildozer/android/platform/android-ndk-*
             ~/.buildozer/android/platform/apache-ant-*
+            ~/.gradle/caches
+            ~/.gradle/wrapper
           key: android-sdk-ndk-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
           restore-keys: |
             android-sdk-ndk-${{ runner.os }}-
@@ -376,8 +378,22 @@ jobs:
       - name: Compiler l'APK (Buildozer + python-for-android)
         run: |
           set +e
-          buildozer -v android "$MODE" 2>&1 | tee /tmp/build.log
-          code=${PIPESTATUS[0]}
+          code=1
+          for essai in 1 2 3; do
+            echo "== Tentative $essai/3 =="
+            buildozer -v android "$MODE" 2>&1 | tee /tmp/build.log
+            code=${PIPESTATUS[0]}
+            if [ "$code" -eq 0 ]; then
+              break
+            fi
+            # rate-limit Maven Central (429) transitoire : on retente
+            if [ "$essai" -lt 3 ] && grep -qiE 'status code 429|too many requests' /tmp/build.log; then
+              echo "rate-limit Maven detecte — nouvelle tentative dans 90 s"
+              sleep 90
+            else
+              break
+            fi
+          done
           set -e
           if [ "$code" -ne 0 ]; then
             erreurs="$(grep -iE 'error|exception|traceback|failed|fatal|no such file|not found|denied|unable|cannot' /tmp/build.log \
