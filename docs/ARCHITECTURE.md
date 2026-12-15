@@ -458,7 +458,7 @@ commit clair. **Aucun bouton fictif, aucune page vide.**
   `mathedux-release.apk` (l'ancien `TestKivy.apk` n'existe plus ; le
   spec les exclut du package, avec `release.keystore`).
 
-- **Tests** : `tests/test_phase10.py` (5 tests, **134 au total**) :
+- **Tests** : `tests/test_phase10.py` (6 tests, **135 au total**) :
   - `test_workflow_build_android_declencheurs` : les 4 déclencheurs,
     chemins applicatifs, `inputs.mode` (choice, défaut `debug`),
     permissions `contents: write`, expression `MODE` ;
@@ -473,7 +473,12 @@ commit clair. **Aucun bouton fictif, aucune page vide.**
     et le keystore du package ;
   - `test_versions_stables_pour_release` : `version`/`version.code`
     valides et version documentée dans le README (bump manuel avant un
-    tag `v*`).
+    tag `v*`) ;
+  - `test_dependances_de_tests_installables` : `requirements.txt`
+    contient `kivy` **et `pyyaml`** (importé par les tests phase9/10) —
+    corrigé après un échec réel du job `checks` en CI
+    (`ModuleNotFoundError: yaml`, invisible localement et dans
+    `tests.yml`, qui installe pyyaml explicitement).
 
 - **Procédure de Release** (README §A.4) :
   `git tag v0.2.0 && git push --tags` puis `gh release create v0.2.0
@@ -481,5 +486,10 @@ commit clair. **Aucun bouton fictif, aucune page vide.**
   release et attache l'APK ; l'utilisateur le télécharge depuis la
   Release.
 
-- Tests : `python3 tests/run_tests.py` → **134 tests** ; smoke local
+- **Diagnostic CI** : le step des tests de `build-android.yml` écrit un
+  résumé des `FAIL` + dernières lignes dans le *step summary* et une
+  annotation unique (`::error::`, quota 10/step respecté), et dépose
+  `/tmp/tests.log` en artefact en cas d'échec.
+
+- Tests : `python3 tests/run_tests.py` → **135 tests** ; smoke local
   `timeout 15 python3 main.py` (exit 124, sans traceback).

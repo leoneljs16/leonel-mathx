@@ -155,7 +155,7 @@ app/
   le convertisseur natif de repli reste testé par
   `tests/test_math_native.py`.
 - **Tests** : `python3 tests/run_tests.py` (contenus, spec, convertisseur,
-  interface, Phases 3 à 10 — 134 tests, sans appareil Android).
+  interface, Phases 3 à 10 — 135 tests, sans appareil Android).
 
 ## A.4. CI et compilation de l'APK (100 % cloud)
 
@@ -167,7 +167,7 @@ Deux workflows, tous déclenchés sans outil Android local :
 
 1. syntaxe Python de `main.py`, `app/` et `tests/` (`compileall`) ;
 2. validation des **20 JSON de contenu** et des **workflows YAML** ;
-3. suite complète sous `xvfb-run` (129 tests).
+3. suite complète sous `xvfb-run` (135 tests).
 
 **`.github/workflows/build-android.yml`** (Phase 10, évolution du
 *workflow éprouvé* `build-apk.yml`) — **jamais de « build réussi » sans
