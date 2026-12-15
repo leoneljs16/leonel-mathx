@@ -129,19 +129,28 @@ jobs:
           code=${PIPESTATUS[0]}
           set -e
           if [ "$code" -ne 0 ]; then
-            echo "== Echecs detectes =="
-            if grep -q "^FAIL " /tmp/tests.log; then
-              grep "^FAIL " /tmp/tests.log | head -40 | while IFS= read -r ligne; do
-                echo "::error title=Test echoue::${ligne}"
-              done
-            else
-              tail -40 /tmp/tests.log | while IFS= read -r ligne; do
-                echo "::error title=Crash des tests::${ligne}"
-              done
-            fi
+            {
+              echo "## Echec de la suite de tests (exit $code)"
+              echo '```'
+              grep "^FAIL " /tmp/tests.log || echo "(aucune ligne FAIL : crash hors tests)"
+              echo "--- dernieres lignes ---"
+              tail -25 /tmp/tests.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            resume="$( { grep "^FAIL " /tmp/tests.log || true; echo "=== FIN ==="; tail -25 /tmp/tests.log; } | tr '\n' '~' | cut -c1-3500 )"
+            echo "::error title=Suite de tests::${resume}"
             exit 1
           fi
           tail -3 /tmp/tests.log
+
+      - name: Telecharger le log des tests (echec)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: log-tests-checks
+          path: /tmp/tests.log
+          if-no-files-found: ignore
+          retention-days: 7
 
   build:
     name: Build APK Android
