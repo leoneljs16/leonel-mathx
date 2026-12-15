@@ -114,9 +114,22 @@ def test_workflow_build_android_etapes_cles():
     artefact = next(
         s for s in donnees["jobs"]["build"]["steps"]
         if s.get("uses", "").startswith("actions/upload-artifact")
+        and s.get("with", {}).get("name", "").startswith("mathedux")
     )
     assert artefact["with"]["name"] == "mathedux-${{ env.MODE }}"
     assert artefact["with"]["if-no-files-found"] == "error"
+    # diagnostic : log du build depose en echec
+    log_build = next(
+        s for s in donnees["jobs"]["build"]["steps"]
+        if s.get("name") == "Telecharger le log du build (echec)"
+    )
+    assert log_build["if"] == "failure()"
+    compile_step = next(
+        s for s in donnees["jobs"]["build"]["steps"]
+        if s.get("name") == "Compiler l'APK (Buildozer + python-for-android)"
+    )
+    assert "::error" in compile_step["run"]
+    assert "GITHUB_STEP_SUMMARY" in compile_step["run"]
     upload = next(
         s for s in donnees["jobs"]["build"]["steps"]
         if s.get("name") == "Attacher l'APK a la GitHub Release"
