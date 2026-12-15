@@ -27,6 +27,11 @@ KV_CARTE = """
             width: 1.2
     BoxLayout:
         orientation: "horizontal"
+        # un Button n'est pas un Layout : l'enfant doit suivre la taille
+        # et la position de la carte (sinon largeur par defaut 100 px et
+        # texte qui wrap en colonne sur telephone)
+        size: root.size
+        pos: root.pos
         spacing: dp(12)
         padding: dp(14), dp(10)
         Label:

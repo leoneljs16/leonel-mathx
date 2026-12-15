@@ -201,7 +201,7 @@ class JeuScreen(EcranBase):
             f" · score **{self.score}**"
         )
         if self.cfg and self.cfg.get("chrono"):
-            texte += f" · ⏱ **{self._chrono_reste} s**"
+            texte += f" · ◷ **{self._chrono_reste} s**"
         self._entete.text = texte
 
     def _demarrer_chrono(self):
@@ -267,7 +267,7 @@ class JeuScreen(EcranBase):
         )
         dernier = self.index >= self.manches - 1
         bouton = BoutonLarge(
-            text="Voir mon score" if dernier else "Manche suivante ▸"
+            text="Voir mon score" if dernier else "Manche suivante ›"
         )
         bouton.bind(on_release=lambda *_: self._suivant())
         self.ajouter(bouton)

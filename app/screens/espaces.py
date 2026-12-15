@@ -50,7 +50,7 @@ class EspaceEleveScreen(EcranBase):
                  "quiz"),
                 ("△", "Atelier géométrie", "Règle, compas, médiatrice…",
                  "atelier_geo"),
-                ("🎲", "Jeux", "4 jeux chronométrés, records enregistrés",
+                ("◆", "Jeux", "4 jeux chronométrés, records enregistrés",
                  "jeux"),
                 ("★", "Ma progression", "Points, badges et statistiques",
                  "progression"),

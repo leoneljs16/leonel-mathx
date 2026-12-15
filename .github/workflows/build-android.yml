@@ -300,6 +300,30 @@ jobs:
                   )
           path.write_text(src)
 
+          # retirer le texte parasite du layout de l'activite SDL
+          # ("Hello World, SDLActivity" visible au demarrage sur telephone)
+          layout = (
+              root / "pythonforandroid" / "bootstraps" / "_sdl_common"
+              / "build" / "src" / "main" / "res" / "layout" / "main.xml"
+          )
+          if not layout.exists():
+              raise SystemExit(f"layout introuvable : {layout}")
+          contenu = layout.read_text(encoding="utf-8")
+          if "Hello World" in contenu:
+              layout.write_text(
+                  '<?xml version="1.0" encoding="utf-8"?>\n'
+                  '<LinearLayout xmlns:android='
+                  '"http://schemas.android.com/apk/res/android"\n'
+                  '    android:orientation="vertical"\n'
+                  '    android:layout_width="fill_parent"\n'
+                  '    android:layout_height="fill_parent"\n'
+                  '    android:background="#0D1B2A" />\n',
+                  encoding="utf-8",
+              )
+              print("main.xml nettoye (Hello World, SDLActivity retire)")
+          else:
+              print("main.xml deja nettoye")
+
           compile(path.read_text(), str(path), "exec")
           print("verification OK")
           PY

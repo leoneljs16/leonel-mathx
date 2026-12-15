@@ -149,7 +149,7 @@ class QuizJeuScreen(EcranBase):
         if self._label_chrono is None:
             return
         if self._chrono:
-            self._label_chrono.text = f"⏱ **{self._chrono_reste} s**"
+            self._label_chrono.text = f"◷ **{self._chrono_reste} s**"
         else:
             self._label_chrono.text = ""
 
@@ -207,7 +207,7 @@ class QuizJeuScreen(EcranBase):
         )
         dernier = self.index == len(self.questions) - 1
         bouton = BoutonLarge(
-            text="Voir mon score" if dernier else "Question suivante ▸"
+            text="Voir mon score" if dernier else "Question suivante ›"
         )
         bouton.bind(on_release=lambda *_: self._suivant())
         self.ajouter(bouton)

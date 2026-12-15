@@ -57,7 +57,14 @@ class AccueilScreen(EcranBase):
             )
         )
 
-        grille = GridLayout(cols=2, size_hint_y=None, spacing=dp(10))
+        # 1 colonne sur telephone etroit (360 px) : titres et descriptions
+        # restent lisibles ; 2 colonnes des que la largeur le permet.
+        from kivy.core.window import Window
+
+        colonnes = 2 if Window.width >= dp(400) else 1
+        grille = GridLayout(
+            cols=colonnes, size_hint_y=None, spacing=dp(10)
+        )
         grille.bind(minimum_height=grille.setter("height"))
         acces = (
             ("∑", "Mes cours", "6 chapitres du programme", "chapitres"),

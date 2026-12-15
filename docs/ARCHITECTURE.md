@@ -493,3 +493,51 @@ commit clair. **Aucun bouton fictif, aucune page vide.**
 
 - Tests : `python3 tests/run_tests.py` → **135 tests** ; smoke local
   `timeout 15 python3 main.py` (exit 124, sans traceback).
+
+---
+
+## 14. Corrections d'interface Android (Phase 11)
+
+**Contexte** : premier retour sur téléphone réel — texte parasite
+« Hello World, SDLActivity », cartes du tableau de bord au texte
+wrapé en colonne, icônes absentes (glyphes hors Roboto système).
+
+**Implémenté** :
+
+- **Texte parasite retiré** : le `main.xml` du bootstrap `_sdl_common`
+  de python-for-android contenait le `TextView` « Hello World,
+  SDLActivity » du template — visible au démarrage sur l'appareil. Le
+  step de patch de `build-android.yml` réécrit ce layout (LinearLayout
+  vide, fond `#0D1B2A`) avant le build ;
+  `test_workflow_nettoie_main_xml` verrouille le comportement.
+
+- **Cause racine du « texte vertical »** : `Carte` est un `Button`,
+  qui n'est **pas un Layout** — son enfant `BoxLayout` restait à la
+  taille par défaut 100 px, ne laissant que 14 px au sous-texte → un
+  caractère par ligne. Fix : `size: root.size` / `pos: root.pos` sur
+  l'enfant (`app/components/carte.py`).
+
+- **Police d'icônes embarquée** : les polices système Android
+  (Roboto) ne couvrent pas les pictogrammes de l'UI
+  (← ★ ● ◐ ✎ △ ▤ ◎ ▸ ✓ ✕ ⌫ …). `fonts/DejaVuSans.ttf` est embarqué
+  dans l'APK (`source.include_exts` contient déjà `ttf`) et appliqué
+  par la règle globale `<Label>: font_name` de
+  `app/components/police.py` (les kwargs du code restent prioritaires).
+  Glyphes introuvables même dans DejaVu remplacés :
+  `🎲`→`◆`, `⏱`→`◷`, `▸`→`›`.
+
+- **Cartes lisibles sur téléphone** : la grille de l'accueil passe à
+  **1 colonne sous `dp(400)`** de large (360 px : titres, descriptions
+  et icônes sur pleine largeur), 2 colonnes au-delà.
+
+- **Tests** — `tests/test_phase11.py` (6 tests, **141 au total**) :
+  police embarquée + règle active, cmap DejaVu/Roboto couvrant tous
+  les caractères non-ASCII des sources `app/`, cartes de l'accueil et
+  des deux espaces visibles en 360×800 (pleine largeur, contenu qui
+  tient dans la carte), aucun texte en colonne sur 9 écrans à 360,
+  workflow qui nettoie `main.xml` ;
+  `test_petites_et_grandes_fenetres` (phase 9) élargie à **5
+  tailles** (320×568, 360×800, 412×915, 720×1280, 1280×800).
+
+- Tests : `python3 tests/run_tests.py` → **141 tests** ; smoke local
+  `timeout 15 python3 main.py` (exit 124, sans traceback).

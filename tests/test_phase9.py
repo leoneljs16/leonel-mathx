@@ -179,7 +179,13 @@ def test_petites_et_grandes_fenetres():
         ("figures", {}),
     )
     try:
-        for largeur, hauteur in ((320, 568), (1280, 800)):
+        for largeur, hauteur in (
+            (320, 568),
+            (360, 800),
+            (412, 915),
+            (720, 1280),
+            (1280, 800),
+        ):
             Window.size = (largeur, hauteur)
             app = _app()
             routeur = app.build()
