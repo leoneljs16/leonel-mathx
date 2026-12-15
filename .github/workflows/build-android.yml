@@ -352,19 +352,26 @@ jobs:
       - name: Compiler l'APK (Buildozer + python-for-android)
         run: |
           set +e
-          buildozer -v android "$MODE" > /tmp/build.log 2>&1
-          code=$?
+          buildozer -v android "$MODE" 2>&1 | tee /tmp/build.log
+          code=${PIPESTATUS[0]}
           set -e
           if [ "$code" -ne 0 ]; then
+            erreurs="$(grep -iE 'error|exception|traceback|failed|fatal|no such file|not found|denied|unable|cannot' /tmp/build.log \
+              | grep -v '^[[:space:]]*#' | tail -25)"
             {
               echo "## Echec buildozer (exit $code, mode $MODE)"
+              echo '### Dernieres erreurs'
               echo '```'
-              tail -60 /tmp/build.log
+              echo "$erreurs"
+              echo '```'
+              echo '### Fin du log'
+              echo '```'
+              tail -15 /tmp/build.log
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
-            resume="$(tail -30 /tmp/build.log | tr '\n' '~' | cut -c1-3500)"
+            resume="$( { echo "$erreurs"; echo "=== FIN ==="; tail -12 /tmp/build.log; } | tr '\n' '~' | cut -c1-3500 )"
             echo "::error title=Buildozer (mode $MODE)::${resume}"
-            tail -800 /tmp/build.log > /tmp/build-fail.log
+            tail -2500 /tmp/build.log > /tmp/build-fail.log
             exit "$code"
           fi
           tail -8 /tmp/build.log
